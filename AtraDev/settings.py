@@ -112,3 +112,9 @@ AUTH_USER_MODEL = 'accounts.User'
 
 # Kavenegar SMS Settings
 KAVENEGAR_API_KEY = os.getenv('KAVENEGAR_API_KEY')
+
+# Production Security Hardening
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
+SECURE_CONTENT_TYPE_NOSNIFF = True
+X_FRAME_OPTIONS = 'DENY'
