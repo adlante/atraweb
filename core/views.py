@@ -7,6 +7,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.admin.views.decorators import staff_member_required
 from django.views.decorators.http import require_POST
 from django.utils import timezone
+from django.core.cache import cache
 
 from .models import (
     HeroSection,
@@ -21,6 +22,26 @@ from .models import (
     SupportMessage,
 )
 from .forms import NewsletterForm
+
+
+def _get_client_ip(request):
+    ip = (
+        request.META.get('HTTP_CF_CONNECTING_IP') or
+        request.META.get('HTTP_X_REAL_IP') or
+        request.META.get('HTTP_X_FORWARDED_FOR') or
+        request.META.get('REMOTE_ADDR')
+    )
+    if ip and ',' in ip:
+        ip = ip.split(',')[0].strip()
+    return ip or '127.0.0.1'
+
+
+def _sanitize_chat_text(raw_text, max_length=2000):
+    if not isinstance(raw_text, str):
+        return ""
+    # حذف کاراکترهای کنترلی خطرناک (به‌جز خط جدید و تب)
+    cleaned = "".join(ch for ch in raw_text if ch in ("\n", "\t") or ord(ch) >= 32)
+    return cleaned.strip()
 
 
 # ------------------ Home & Core Views ------------------
@@ -78,17 +99,44 @@ def submit_ticket_view(request):
 @login_required(login_url='accounts:login')
 @require_POST
 def support_send_message_api(request):
-    """ارسال پیام جدید توسط کاربر در چت آنلاین (AJAX)"""
+    """ارسال پیام جدید توسط کاربر در چت آنلاین (AJAX) با محدودیت نرخ و طول پیام"""
+    # ۱. جلوگیری از ارسال بدنه‌های حجیم (Payload Bomb)
+    if len(request.body) > 10000:
+        return JsonResponse({'status': 'error', 'message': 'حجم درخواست بیش از حد مجاز است.'}, status=413)
+
+    # ۲. محدودیت ضد اسپم (حداکثر ۱۰ پیام در دقیقه به ازای کاربر و IP)
+    client_ip = _get_client_ip(request)
+    user_rate_key = f"chat_rl_user_{request.user.id}"
+    ip_rate_key = f"chat_rl_ip_{client_ip}"
+
+    user_count = cache.get(user_rate_key, 0)
+    ip_count = cache.get(ip_rate_key, 0)
+    if user_count >= 10 or ip_count >= 20:
+        return JsonResponse({
+            'status': 'error',
+            'message': 'تعداد پیام‌های ارسالی شما بیش از حد مجاز است. لطفاً یک دقیقه صبر کنید.'
+        }, status=429)
+
     try:
         data = json.loads(request.body)
-        text = data.get('text', '').strip()
+        if not isinstance(data, dict):
+            return JsonResponse({'status': 'error', 'message': 'فرمت داده نامعتبر است.'}, status=400)
+        raw_text = data.get('text', '')
     except Exception:
-        text = request.POST.get('text', '').strip()
+        raw_text = request.POST.get('text', '')
+
+    text = _sanitize_chat_text(raw_text)
 
     if not text:
         return JsonResponse({'status': 'error', 'message': 'متن پیام نمی‌تواند خالی باشد.'}, status=400)
 
+    if len(text) > 2000:
+        return JsonResponse({'status': 'error', 'message': 'حداکثر طول هر پیام ۲۰۰۰ کاراکتر است.'}, status=400)
+
     room, _ = SupportRoom.objects.get_or_create(user=request.user)
+    if not room.is_active:
+        return JsonResponse({'status': 'error', 'message': 'این گفت‌وگو بسته شده است.'}, status=403)
+
     msg = SupportMessage.objects.create(
         room=room,
         sender=request.user,
@@ -98,6 +146,10 @@ def support_send_message_api(request):
     )
     room.updated_at = timezone.now()
     room.save(update_fields=['updated_at'])
+
+    # ثبت شمارنده Rate Limit به مدت ۶۰ ثانیه
+    cache.set(user_rate_key, user_count + 1, timeout=60)
+    cache.set(ip_rate_key, ip_count + 1, timeout=60)
 
     return JsonResponse({
         'status': 'success',
@@ -114,13 +166,13 @@ def support_send_message_api(request):
 def support_fetch_messages_api(request):
     """دریافت پیام‌های جدید برای کاربر بدون رفرش صفحه"""
     try:
-        last_id = int(request.GET.get('last_id', 0))
-    except ValueError:
+        last_id = max(0, int(request.GET.get('last_id', 0)))
+    except (ValueError, TypeError):
         last_id = 0
 
     room, _ = SupportRoom.objects.get_or_create(user=request.user)
 
-    new_msgs = room.messages.filter(id__gt=last_id)
+    new_msgs = room.messages.filter(id__gt=last_id)[:50]
     room.messages.filter(id__gt=last_id, is_admin=True, is_read=False).update(is_read=True)
 
     messages_data = [
@@ -175,16 +227,26 @@ def support_admin_panel_view(request):
 @require_POST
 def support_admin_reply_api(request):
     """ارسال پاسخ توسط ادمین در پنل پشتیبانی"""
+    if len(request.body) > 20000:
+        return JsonResponse({'status': 'error', 'message': 'حجم درخواست بیش از حد مجاز است.'}, status=413)
+
     try:
         data = json.loads(request.body)
+        if not isinstance(data, dict):
+            return JsonResponse({'status': 'error', 'message': 'فرمت داده نامعتبر است.'}, status=400)
         room_id = data.get('room_id')
-        text = data.get('text', '').strip()
+        raw_text = data.get('text', '')
     except Exception:
         room_id = request.POST.get('room_id')
-        text = request.POST.get('text', '').strip()
+        raw_text = request.POST.get('text', '')
+
+    text = _sanitize_chat_text(raw_text, max_length=5000)
 
     if not room_id or not text:
         return JsonResponse({'status': 'error', 'message': 'اطلاعات ناقص است.'}, status=400)
+
+    if len(text) > 5000:
+        return JsonResponse({'status': 'error', 'message': 'حداکثر طول پاسخ ۵۰۰۰ کاراکتر است.'}, status=400)
 
     room = get_object_or_404(SupportRoom, id=room_id)
     msg = SupportMessage.objects.create(
@@ -213,11 +275,11 @@ def support_admin_fetch_api(request, room_id):
     """دریافت پیام‌های جدید یک گفتگو برای ادمین"""
     room = get_object_or_404(SupportRoom, id=room_id)
     try:
-        last_id = int(request.GET.get('last_id', 0))
-    except ValueError:
+        last_id = max(0, int(request.GET.get('last_id', 0)))
+    except (ValueError, TypeError):
         last_id = 0
 
-    new_msgs = room.messages.filter(id__gt=last_id)
+    new_msgs = room.messages.filter(id__gt=last_id)[:50]
     room.messages.filter(id__gt=last_id, is_admin=False, is_read=False).update(is_read=True)
 
     messages_data = [
@@ -237,6 +299,8 @@ def support_admin_fetch_api(request, room_id):
 def subscribe_newsletter(request):
     """ثبت‌نام در خبرنامه تخصصی مهندسی و هوش مصنوعی"""
     if request.method == "POST":
+        if len(request.body) > 5000:
+            return JsonResponse({'status': 'error', 'message': 'حجم درخواست نامعتبر است.'}, status=413)
         try:
             data = json.loads(request.body)
             form = NewsletterForm(data)
@@ -396,16 +460,7 @@ def blog_view(request):
 
 def fake_admin_trap(request):
     """تله امنیتی: استخراج دقیق آی‌پی و ثبت آن در دیتابیس"""
-    ip = (
-            request.META.get('HTTP_CF_CONNECTING_IP') or
-            request.META.get('HTTP_X_REAL_IP') or
-            request.META.get('HTTP_X_FORWARDED_FOR') or
-            request.META.get('REMOTE_ADDR')
-    )
-    if ip and ',' in ip:
-        ip = ip.split(',')[0].strip()
-
-    ip = ip or '127.0.0.1'
+    ip = _get_client_ip(request)
     user_agent = request.META.get('HTTP_USER_AGENT', 'Unknown Agent')
     remote_port = request.META.get('REMOTE_PORT', '443')
     host = request.get_host()

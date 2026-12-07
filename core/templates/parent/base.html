@@ -90,6 +90,109 @@
     <link href="{% static 'css/styles.css' %}" rel="stylesheet">
     <link href="{% static 'css/navbar.css' %}" rel="stylesheet">
 
+    <style>
+        .atra-toast-stack {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 380px;
+            pointer-events: none;
+        }
+        .atra-toast-card {
+            pointer-events: auto;
+            background: rgba(11, 25, 44, 0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-right: 4px solid #10b981;
+            border-radius: 14px;
+            padding: 13px 16px;
+            box-shadow: 0 18px 40px -10px rgba(11, 25, 44, 0.45);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13.5px;
+            line-height: 1.6;
+            animation: atraToastSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .atra-toast-card.error,
+        .atra-toast-card.danger {
+            border-right-color: #ef4444;
+        }
+        .atra-toast-card.warning {
+            border-right-color: #f59e0b;
+        }
+        .atra-toast-card.info {
+            border-right-color: #38bdf8;
+        }
+        .atra-toast-badge {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: rgba(16, 185, 129, 0.18);
+            color: #34d399;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+        .atra-toast-card.error .atra-toast-badge,
+        .atra-toast-card.danger .atra-toast-badge {
+            background: rgba(239, 68, 68, 0.18);
+            color: #f87171;
+        }
+        .atra-toast-card.warning .atra-toast-badge {
+            background: rgba(245, 158, 11, 0.18);
+            color: #fbbf24;
+        }
+        .atra-toast-card.info .atra-toast-badge {
+            background: rgba(56, 189, 248, 0.18);
+            color: #7dd3fc;
+        }
+        .atra-toast-body {
+            flex: 1;
+        }
+        .atra-toast-close {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 2px 4px;
+            line-height: 1;
+            transition: color 0.15s;
+        }
+        .atra-toast-close:hover {
+            color: #ffffff;
+        }
+        @keyframes atraToastSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        @media (max-width: 640px) {
+            .atra-toast-stack {
+                left: 12px;
+                right: 12px;
+                bottom: 16px;
+                max-width: none;
+            }
+        }
+    </style>
+
     <!-- فضای رزرو برای استایل‌های اختصاصی صفحات -->
     {% block extra_css %}{% endblock %}
 </head>
@@ -98,18 +201,33 @@
     <!-- هدر یکپارچه سایت -->
     {% include 'parts/header.html' %}
 
-    <!-- سیستم نمایش پیام‌های سیستمی جنگو -->
+    <!-- سیستم نمایش پیام‌های سیستمی جنگو (Toast Notification) -->
     {% if messages %}
-        <div class="message-container-wrapper" role="alert">
+        <div class="atra-toast-stack" id="atraToastStack" role="alert">
             {% for message in messages %}
-                <div class="message-item {{ message.tags }}">
-                    <span class="message-icon">
-                        {% if message.tags == "success" %}✔{% elif message.tags == "error" %}✖{% else %}ℹ{% endif %}
+                <div class="atra-toast-card {{ message.tags }}">
+                    <span class="atra-toast-badge">
+                        {% if 'error' in message.tags or 'danger' in message.tags %}✕{% elif 'warning' in message.tags %}!{% elif 'info' in message.tags %}i{% else %}✓{% endif %}
                     </span>
-                    <span class="message-text">{{ message }}</span>
+                    <span class="atra-toast-body">{{ message }}</span>
+                    <button type="button" class="atra-toast-close" onclick="this.parentElement.remove()" aria-label="بستن">&times;</button>
                 </div>
             {% endfor %}
         </div>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const toasts = document.querySelectorAll('#atraToastStack .atra-toast-card');
+                toasts.forEach(function (toast, idx) {
+                    setTimeout(function () {
+                        toast.style.opacity = '0';
+                        toast.style.transform = 'translateX(-20px)';
+                        setTimeout(function () {
+                            if (toast.parentElement) toast.remove();
+                        }, 400);
+                    }, 4500 + (idx * 600));
+                });
+            });
+        </script>
     {% endif %}
 
     <!-- محتوای اصلی صفحات -->

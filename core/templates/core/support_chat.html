@@ -149,6 +149,14 @@
     .admin-msg .atra-msg-meta {
         justify-content: flex-end;
     }
+    .atra-chat-error-banner {
+        background: #fef2f2;
+        color: #b91c1c;
+        border-top: 1px solid #fecaca;
+        padding: 8px 20px;
+        font-size: 12.5px;
+        display: none;
+    }
     .atra-chat-footer {
         background: #ffffff;
         padding: 14px 20px;
@@ -251,12 +259,15 @@
             {% endfor %}
         </div>
 
+        <div id="chatErrorBanner" class="atra-chat-error-banner"></div>
+
         <form class="atra-chat-footer" id="chatSendForm">
             {% csrf_token %}
             <textarea
                 id="chatInput"
                 class="atra-chat-input"
                 rows="1"
+                maxlength="2000"
                 placeholder="پیام یا شرح پروژه خود را بنویسید... (Enter برای ارسال)"
                 required
             ></textarea>
@@ -279,7 +290,14 @@ document.addEventListener('DOMContentLoaded', function () {
     const chatForm = document.getElementById('chatSendForm');
     const chatInput = document.getElementById('chatInput');
     const sendBtn = document.getElementById('chatSendBtn');
+    const errorBanner = document.getElementById('chatErrorBanner');
     const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+    function showError(msg) {
+        errorBanner.textContent = msg;
+        errorBanner.style.display = 'block';
+        setTimeout(() => { errorBanner.style.display = 'none'; }, 5000);
+    }
 
     function scrollToBottom() {
         chatBox.scrollTop = chatBox.scrollHeight;
@@ -289,23 +307,36 @@ document.addEventListener('DOMContentLoaded', function () {
     function getLastMessageId() {
         const items = chatBox.querySelectorAll('.atra-msg-row[data-msg-id]');
         if (!items.length) return 0;
-        return parseInt(items[items.length - 1].getAttribute('data-msg-id')) || 0;
+        return parseInt(items[items.length - 1].getAttribute('data-msg-id'), 10) || 0;
     }
 
     function appendMessage(msg) {
-        if (chatBox.querySelector(`.atra-msg-row[data-msg-id="${msg.id}"]`)) return;
+        const safeId = parseInt(msg.id, 10);
+        if (!safeId || chatBox.querySelector(`.atra-msg-row[data-msg-id="${safeId}"]`)) return;
 
         const row = document.createElement('div');
         row.className = `atra-msg-row ${msg.is_admin ? 'admin-msg' : 'user-msg'}`;
-        row.setAttribute('data-msg-id', msg.id);
+        row.setAttribute('data-msg-id', safeId);
 
         const bubble = document.createElement('div');
         bubble.className = 'atra-msg-bubble';
-        bubble.textContent = msg.text;
+        bubble.textContent = String(msg.text || '');
 
         const meta = document.createElement('div');
         meta.className = 'atra-msg-meta';
-        meta.innerHTML = `<span>${msg.is_admin ? 'تیم فنی آترا' : 'شما'}</span><span>•</span><span>${msg.time}</span>`;
+
+        const senderSpan = document.createElement('span');
+        senderSpan.textContent = msg.is_admin ? 'تیم فنی آترا' : 'شما';
+
+        const dotSpan = document.createElement('span');
+        dotSpan.textContent = '•';
+
+        const timeSpan = document.createElement('span');
+        timeSpan.textContent = String(msg.time || '');
+
+        meta.appendChild(senderSpan);
+        meta.appendChild(dotSpan);
+        meta.appendChild(timeSpan);
 
         row.appendChild(bubble);
         row.appendChild(meta);
@@ -324,8 +355,13 @@ document.addEventListener('DOMContentLoaded', function () {
         e.preventDefault();
         const text = chatInput.value.trim();
         if (!text) return;
+        if (text.length > 2000) {
+            showError('حداکثر طول هر پیام ۲۰۰۰ کاراکتر است.');
+            return;
+        }
 
         sendBtn.disabled = true;
+        errorBanner.style.display = 'none';
         chatInput.value = '';
 
         try {
@@ -338,11 +374,15 @@ document.addEventListener('DOMContentLoaded', function () {
                 body: JSON.stringify({ text: text })
             });
             const data = await res.json();
-            if (data.status === 'success') {
+            if (res.ok && data.status === 'success') {
                 appendMessage(data.message);
+            } else {
+                chatInput.value = text;
+                showError(data.message || 'خطا در ارسال پیام. لطفاً دوباره تلاش کنید.');
             }
         } catch (err) {
-            console.error(err);
+            chatInput.value = text;
+            showError('ارتباط با سرور برقرار نشد.');
         } finally {
             sendBtn.disabled = false;
             chatInput.focus();
@@ -353,8 +393,9 @@ document.addEventListener('DOMContentLoaded', function () {
         const lastId = getLastMessageId();
         try {
             const res = await fetch(`{% url 'core:support_fetch_api' %}?last_id=${lastId}`);
+            if (!res.ok) return;
             const data = await res.json();
-            if (data.status === 'success' && data.messages.length) {
+            if (data.status === 'success' && Array.isArray(data.messages) && data.messages.length) {
                 data.messages.forEach(appendMessage);
             }
         } catch (err) {}
