@@ -1,6 +1,20 @@
 from django.contrib import admin
-from .models import HeroSection, PillarCard, BentoProductionSection, OfflineFirstSection, ShowcaseProject, \
-    AIModelShowcase, FAQItem, Newsletter, Ticket, SecurityTrapLog
+from django.utils.html import format_html
+from django.utils import timezone
+from .models import (
+    HeroSection,
+    PillarCard,
+    BentoProductionSection,
+    OfflineFirstSection,
+    ShowcaseProject,
+    AIModelShowcase,
+    FAQItem,
+    Newsletter,
+    Ticket,
+    SecurityTrapLog,
+    SupportRoom,
+    SupportMessage,
+)
 
 
 @admin.register(HeroSection)
@@ -31,7 +45,6 @@ class HeroSectionAdmin(admin.ModelAdmin):
     )
 
     def has_add_permission(self, request):
-        # اجازه ساخت بیشتر از ۱ رکورد داده نمی‌شود تا پنل مرتب بماند
         return not HeroSection.objects.exists()
 
 
@@ -136,6 +149,88 @@ class SecurityTrapLogAdmin(admin.ModelAdmin):
     search_fields = ('ip_address', 'user_agent')
     list_filter = ('timestamp',)
 
-    # جلوگیری از ویرایش یا افزودن دستی رکورد توسط ادمین تا لاگ‌ها تمیز بمانند
     def has_add_permission(self, request):
         return False
+
+
+# ================= مدیریت چت آنلاین پشتیبانی در پنل ادمین =================
+
+class SupportMessageInline(admin.TabularInline):
+    """نمایش تمام پیام‌های چت و کادر ارسال پاسخ ادمین در همان صفحه پنل ادمین"""
+    model = SupportMessage
+    extra = 1
+    fields = ('sender_badge', 'text', 'is_read', 'formatted_time')
+    readonly_fields = ('sender_badge', 'formatted_time')
+    can_delete = True
+
+    def sender_badge(self, obj):
+        if not obj.pk:
+            return format_html('<span style="color:#047857; font-weight:bold;">✍️ پاسخ جدید شما (ادمین)</span>')
+        if obj.is_admin:
+            return format_html(
+                '<span style="background:#0b192c; color:#fff; padding:3px 10px; border-radius:8px; font-size:12px;">پشتیبان آترا</span>'
+            )
+        return format_html(
+            '<span style="background:#e2e8f0; color:#0f172a; padding:3px 10px; border-radius:8px; font-size:12px;">کاربر</span>'
+        )
+    sender_badge.short_description = "فرستنده"
+
+    def formatted_time(self, obj):
+        if not obj.pk:
+            return "هم‌اکنون"
+        return timezone.localtime(obj.created_at).strftime('%Y-%m-%d %H:%M')
+    formatted_time.short_description = "زمان ارسال"
+
+
+@admin.register(SupportRoom)
+class SupportRoomAdmin(admin.ModelAdmin):
+    list_display = ('user_phone', 'unread_status', 'last_message_preview', 'updated_at', 'is_active')
+    list_filter = ('is_active', 'updated_at')
+    search_fields = ('user__phone', 'user__username', 'messages__text')
+    readonly_fields = ('user', 'created_at', 'updated_at')
+    inlines = [SupportMessageInline]
+
+    def user_phone(self, obj):
+        return getattr(obj.user, 'phone', obj.user.username)
+    user_phone.short_description = "شماره موبایل / کاربر"
+
+    def unread_status(self, obj):
+        count = obj.messages.filter(is_admin=False, is_read=False).count()
+        if count > 0:
+            return format_html(
+                '<span style="background:#ef4444; color:#fff; padding:3px 10px; border-radius:999px; font-weight:bold; font-size:12px;">{} پیام جدید</span>',
+                count
+            )
+        return format_html('<span style="color:#10b981; font-size:12px;">✓ پاسخ داده‌شده</span>')
+    unread_status.short_description = "وضعیت پیام"
+
+    def last_message_preview(self, obj):
+        last_msg = obj.messages.last()
+        if last_msg:
+            prefix = "شما: " if last_msg.is_admin else "کاربر: "
+            return f"{prefix}{last_msg.text[:55]}"
+        return "بدون پیام"
+    last_message_preview.short_description = "آخرین پیام"
+
+    def change_view(self, request, object_id, form_url='', extra_context=None):
+        """به محض اینکه ادمین گفتگو را باز کرد، پیام‌های کاربر خوانده‌شده شوند"""
+        room = self.get_object(request, object_id)
+        if room:
+            room.messages.filter(is_admin=False, is_read=False).update(is_read=True)
+        return super().change_view(request, object_id, form_url, extra_context)
+
+    def save_formset(self, request, form, formset, change):
+        """هر پیامی که ادمین از پنل ادمین بنویسد خودکار به عنوان پیام پشتیبان ذخیره شود"""
+        instances = formset.save(commit=False)
+        for obj in formset.deleted_objects:
+            obj.delete()
+        for instance in instances:
+            if not instance.pk:
+                instance.is_admin = True
+                instance.sender = request.user
+                instance.is_read = False
+            instance.save()
+        formset.save_m2m()
+
+        form.instance.updated_at = timezone.now()
+        form.instance.save(update_fields=['updated_at'])

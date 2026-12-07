@@ -3,6 +3,11 @@ from .views import (
     home,
     portfolio_view,
     submit_ticket_view,
+    support_send_message_api,
+    support_fetch_messages_api,
+    support_admin_panel_view,
+    support_admin_reply_api,
+    support_admin_fetch_api,
     subscribe_newsletter,
     blog_view,
 
@@ -48,9 +53,17 @@ urlpatterns = [
     # ------------------ اصلی و عمومی ------------------
     path('', home, name='home'),
     path('portfolio/', portfolio_view, name='portfolio'),
-    path('support/ticket/', submit_ticket_view, name='submit_ticket'),
     path('newsletter/subscribe/', subscribe_newsletter, name='subscribe_newsletter'),
     path('blog/', blog_view, name='blog'),
+
+    # ------------------ چت آنلاین پشتیبانی و پنل ادمین ------------------
+    path('support/', submit_ticket_view, name='support_chat'),
+    path('support/ticket/', submit_ticket_view, name='submit_ticket'),
+    path('support/api/send/', support_send_message_api, name='support_send_api'),
+    path('support/api/fetch/', support_fetch_messages_api, name='support_fetch_api'),
+    path('support/admin-panel/', support_admin_panel_view, name='support_admin_panel'),
+    path('support/admin-panel/reply/', support_admin_reply_api, name='support_admin_reply_api'),
+    path('support/admin-panel/fetch/<int:room_id>/', support_admin_fetch_api, name='support_admin_fetch_api'),
 
     # ------------------ Backend & API URLs ------------------
     path('solutions/modular-architecture/', backend_modular_view, name='backend_modular'),

@@ -387,3 +387,56 @@ class SecurityTrapLog(models.Model):
 
     def __str__(self):
         return f"نفوذ از آی‌پی {self.ip_address} در {self.timestamp.strftime('%Y-%m-%d %H:%M')}"
+
+
+
+class SupportRoom(models.Model):
+    """اتاق گفتگوی پشتیبانی آنلاین اختصاصی هر کاربر"""
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='support_room',
+        verbose_name="کاربر"
+    )
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="تاریخ ایجاد")
+    updated_at = models.DateTimeField(auto_now=True, verbose_name="آخرین پیام")
+    is_active = models.BooleanField(default=True, verbose_name="گفتگو باز است؟")
+
+    class Meta:
+        verbose_name = "اتاق چت پشتیبانی"
+        verbose_name_plural = "اتاق‌های چت پشتیبانی"
+        ordering = ['-updated_at']
+
+    def __str__(self):
+        phone = getattr(self.user, 'phone', self.user.username)
+        return f"چت پشتیبانی: {phone}"
+
+
+class SupportMessage(models.Model):
+    """پیام‌های ردوبدل‌شده در چت آنلاین"""
+    room = models.ForeignKey(
+        SupportRoom,
+        on_delete=models.CASCADE,
+        related_name='messages',
+        verbose_name="اتاق گفتگو"
+    )
+    sender = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        verbose_name="فرستنده"
+    )
+    is_admin = models.BooleanField(default=False, verbose_name="ارسال توسط پشتیبان/ادمین؟")
+    text = models.TextField(verbose_name="متن پیام")
+    is_read = models.BooleanField(default=False, verbose_name="خوانده شده؟")
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="زمان ارسال")
+
+    class Meta:
+        verbose_name = "پیام پشتیبانی"
+        verbose_name_plural = "پیام‌های پشتیبانی"
+        ordering = ['created_at']
+
+    def __str__(self):
+        role = "پشتیبان" if self.is_admin else "کاربر"
+        return f"[{role}] {self.text[:40]}"

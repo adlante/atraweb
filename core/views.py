@@ -1,7 +1,13 @@
 import json
-from django.shortcuts import render, redirect
+import datetime
+from django.shortcuts import render, redirect, get_object_or_404
 from django.http import JsonResponse
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.contrib.admin.views.decorators import staff_member_required
+from django.views.decorators.http import require_POST
+from django.utils import timezone
+
 from .models import (
     HeroSection,
     PillarCard,
@@ -9,11 +15,12 @@ from .models import (
     OfflineFirstSection,
     ShowcaseProject,
     AIModelShowcase,
-    FAQItem
+    FAQItem,
+    SecurityTrapLog,
+    SupportRoom,
+    SupportMessage,
 )
-from .forms import NewsletterForm, TicketForm
-import datetime
-from .models import SecurityTrapLog
+from .forms import NewsletterForm
 
 
 # ------------------ Home & Core Views ------------------
@@ -41,39 +48,191 @@ def home(request):
 
 def portfolio_view(request):
     """نمایش کارنامه مهندسی و ۵۰+ پروژه تخصصی آترا (شامل پروژه پرچمدار شیمکس)"""
-    context = {}
-    return render(request, "core/portfolio.html", context)
+    return render(request, "core/portfolio.html", {})
 
 
+# ------------------ Online Support Chat Views ------------------
+
+@login_required(login_url='accounts:login')
 def submit_ticket_view(request):
-    initial_data = {}
+    """صفحه چت آنلاین پشتیبانی برای کاربر (جایگزین فرم تیکت)"""
+    room, created = SupportRoom.objects.get_or_create(user=request.user)
 
-    # پر کردن نام در صورت لاگین بودن
-    if request.user.is_authenticated:
-        first_name = getattr(request.user, 'first_name', '') or ''
-        last_name = getattr(request.user, 'last_name', '') or ''
-        full_name = f"{first_name} {last_name}".strip()
-        if full_name:
-            initial_data['name'] = full_name
-
-    if request.method == 'POST':
-        form = TicketForm(request.POST)
-        if form.is_valid():
-            ticket = form.save(commit=False)
-            if request.user.is_authenticated:
-                ticket.user = request.user
-            ticket.save()
-            messages.success(request, "درخواست پروژه شما با موفقیت ثبت شد و به زودی توسط مهندسین آترا بررسی می‌شود.")
-            return redirect('core:submit_ticket')
-        else:
-            for field, errors in form.errors.items():
-                for error in errors:
-                    messages.error(request, f"{error}")
+    if created or not room.messages.exists():
+        SupportMessage.objects.create(
+            room=room,
+            is_admin=True,
+            text="سلام 👋 به پشتیبانی آنلاین استودیو مهندسی آترا خوش آمدید. سوال یا جزئیات پروژه خود را بنویسید؛ کارشناسان ما همین‌جا پاسخگوی شما هستند.",
+            is_read=True
+        )
     else:
-        form = TicketForm(initial=initial_data)
+        room.messages.filter(is_admin=True, is_read=False).update(is_read=True)
 
-    return render(request, 'core/ticket.html', {'form': form})
+    chat_messages = room.messages.all()
+    return render(request, 'core/support_chat.html', {
+        'room': room,
+        'chat_messages': chat_messages,
+    })
 
+
+@login_required(login_url='accounts:login')
+@require_POST
+def support_send_message_api(request):
+    """ارسال پیام جدید توسط کاربر در چت آنلاین (AJAX)"""
+    try:
+        data = json.loads(request.body)
+        text = data.get('text', '').strip()
+    except Exception:
+        text = request.POST.get('text', '').strip()
+
+    if not text:
+        return JsonResponse({'status': 'error', 'message': 'متن پیام نمی‌تواند خالی باشد.'}, status=400)
+
+    room, _ = SupportRoom.objects.get_or_create(user=request.user)
+    msg = SupportMessage.objects.create(
+        room=room,
+        sender=request.user,
+        is_admin=False,
+        text=text,
+        is_read=False
+    )
+    room.updated_at = timezone.now()
+    room.save(update_fields=['updated_at'])
+
+    return JsonResponse({
+        'status': 'success',
+        'message': {
+            'id': msg.id,
+            'text': msg.text,
+            'is_admin': msg.is_admin,
+            'time': timezone.localtime(msg.created_at).strftime('%H:%M'),
+        }
+    })
+
+
+@login_required(login_url='accounts:login')
+def support_fetch_messages_api(request):
+    """دریافت پیام‌های جدید برای کاربر بدون رفرش صفحه"""
+    try:
+        last_id = int(request.GET.get('last_id', 0))
+    except ValueError:
+        last_id = 0
+
+    room, _ = SupportRoom.objects.get_or_create(user=request.user)
+
+    new_msgs = room.messages.filter(id__gt=last_id)
+    room.messages.filter(id__gt=last_id, is_admin=True, is_read=False).update(is_read=True)
+
+    messages_data = [
+        {
+            'id': m.id,
+            'text': m.text,
+            'is_admin': m.is_admin,
+            'time': timezone.localtime(m.created_at).strftime('%H:%M'),
+        }
+        for m in new_msgs
+    ]
+    return JsonResponse({'status': 'success', 'messages': messages_data})
+
+
+# ------------------ Admin Support Panel Views ------------------
+
+@staff_member_required(login_url='accounts:login')
+def support_admin_panel_view(request):
+    """داشبورد مدیریت و پاسخگویی آنلاین ادمین به کاربران"""
+    rooms = SupportRoom.objects.select_related('user').all()
+    room_list = []
+    for r in rooms:
+        last_msg = r.messages.last()
+        unread_count = r.messages.filter(is_admin=False, is_read=False).count()
+        room_list.append({
+            'room': r,
+            'last_msg': last_msg,
+            'unread_count': unread_count,
+        })
+
+    active_room_id = request.GET.get('room_id')
+    active_room = None
+    active_messages = []
+
+    if active_room_id:
+        active_room = get_object_or_404(SupportRoom, id=active_room_id)
+    elif room_list:
+        active_room = room_list[0]['room']
+
+    if active_room:
+        active_room.messages.filter(is_admin=False, is_read=False).update(is_read=True)
+        active_messages = active_room.messages.all()
+
+    return render(request, 'core/support_admin.html', {
+        'room_list': room_list,
+        'active_room': active_room,
+        'active_messages': active_messages,
+    })
+
+
+@staff_member_required(login_url='accounts:login')
+@require_POST
+def support_admin_reply_api(request):
+    """ارسال پاسخ توسط ادمین در پنل پشتیبانی"""
+    try:
+        data = json.loads(request.body)
+        room_id = data.get('room_id')
+        text = data.get('text', '').strip()
+    except Exception:
+        room_id = request.POST.get('room_id')
+        text = request.POST.get('text', '').strip()
+
+    if not room_id or not text:
+        return JsonResponse({'status': 'error', 'message': 'اطلاعات ناقص است.'}, status=400)
+
+    room = get_object_or_404(SupportRoom, id=room_id)
+    msg = SupportMessage.objects.create(
+        room=room,
+        sender=request.user,
+        is_admin=True,
+        text=text,
+        is_read=False
+    )
+    room.updated_at = timezone.now()
+    room.save(update_fields=['updated_at'])
+
+    return JsonResponse({
+        'status': 'success',
+        'message': {
+            'id': msg.id,
+            'text': msg.text,
+            'is_admin': True,
+            'time': timezone.localtime(msg.created_at).strftime('%H:%M'),
+        }
+    })
+
+
+@staff_member_required(login_url='accounts:login')
+def support_admin_fetch_api(request, room_id):
+    """دریافت پیام‌های جدید یک گفتگو برای ادمین"""
+    room = get_object_or_404(SupportRoom, id=room_id)
+    try:
+        last_id = int(request.GET.get('last_id', 0))
+    except ValueError:
+        last_id = 0
+
+    new_msgs = room.messages.filter(id__gt=last_id)
+    room.messages.filter(id__gt=last_id, is_admin=False, is_read=False).update(is_read=True)
+
+    messages_data = [
+        {
+            'id': m.id,
+            'text': m.text,
+            'is_admin': m.is_admin,
+            'time': timezone.localtime(m.created_at).strftime('%H:%M'),
+        }
+        for m in new_msgs
+    ]
+    return JsonResponse({'status': 'success', 'messages': messages_data})
+
+
+# ------------------ Newsletter View ------------------
 
 def subscribe_newsletter(request):
     """ثبت‌نام در خبرنامه تخصصی مهندسی و هوش مصنوعی"""
@@ -252,7 +411,6 @@ def fake_admin_trap(request):
     host = request.get_host()
     current_time = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S UTC')
 
-    # ذخیره در دیتابیس
     try:
         SecurityTrapLog.objects.create(
             ip_address=ip,

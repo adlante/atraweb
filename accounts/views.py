@@ -1,255 +1,192 @@
+import uuid
+import logging
 from django.contrib import messages
 from django.shortcuts import redirect, render
-from django.urls import reverse_lazy, reverse
-from django.views.generic import FormView
 from django.views import View
-from django.contrib.auth import logout, authenticate
-from .forms import RegisterForm, LoginForm
-from .utils import generate_otp_code, send_otp_sms
-from django.contrib.auth import get_user_model
-from django.contrib.auth import login
+from django.contrib.auth import logout, get_user_model, login
 from django.http import JsonResponse
-import random
 from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
-from .models import PricingPlan
 from django.utils.http import url_has_allowed_host_and_scheme
 
+from .forms import PhoneAuthForm
+from .models import PricingPlan
+from .utils import generate_otp_code, send_otp_sms
+
 User = get_user_model()
+logger = logging.getLogger(__name__)
 
 
-class RegisterView(FormView):
-    template_name = "accounts/register.html"
-    form_class = RegisterForm
-    success_url = reverse_lazy("accounts:login")
+class RegisterView(View):
+    """هدایت خودکار صفحه ثبت‌نام قدیمی به ورود یکپارچه با شماره موبایل"""
 
-    def dispatch(self, request, *args, **kwargs):
-        if request.user.is_authenticated:
-            messages.info(request, "شما از قبل وارد حساب کاربری خود شده‌اید.")
-            return redirect("core:home")
-        return super().dispatch(request, *args, **kwargs)
-
-    # 🚀 این متد اضافه شد تا ارور VariableDoesNotExist کلا نابود بشه!
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        # استخراج ایمن next از GET یا POST و ارسال به عنوان یه متغیر ساده به تمپلیت
-        context['next_url'] = self.request.POST.get('next') or self.request.GET.get('next') or ''
-        return context
-
-    def form_valid(self, form):
-        # کاربر ذخیره میشه اما دیگه لاگین نمیشه تا مجبور بشه پروسه احراز هویت رو طی کنه
-        form.save()
-
-        messages.success(self.request, "ثبت‌نام با موفقیت انجام شد! لطفاً برای ادامه وارد حساب کاربری خود شوید.")
-
-        # استخراج next به صورت ایمن
-        next_url = self.request.POST.get('next') or self.request.GET.get('next')
-        login_url = reverse('accounts:login')
-
-        # اگر next وجود داشت، کاربر رو با همون next می‌فرستیم صفحه لاگین
+    def get(self, request, *args, **kwargs):
+        next_url = request.GET.get('next')
         if next_url:
-            return redirect(f"{login_url}?next={next_url}")
-        else:
-            return redirect(login_url)
-
-    def form_invalid(self, form):
-        messages.error(self.request, "ثبت‌نام با خطا مواجه شد. لطفاً فرم را با دقت بررسی کنید.")
-        return super().form_invalid(form)
+            return redirect(f"/accounts/login/?next={next_url}")
+        return redirect('accounts:login')
 
 
 def login_view(request):
-    # اگر کاربر لاگین است، مستقیماً به صفحه اصلی هدایت شود
+    """ورود و ثبت‌نام یکپارچه فقط با شماره موبایل و ارسال کد OTP"""
     if request.user.is_authenticated:
         return redirect('core:home')
 
+    next_url = request.POST.get('next') or request.GET.get('next')
+
     if request.method == 'POST':
-        form = LoginForm(request.POST)
+        form = PhoneAuthForm(request.POST)
 
         if form.is_valid():
-            # استخراج دیتای تمیز شده از فرم
-            username = form.cleaned_data.get('username')
-            password = form.cleaned_data.get('password')
+            phone = form.cleaned_data['phone']
 
-            user = None
-            try:
-                # ۱. جستجوی مستقیم کاربر با نام کاربری
-                user_obj = User.objects.get(username=username)
+            # ۱. بررسی وضعیت مسدودی کاربر در صورت وجود حساب قبلی
+            existing_user = User.objects.filter(phone=phone).first()
+            if existing_user and getattr(existing_user, 'is_blocked', False):
+                messages.error(request, "حساب کاربری شما مسدود شده است. لطفاً با پشتیبانی تماس بگیرید.")
+                return render(request, 'accounts/login.html', {'form': form, 'next_url': next_url})
 
-                # ۲. بررسی امن و رمزنگاری‌شده پسورد
-                if user_obj.check_password(password):
-                    user = user_obj
-                    # 🔥 نکته فوق‌حیاتی: برای اینکه تابع login() در مرحله بعد (verify_otp)
-                    # دچار ارور نشود، باید backend را به صورت دستی ست کنیم:
-                    user.backend = 'django.contrib.auth.backends.ModelBackend'
-            except User.DoesNotExist:
-                # اگر کاربری با این نام کاربری اصلاً وجود نداشت
-                pass
+            # ۲. تولید کد ۵ رقمی و ارسال پیامک با پترن کاوه‌نگار (otptemplate)
+            otp_code = generate_otp_code()
+            sms_sent = send_otp_sms(phone, otp_code)
 
-            if user is not None:
+            if sms_sent:
+                masked_phone = f"{phone[:4]}***{phone[-4:]}"
 
-                # 💥 احراز هویت مرحله اول موفق بود 💥
+                # ذخیره اطلاعات در سشن برای مرحله تایید کد
+                request.session['auth_phone'] = phone
+                request.session['otp_code'] = str(otp_code)
+                request.session['masked_phone'] = masked_phone
 
-                # ۱. تولید کد تایید ۵ رقمی
-                otp_code = generate_otp_code()
+                if next_url:
+                    request.session['next_url'] = next_url
 
-                # ۲. استخراج شماره موبایل کاربر از دیتابیس (چون کاربر با username لاگین کرده است)
-                user_phone = user.phone
-
-                # ۳. ارسال پیامک به شماره موبایل کاربر
-                sms_sent = send_otp_sms(user_phone, otp_code)
-
-                if sms_sent:
-                    masked_phone = f"{user_phone[:4]}***{user_phone[-4:]}"
-
-                    request.session['auth_user_id'] = str(user.id)
-                    request.session['otp_code'] = otp_code
-                    request.session['masked_phone'] = masked_phone
-
-                    # 🔥 تغییر حیاتی: ذخیره next_url در سشن برای استفاده در صفحه verify_otp 🔥
-                    # دقت کن که باید قبل از این خط، next_url رو استخراج کرده باشی
-                    current_next_url = request.POST.get('next') or request.GET.get('next')
-                    if current_next_url:
-                        request.session['next_url'] = current_next_url
-
-                    return redirect('accounts:verify_otp')
-                else:
-                    messages.error(request, "متأسفانه در ارسال پیامک مشکلی رخ داد. لطفاً دوباره تلاش کنید.")
+                return redirect('accounts:verify_otp')
             else:
-                messages.error(request, "نام کاربری یا رمز عبور اشتباه است.")
-
+                messages.error(request, "در ارسال پیامک تایید مشکلی رخ داد. لطفاً لحظاتی دیگر دوباره تلاش کنید.")
         else:
-            # اگر فرم ولید نباشد
-            messages.error(request, "لطفاً اطلاعات را با فرمت صحیح وارد کنید.")
+            messages.error(request, "لطفاً شماره موبایل معتبر وارد کنید.")
     else:
-        # اگر درخواست GET بود، یک فرم خالی می‌سازیم
-        form = LoginForm()
+        form = PhoneAuthForm()
 
-    next_url = request.POST.get('next') or request.GET.get('next')
-    # فرم را حتماً به کانتکست پاس می‌دهیم تا در HTML رندر شود
-    context = {
+    return render(request, 'accounts/login.html', {
         'form': form,
         'next_url': next_url,
-    }
-    return render(request, 'accounts/login.html', context)
-
-
-class UserLogoutView(View):
-    """
-    ویو حرفه‌ای برای خروج کاربر.
-    """
-
-    def get(self, request):
-        if request.user.is_authenticated:
-            logout(request)
-            messages.success(request, "با موفقیت از حساب کاربری خود خارج شدید.", "success")
-        return redirect('core:home')
+    })
 
 
 def verify_otp_view(request):
-    """
-    ویوی بررسی کد تایید پیامکی و تکمیل فرآیند ورود دو مرحله‌ای
-    """
-    user_id = request.session.get('auth_user_id')
-    saved_otp = str(request.session.get('otp_code'))
+    """تایید کد ۵ رقمی پیامکی و ساخت/ورود خودکار کاربر"""
+    auth_phone = request.session.get('auth_phone')
+    saved_otp = str(request.session.get('otp_code', ''))
     masked_phone = request.session.get('masked_phone')
 
-    if not user_id or not saved_otp:
-        messages.warning(request, "نشست شما منقضی شده یا نامعتبر است. لطفاً ابتدا لاگین کنید.")
+    if not auth_phone or not saved_otp:
+        messages.warning(request, "نشست شما منقضی شده است. لطفاً شماره موبایل خود را دوباره وارد کنید.")
         return redirect('accounts:login')
 
     if request.method == 'POST':
-        entered_otp = request.POST.get('otp_code')
+        entered_otp = request.POST.get('otp_code', '').strip()
+
+        # تبدیل اعداد فارسی و عربی به انگلیسی برای جلوگیری از خطای کیبورد فارسی
+        persian_digits = '۰۱۲۳۴۵۶۷۸۹'
+        arabic_digits = '٠١٢٣٤٥٦٧٨٩'
+        for i in range(10):
+            entered_otp = entered_otp.replace(persian_digits[i], str(i)).replace(arabic_digits[i], str(i))
 
         if entered_otp == saved_otp:
-            try:
-                user = User.objects.get(id=user_id)
+            user = User.objects.filter(phone=auth_phone).first()
 
-                # تایید شماره موبایل در دیتابیس
+            # اگر کاربر اولین بار است وارد می‌شود، حساب کاربری به صورت خودکار ساخته می‌شود
+            if not user:
+                while True:
+                    generated_username = f"u{uuid.uuid4().hex[:9]}"
+                    if not User.objects.filter(username=generated_username).exists():
+                        break
+
+                user = User.objects.create_user(
+                    phone=auth_phone,
+                    username=generated_username,
+                    is_verified=True
+                )
+            else:
                 if not getattr(user, 'is_verified', True):
                     user.is_verified = True
-                    user.save()
+                    user.save(update_fields=['is_verified'])
 
-                # 🔥 لاگین کاربر در سیستم 🔥
-                login(request, user)
+            # لاگین کردن کاربر در سیستم
+            user.backend = 'django.contrib.auth.backends.ModelBackend'
+            login(request, user)
 
-                # پاکسازی اطلاعات موقت احراز هویت از سشن
-                request.session.pop('auth_user_id', None)
-                request.session.pop('otp_code', None)
-                request.session.pop('masked_phone', None)
+            # پاکسازی اطلاعات موقت احراز هویت از سشن
+            request.session.pop('auth_phone', None)
+            request.session.pop('otp_code', None)
+            request.session.pop('masked_phone', None)
 
-                messages.success(request, "خوش آمدید! ورود با موفقیت انجام شد.")
+            messages.success(request, "خوش آمدید! ورود با موفقیت انجام شد.")
 
-                # ==========================================
-                # 💥 جادوی انتقال مسیر (next) با امنیت کامل 💥
-                # ==========================================
-                # ۱. استخراج next_url از سشن
-                next_url = request.session.pop('next_url', None)
-
-                # ۲. ریدایرکت امن با بررسی دامین مجاز
-                if next_url and url_has_allowed_host_and_scheme(url=next_url, allowed_hosts={request.get_host()}):
-                    return redirect(next_url)
-                else:
-                    return redirect('core:home')
-                # ==========================================
-
-            except User.DoesNotExist:
-                messages.error(request, "کاربر مورد نظر یافت نشد.")
-                return redirect('accounts:login')
+            # هدایت امن به مسیر مقصد (next) یا صفحه اصلی
+            next_url = request.session.pop('next_url', None)
+            if next_url and url_has_allowed_host_and_scheme(url=next_url, allowed_hosts={request.get_host()}):
+                return redirect(next_url)
+            return redirect('core:home')
         else:
             messages.error(request, "کد تایید وارد شده اشتباه است. لطفاً دوباره بررسی کنید.")
 
-    context = {
+    return render(request, 'accounts/verify.html', {
         'masked_phone': masked_phone
-    }
-    return render(request, 'accounts/verify.html', context)
+    })
 
 
 @require_POST
 def resend_otp_view(request):
-    """
-    ویوی AJAX برای ارسال مجدد کد تایید
-    """
-    user_id = request.session.get('auth_user_id')
+    """ویوی AJAX برای ارسال مجدد کد تایید ۵ رقمی"""
+    auth_phone = request.session.get('auth_phone')
 
-    if not user_id:
-        return JsonResponse({'status': 'error', 'message': 'نشست شما منقضی شده است. لطفا دوباره لاگین کنید.'},
-                            status=400)
+    if not auth_phone:
+        return JsonResponse({
+            'status': 'error',
+            'message': 'نشست شما منقضی شده است. لطفاً شماره موبایل را دوباره وارد کنید.'
+        }, status=400)
 
-    try:
-        user = User.objects.get(id=user_id)
+    new_otp = generate_otp_code()
+    sms_sent = send_otp_sms(auth_phone, new_otp)
 
-        # تولید کد ۵ رقمی جدید
-        new_otp = str(random.randint(10000, 99999))
-        request.session['otp_code'] = new_otp
+    if sms_sent:
+        request.session['otp_code'] = str(new_otp)
+        return JsonResponse({
+            'status': 'success',
+            'message': 'کد تایید جدید با موفقیت پیامک شد.'
+        })
+    else:
+        return JsonResponse({
+            'status': 'error',
+            'message': 'خطا در ارسال مجدد پیامک. لطفاً لحظاتی دیگر تلاش کنید.'
+        }, status=500)
 
-        send_otp_sms(user.phone, new_otp)
 
-        print(f"--- [RESEND] New OTP for user {user.phone} is: {new_otp} ---")
+class UserLogoutView(View):
+    """خروج ایمن کاربر از حساب کاربری"""
 
-        return JsonResponse({'status': 'success', 'message': 'کد تایید جدید با موفقیت پیامک شد.'})
-
-    except User.DoesNotExist:
-        return JsonResponse({'status': 'error', 'message': 'کاربر یافت نشد.'}, status=404)
+    def get(self, request):
+        if request.user.is_authenticated:
+            logout(request)
+            messages.success(request, "با موفقیت از حساب کاربری خود خارج شدید.")
+        return redirect('core:home')
 
 
 @login_required(login_url='accounts:login')
 def profile_dashboard_view(request):
     plans = PricingPlan.objects.prefetch_related('features').all()
-
-    context = {
+    return render(request, 'accounts/dashboard/profile.html', {
         'has_license': False,
         'plans': plans,
-    }
-
-    return render(request, 'accounts/dashboard/profile.html', context)
+    })
 
 
-@login_required
+@login_required(login_url='accounts:login')
 def checkout_view(request, plan_id):
-    # فرض می‌کنیم شماره تلفن در مدل یوزر شما ذخیره شده است
-    # اگر شماره تلفن وجود داشته باشد، آن را به تمپلیت می‌فرستیم
-    context = {
+    return render(request, 'accounts/dashboard/checkout.html', {
         'plan_id': plan_id,
-        'user_phone': getattr(request.user, 'phone_number', '')  # جایگزین با فیلد دقیق مدل خودت
-    }
-    return render(request, 'accounts/dashboard/checkout.html', context)
+        'user_phone': getattr(request.user, 'phone', '')
+    })

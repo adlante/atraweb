@@ -1,0 +1,364 @@
+{% extends 'parent/base.html' %}
+{% load static %}
+
+{% block title %}پشتیبانی آنلاین آترا | گفتگو با کارشناسان فنی{% endblock %}
+
+{% block extra_css %}
+<style>
+    .atra-chat-section {
+        max-width: 960px;
+        margin: 36px auto 60px;
+        padding: 0 16px;
+    }
+    .atra-chat-card {
+        background: #ffffff;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 24px 60px -15px rgba(11, 25, 44, 0.16);
+        border: 1px solid #e2e8f0;
+        display: flex;
+        flex-direction: column;
+        height: 74vh;
+        min-height: 540px;
+        max-height: 760px;
+    }
+    .atra-chat-header {
+        background: linear-gradient(135deg, #0b192c 0%, #132a4a 100%);
+        color: #ffffff;
+        padding: 18px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .atra-chat-agent {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+    .atra-agent-avatar {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        background: rgba(16, 185, 129, 0.16);
+        border: 1px solid rgba(52, 211, 153, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #34d399;
+        position: relative;
+    }
+    .atra-online-dot {
+        position: absolute;
+        bottom: -2px;
+        right: -2px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #10b981;
+        border: 2px solid #0b192c;
+    }
+    .atra-agent-info h2 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+        color: #ffffff;
+    }
+    .atra-agent-info span {
+        font-size: 12.5px;
+        color: #94a3b8;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 3px;
+    }
+    .atra-status-bullet {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #10b981;
+        display: inline-block;
+    }
+    .atra-user-pill {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        color: #e2e8f0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        direction: ltr;
+    }
+    .atra-chat-body {
+        flex: 1;
+        padding: 24px;
+        overflow-y: auto;
+        background: #f8fafc;
+        background-image: radial-gradient(#cbd5e1 0.8px, transparent 0.8px);
+        background-size: 20px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+    .atra-msg-row {
+        display: flex;
+        flex-direction: column;
+        max-width: 76%;
+        animation: msgFadeIn 0.25s ease;
+    }
+    .atra-msg-row.user-msg {
+        align-self: flex-start;
+    }
+    .atra-msg-row.admin-msg {
+        align-self: flex-end;
+    }
+    .atra-msg-bubble {
+        padding: 13px 17px;
+        border-radius: 18px;
+        font-size: 14px;
+        line-height: 1.75;
+        word-wrap: break-word;
+        white-space: pre-line;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    .user-msg .atra-msg-bubble {
+        background: linear-gradient(135deg, #047857 0%, #059669 100%);
+        color: #ffffff;
+        border-bottom-right-radius: 4px;
+    }
+    .admin-msg .atra-msg-bubble {
+        background: #ffffff;
+        color: #0f172a;
+        border: 1px solid #e2e8f0;
+        border-bottom-left-radius: 4px;
+    }
+    .atra-msg-meta {
+        font-size: 11px;
+        color: #64748b;
+        margin-top: 5px;
+        padding: 0 4px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .user-msg .atra-msg-meta {
+        justify-content: flex-start;
+    }
+    .admin-msg .atra-msg-meta {
+        justify-content: flex-end;
+    }
+    .atra-chat-footer {
+        background: #ffffff;
+        padding: 14px 20px;
+        border-top: 1px solid #e2e8f0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .atra-chat-input {
+        flex: 1;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 14px;
+        padding: 12px 16px;
+        font-family: inherit;
+        font-size: 14px;
+        resize: none;
+        max-height: 110px;
+        min-height: 48px;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .atra-chat-input:focus {
+        border-color: #059669;
+        box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+    }
+    .atra-chat-send-btn {
+        background: linear-gradient(135deg, #047857 0%, #059669 100%);
+        color: #ffffff;
+        border: none;
+        border-radius: 14px;
+        height: 48px;
+        padding: 0 22px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: transform 0.15s, box-shadow 0.2s;
+        flex-shrink: 0;
+    }
+    .atra-chat-send-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 20px -6px rgba(5, 150, 105, 0.5);
+    }
+    .atra-chat-send-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+    }
+    @keyframes msgFadeIn {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 640px) {
+        .atra-chat-section { margin: 16px auto 32px; }
+        .atra-chat-card { height: 80vh; border-radius: 16px; }
+        .atra-msg-row { max-width: 88%; }
+        .atra-user-pill { display: none; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="atra-chat-section">
+    <div class="atra-chat-card">
+        <div class="atra-chat-header">
+            <div class="atra-chat-agent">
+                <div class="atra-agent-avatar">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                        <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+                    </svg>
+                    <span class="atra-online-dot"></span>
+                </div>
+                <div class="atra-agent-info">
+                    <h2>پشتیبانی آنلاین و مشاوره فنی آترا</h2>
+                    <span><i class="atra-status-bullet"></i> پاسخگویی مستقیم تیم مهندسی</span>
+                </div>
+            </div>
+            <div class="atra-user-pill">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <span>{{ request.user.phone|default:request.user.username }}</span>
+            </div>
+        </div>
+
+        <div class="atra-chat-body" id="chatMessagesBox">
+            {% for msg in chat_messages %}
+                <div class="atra-msg-row {% if msg.is_admin %}admin-msg{% else %}user-msg{% endif %}" data-msg-id="{{ msg.id }}">
+                    <div class="atra-msg-bubble">{{ msg.text }}</div>
+                    <div class="atra-msg-meta">
+                        <span>{% if msg.is_admin %}تیم فنی آترا{% else %}شما{% endif %}</span>
+                        <span>•</span>
+                        <span>{{ msg.created_at|time:"H:i" }}</span>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <form class="atra-chat-footer" id="chatSendForm">
+            {% csrf_token %}
+            <textarea
+                id="chatInput"
+                class="atra-chat-input"
+                rows="1"
+                placeholder="پیام یا شرح پروژه خود را بنویسید... (Enter برای ارسال)"
+                required
+            ></textarea>
+            <button type="submit" class="atra-chat-send-btn" id="chatSendBtn">
+                <span>ارسال</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform: scaleX(-1);">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const chatBox = document.getElementById('chatMessagesBox');
+    const chatForm = document.getElementById('chatSendForm');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('chatSendBtn');
+    const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+    function scrollToBottom() {
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+    scrollToBottom();
+
+    function getLastMessageId() {
+        const items = chatBox.querySelectorAll('.atra-msg-row[data-msg-id]');
+        if (!items.length) return 0;
+        return parseInt(items[items.length - 1].getAttribute('data-msg-id')) || 0;
+    }
+
+    function appendMessage(msg) {
+        if (chatBox.querySelector(`.atra-msg-row[data-msg-id="${msg.id}"]`)) return;
+
+        const row = document.createElement('div');
+        row.className = `atra-msg-row ${msg.is_admin ? 'admin-msg' : 'user-msg'}`;
+        row.setAttribute('data-msg-id', msg.id);
+
+        const bubble = document.createElement('div');
+        bubble.className = 'atra-msg-bubble';
+        bubble.textContent = msg.text;
+
+        const meta = document.createElement('div');
+        meta.className = 'atra-msg-meta';
+        meta.innerHTML = `<span>${msg.is_admin ? 'تیم فنی آترا' : 'شما'}</span><span>•</span><span>${msg.time}</span>`;
+
+        row.appendChild(bubble);
+        row.appendChild(meta);
+        chatBox.appendChild(row);
+        scrollToBottom();
+    }
+
+    chatInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            chatForm.dispatchEvent(new Event('submit'));
+        }
+    });
+
+    chatForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const text = chatInput.value.trim();
+        if (!text) return;
+
+        sendBtn.disabled = true;
+        chatInput.value = '';
+
+        try {
+            const res = await fetch("{% url 'core:support_send_api' %}", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrfToken
+                },
+                body: JSON.stringify({ text: text })
+            });
+            const data = await res.json();
+            if (data.status === 'success') {
+                appendMessage(data.message);
+            }
+        } catch (err) {
+            console.error(err);
+        } finally {
+            sendBtn.disabled = false;
+            chatInput.focus();
+        }
+    });
+
+    setInterval(async function () {
+        const lastId = getLastMessageId();
+        try {
+            const res = await fetch(`{% url 'core:support_fetch_api' %}?last_id=${lastId}`);
+            const data = await res.json();
+            if (data.status === 'success' && data.messages.length) {
+                data.messages.forEach(appendMessage);
+            }
+        } catch (err) {}
+    }, 3000);
+});
+</script>
+{% endblock %}

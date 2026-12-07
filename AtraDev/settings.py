@@ -3,29 +3,29 @@ Django settings for AtraDev project.
 """
 import os
 from pathlib import Path
+from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = os.getenv(
-    'DJANGO_SECRET_KEY',
-    'django-insecure-z(mf%g7cp-$7yx3+#ji!det*rz2&5d5t1akiss6@o@v39&_kni'
-)
+# بارگذاری متغیرهای محیطی از فایل .env
+load_dotenv(BASE_DIR / '.env')
 
-# دیباگ در سرور False است (در صورت نیاز به عیب‌یابی موقت True کنید)
-DEBUG = False
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY')
+if not SECRET_KEY:
+    raise ValueError("DJANGO_SECRET_KEY در فایل .env تنظیم نشده است.")
+
+DEBUG = os.getenv('DJANGO_DEBUG', 'False') == 'True'
 
 ALLOWED_HOSTS = [
-    'atraweb.com',
-    'www.atraweb.com',
-    '46.249.101.21',
-    '127.0.0.1',
-    'localhost',
+    host.strip()
+    for host in os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
+    if host.strip()
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    'https://atraweb.com',
-    'https://www.atraweb.com',
-    'http://46.249.101.21',
+    origin.strip()
+    for origin in os.getenv('CSRF_TRUSTED_ORIGINS', 'http://127.0.0.1:8000,http://localhost:8000').split(',')
+    if origin.strip()
 ]
 
 # به Nginx اعلام می‌کند که درخواست امن از طریق HTTPS ارسال شده است
@@ -82,7 +82,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': os.getenv('DB_NAME', 'atraweb_db'),
         'USER': os.getenv('DB_USER', 'atra_user'),
-        'PASSWORD': os.getenv('DB_PASSWORD', 'AtraPassword2026!'),
+        'PASSWORD': os.getenv('DB_PASSWORD'),
         'HOST': os.getenv('DB_HOST', 'localhost'),
         'PORT': os.getenv('DB_PORT', '5432'),
     }
@@ -111,7 +111,4 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 AUTH_USER_MODEL = 'accounts.User'
 
 # Kavenegar SMS Settings
-KAVENEGAR_API_KEY = os.getenv(
-    'KAVENEGAR_API_KEY',
-    '69774173642F463872543766426737375334486F66736869554B457973454B784331584D30794M6A4548303D'
-)
+KAVENEGAR_API_KEY = os.getenv('KAVENEGAR_API_KEY')
