@@ -2,8 +2,7 @@
 {% load static %}
 
 {% block title %}آموزش جامع داکر کامپوز (Docker Compose) از صفر تا استقرار در پروداکشن | آتراوب{% endblock %}
-{% block meta_description %}آموزش کامل و اصولی Docker Compose به زبان ساده؛ کالبدشکافی فایل docker-compose.yml، آموزش خط‌به‌خط دیپلوی Django، PostgreSQL و Nginx، مدیریت Volume و Network به همراه دستورات کاربردی.{% endblock %}
-{% block meta_keywords %}داکر کامپوز چیست, آموزش داکر کامپوز, docker compose چیست, فایل docker-compose.yml, دستورات docker compose, آموزش داکرایز جنگو, docker compose up{% endblock %}
+{% block meta_description %}آموزش کامل و اصولی Docker Compose به زبان ساده؛ کالبدشکافی فایل docker-compose.yml، آموزش خط‌به‌خط دیپلوی Django، PostgreSQL، Redis و Nginx با رعایت استانداردهای امنیتی پروداکشن.{% endblock %}
 
 {% block extra_schema %}
 <script type="application/ld+json">
@@ -15,8 +14,16 @@
       "headline": "آموزش جامع داکر کامپوز (Docker Compose) از صفر تا استقرار در پروداکشن",
       "description": "راهنمای کامل و عملی Docker Compose، بررسی ساختار فایل YAML، شبکه‌سازی، ذخیره‌سازی پایدار با Volume و راه‌اندازی کامل استک Django + PostgreSQL + Redis + Nginx.",
       "inLanguage": "fa-IR",
-      "author": {"@type": "Organization", "name": "آتراوب", "url": "https://atraweb.com"},
-      "publisher": {"@type": "Organization", "name": "آتراوب"},
+      "author": {
+        "@type": "Organization",
+        "name": "آتراوب",
+        "url": "https://atraweb.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "آتراوب",
+        "url": "https://atraweb.com"
+      },
       "datePublished": "2026-12-09",
       "dateModified": "2026-12-09"
     },
@@ -53,6 +60,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "دستور depends_on به تنهایی فقط ترتیب استارت شدن کانتینرها را مشخص می‌کند، نه آماده شدن سرویس داخل آن را. برای حل قطعی این مشکل باید از ترکیب healthcheck در سرویس دیتابیس و شرط condition: service_healthy در بخش depends_on بک‌اند استفاده کنید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چرا بعد از تغییر در کدهای پروژه، تغییرات داخل کانتینر اعمال نمی‌شود؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در محیط پروداکشن کدها داخل ایمیج کپی (COPY . /app/) می‌شوند. بنابراین هر بار که کد جدیدی را از Git دریافت (Pull) می‌کنید، باید دستور docker compose up -d --build را بزنید تا داکر ایمیج جدید را با کدهای به‌روز بسازد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چطور حجم دیسک سرور را از ایمیج‌های قدیمی و بلااستفاده داکر پاکسازی کنیم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بعد از چند بار بیلد گرفتن، ایمیج‌های قدیمی (Dangling Images) فضای دیسک را پر می‌کنند. با اجرای دستور docker image prune -f می‌توانید بدون آسیب به کانتینرهای فعال و دیتابیس، ایمیج‌های بلااستفاده را پاک کنید."
           }
         }
       ]
@@ -285,7 +308,9 @@
         color: #e2e8f0;
         padding: 4px 12px;
         border-radius: 6px;
+        font-family: var(--font-main), Tahoma, sans-serif;
         font-size: 0.76rem;
+        direction: rtl;
         cursor: pointer;
         transition: all 0.2s ease;
     }
@@ -333,6 +358,40 @@
 
     .callout-info .callout-title { color: #38bdf8; }
     .callout-warn .callout-title { color: #fbbf24; }
+
+    /* بنر فراخوان میان‌متن (Inline CTA) */
+    .art-inline-cta {
+        background: rgba(15, 23, 42, 0.85);
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        border-right: 4px solid #10b981;
+        border-radius: 14px;
+        padding: 18px 22px;
+        margin: 34px 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+    }
+
+    .art-inline-cta span {
+        font-size: 0.94rem;
+        color: #e2e8f0;
+    }
+
+    .art-inline-cta a {
+        color: #34d399;
+        font-weight: 800;
+        text-decoration: none;
+        font-size: 0.92rem;
+        white-space: nowrap;
+        transition: color 0.2s ease;
+    }
+
+    .art-inline-cta a:hover {
+        color: #6ee7b7;
+        text-decoration: underline;
+    }
 
     /* جدول دستورات */
     .art-table-wrap {
@@ -582,9 +641,9 @@
 └── docker-compose.yml</code></pre>
                 </div>
 
-                <h3>گام اول: ساخت Dockerfile بهینه برای بک‌اند</h3>
+                <h3>گام اول: ساخت Dockerfile امن و بهینه برای بک‌اند</h3>
                 <p>
-                    ابتدا باید به داکر بگوییم چطور محیط اجرای پایتون و پروژه جنگو را بسازد. این کد را در فایل <code>Dockerfile</code> قرار می‌دهیم:
+                    ابتدا باید به داکر بگوییم چطور محیط اجرای پایتون و پروژه جنگو را بسازد. برای رعایت استانداردهای امنیتی پروداکشن، یک کاربر غیر-روت (<code>appuser</code>) نیز تعریف می‌کنیم تا اپلیکیشن با دسترسی <code>root</code> اجرا نشود:
                 </p>
 
                 <div class="code-card">
@@ -610,7 +669,14 @@ COPY requirements.txt /app/
 RUN pip install --no-cache-dir -r requirements.txt
 
 # کپی کردن کل سورس‌کد پروژه
-COPY . /app/</code></pre>
+COPY . /app/
+
+# ساخت کاربر غیر-روت و تنظیم دسترسی پوشه‌های استاتیک و مدیا
+RUN useradd -m -r appuser \
+    && mkdir -p /app/staticfiles /app/media \
+    && chown -R appuser:appuser /app
+
+USER appuser</code></pre>
                 </div>
 
                 <h3>گام دوم: ساخت فایل .env برای اطلاعات محرمانه</h3>
@@ -637,7 +703,7 @@ REDIS_URL=redis://redis:6379/0</code></pre>
 
                 <h3>گام سوم: نوشتن فایل کامل docker-compose.yml</h3>
                 <p>
-                    حالا تمام قطعات پازل را در فایل <code>docker-compose.yml</code> به هم متصل می‌کنیم:
+                    حالا تمام قطعات پازل را در فایل <code>docker-compose.yml</code> به هم متصل می‌کنیم. برای حفظ صف تسک‌های Celery هنگام ری‌استارت، برای Redis نیز حافظه پایدار (<code>appendonly yes</code>) فعال شده است:
                 </p>
 
                 <div class="code-card">
@@ -648,7 +714,6 @@ REDIS_URL=redis://redis:6379/0</code></pre>
                     <pre><code>services:
   db:
     image: postgres:16-alpine
-    container_name: project_postgres
     restart: always
     env_file:
       - .env
@@ -664,18 +729,18 @@ REDIS_URL=redis://redis:6379/0</code></pre>
 
   redis:
     image: redis:7-alpine
-    container_name: project_redis
     restart: always
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
     networks:
       - backend_net
 
   web:
     build: .
-    container_name: project_django
     restart: always
     command: >
-      sh -c "python manage.py migrate --noinput &&
-             python manage.py collectstatic --noinput &&
+      sh -c "python manage.py collectstatic --noinput &&
              gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3"
     volumes:
       - static_volume:/app/staticfiles
@@ -694,6 +759,7 @@ REDIS_URL=redis://redis:6379/0</code></pre>
 
 volumes:
   postgres_data:
+  redis_data:
   static_volume:
   media_volume:
 
@@ -702,13 +768,20 @@ networks:
     driver: bridge</code></pre>
                 </div>
 
+                <!-- بنر فراخوان میان‌متن -->
+                <div class="art-inline-cta">
+                    <span>⚡ درگیر راه‌اندازی سرور یا بهینه‌سازی معماری استقرار پروژه خود هستید؟</span>
+                    <a href="{% url 'core:devops_docker_container' %}">مشاوره و پیاده‌سازی زیرساخت توسط تیم آتراوب ←</a>
+                </div>
+
                 <h2 id="healthcheck">۵. ترفند حیاتی Healthcheck و امنیت پورت‌ها</h2>
                 <p>
-                    در فایل بالایی دو نکته مهندسی بسیار مهم وجود دارد که تفاوت یک کانفیگ آماتور و یک زیرساخت پروداکشن را رقم می‌زند:
+                    در فایل بالایی چند نکته مهندسی بسیار مهم وجود دارد که تفاوت یک کانفیگ آماتور و یک زیرساخت پروداکشن را رقم می‌زند:
                 </p>
                 <ol>
                     <li><strong>استفاده از <code>service_healthy</code>:</strong> اگر فقط بنویسید <code>depends_on: [db]</code>، داکر به محض روشن شدن کانتینر دیتابیس، جنگو را اجرا می‌کند؛ در حالی که دیتابیس هنوز در حال راه‌اندازی اولیه است و جنگو با خطای <code>Connection Refused</code> کرش می‌کند! بخش <code>healthcheck</code> هر ۵ ثانیه با ابزار <code>pg_isready</code> دیتابیس را تست می‌کند و تا زمانی که کاملاً آماده پذیرش اتصال نباشد، اجازه استارت به جنگو نمی‌دهد.</li>
                     <li><strong>بایند کردن پورت روی لوکال‌هاست (<code>127.0.0.1:8000:8000</code>):</strong> با این کار، پورت ۸۰۰۰ مستقیماً به اینترنت عمومی باز نمی‌شود و فقط وب‌سرور Nginx که روی همان سرور نصب است می‌تواند ترافیک HTTPS را به آن هدایت کند.</li>
+                    <li><strong>اجرای مجزای مایگریشن‌ها:</strong> در محیط پروداکشن، بهتر است دستور <code>python manage.py migrate</code> را به جای قرار دادن در استارت کانتینر (که هنگام افزایش تعداد کانتینرها باعث تداخل می‌شود)، پس از بالا آمدن سرویس با دستور یک‌باره <code>docker compose exec web python manage.py migrate</code> اجرا کنید.</li>
                 </ol>
 
                 <div class="callout-box callout-warn">
@@ -743,8 +816,8 @@ networks:
                                 <td>نمایش ۱۰۰ خط آخر و دنبال کردن زنده لاگ‌های سرویس <code>web</code> برای دیباگ</td>
                             </tr>
                             <tr>
-                                <td><code>docker compose exec web python manage.py createsuperuser</code></td>
-                                <td>اجرای مستقیم دستورات مدیریتی جنگو یا Bash در داخل کانتینر در حال اجرا</td>
+                                <td><code>docker compose exec web python manage.py migrate</code></td>
+                                <td>اعمال ایمن مایگریشن‌های دیتابیس و اجرای دستورات مدیریتی جنگو در کانتینر فعال</td>
                             </tr>
                             <tr>
                                 <td><code>docker compose restart web</code></td>
@@ -759,6 +832,34 @@ networks:
                 </div>
 
                 <h2 id="faq">۷. سوالات متداول و عیب‌یابی خطاهای رایج</h2>
+
+                <div class="art-faq-item">
+                    <h3>تفاوت اصلی Docker و Docker Compose چیست؟</h3>
+                    <p>
+                        داکر (Docker) ابزاری برای ساخت ایمیج و اجرای تک‌کانتینرها است؛ اما داکر کامپوز (Docker Compose) ابزاری برای تعریف، اتصال شبکه‌ای و اجرای هم‌زمان چندین کانتینر وابسته به هم (مثل بک‌اند، دیتابیس، کش و وب‌سرور) تنها با یک فایل YAML و یک دستور است.
+                    </p>
+                </div>
+
+                <div class="art-faq-item">
+                    <h3>تفاوت دستور docker-compose up با docker compose up چیست؟</h3>
+                    <p>
+                        نسخه قدیمی داکر کامپوز (V1) یک اسکریپت مجزای پایتونی بود و با خط تیره (<code>docker-compose</code>) اجرا می‌شد. در نسخه‌های جدید داکر (Compose V2)، این ابزار مستقیماً داخل هسته Docker CLI ادغام شده و بدون خط تیره (<code>docker compose</code>) با سرعت و پایداری بسیار بالاتر اجرا می‌شود.
+                    </p>
+                </div>
+
+                <div class="art-faq-item">
+                    <h3>آیا برای محیط پروداکشن (Production) می‌توان از Docker Compose استفاده کرد؟</h3>
+                    <p>
+                        بله، برای ۹۰ درصد پروژه‌های تک‌سروری (حتی با ترافیک بالا)، Docker Compose بهترین، ساده‌ترین و پایدارترین ابزار استقرار در محیط پروداکشن است. تنها زمانی که نیاز به توزیع کانتینرها روی چندین سرور مجزا (Multi-Node Clustering) داشته باشید، به سراغ Kubernetes می‌روید.
+                    </p>
+                </div>
+
+                <div class="art-faq-item">
+                    <h3>چطور مطمئن شویم کانتینر بک‌اند قبل از آماده شدن کامل دیتابیس اجرا نشود؟</h3>
+                    <p>
+                        دستور <code>depends_on</code> به تنهایی فقط ترتیب استارت شدن کانتینرها را مشخص می‌کند، نه آماده شدن سرویس داخل آن را. برای حل قطعی این مشکل باید از ترکیب <code>healthcheck</code> در سرویس دیتابیس و شرط <code>condition: service_healthy</code> در بخش <code>depends_on</code> بک‌اند استفاده کنید.
+                    </p>
+                </div>
 
                 <div class="art-faq-item">
                     <h3>چرا بعد از تغییر در کدهای پروژه، تغییرات داخل کانتینر اعمال نمی‌شود؟</h3>
