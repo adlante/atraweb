@@ -1,7 +1,7 @@
 {% extends 'parent/base.html' %}
 {% load static %}
 
-{% block title %}مرجع مقالات و مستندات تخصصی هوش مصنوعی، RAG و مهندسی نرم‌افزار | استودیو آترا{% endblock %}
+{% block title %}مرجع مقالات و مستندات تخصصی هوش مصنوعی، RAG و مهندسی نرم‌افزار | آتراوب{% endblock %}
 {% block meta_description %}جامع‌ترین راهنمای فنی استقرار پایگاه دانش سازمانی RAG، مقایسه دیتابیس‌های برداری Qdrant و ChromaDB، فاین‌تیونینگ مدل‌های زبانی (LoRA)، توسعه بک‌اند مقیاس‌پذیر با Django و اپلیکیشن‌های چندسکویی Flutter.{% endblock %}
 
 {% block extra_css %}
@@ -109,19 +109,22 @@
         .stat-val { color: #10b981; font-weight: bold; font-family: monospace; font-size: 1rem; }
 
         /* سرفصل دسته‌بندی مقالات */
+              /* سرفصل دسته‌بندی مقالات */
         .section-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
             margin-bottom: 35px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 16px;
         }
         .section-header h2 {
-            font-size: 1.55rem;
-            font-weight: 800;
-            color: #f1f5f9;
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: #0f172a;
+            margin: 0;
         }
+
 
         /* گرید مقالات */
         .atra-resource-grid {
@@ -166,17 +169,20 @@
             height: 200px;
             background: #030712;
             overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
         }
 
-        .atra-resource-card-img {
+        .atra-resource-card-img-wrapper svg {
             width: 100%;
             height: 100%;
-            object-fit: cover;
             transition: transform 0.5s ease;
         }
 
-        .atra-resource-card:hover .atra-resource-card-img {
-            transform: scale(1.05);
+        .atra-resource-card:hover .atra-resource-card-img-wrapper svg {
+            transform: scale(1.04);
         }
 
         .atra-resource-card-content {
@@ -266,12 +272,12 @@
     {
       "@context": "https://schema.org",
       "@type": "Blog",
-      "name": "وبلاگ و مستندات مهندسی هوش مصنوعی و نرم‌افزار آترا",
+      "name": "وبلاگ و مستندات مهندسی هوش مصنوعی و نرم‌افزار آتراوب",
       "description": "مرجع تخصصی استقرار سیستم‌های RAG، فاین‌تیونینگ مدل‌های زبانی، توسعه جنگو و فلاتر",
       "publisher": {
         "@type": "Organization",
-        "name": "استودیو مهندسی آترا",
-        "url": "https://atradev.ir"
+        "name": "آتراوب (AtraWeb)",
+        "url": "https://atraweb.com"
       }
     }
     </script>
@@ -326,14 +332,75 @@
         <span style="color: #10b981; font-weight: bold; font-size: 0.9rem;">به‌روزرسانی هفتگی</span>
     </div>
 
-    <!-- گرید مقالات با چگالی کلمات کلیدی هدف -->
+    <!-- گرید مقالات با گرافیک مهندسی اختصاصی و مرتبط برای هر مقاله -->
     <div class="atra-resource-grid">
 
-        <!-- مقاله ۱: هوش مصنوعی و RAG (شاه‌کلید سئو) -->
+        <!-- مقاله جدید: آموزش داکر کامپوز -->
+        <article class="atra-resource-card">
+            <span class="card-featured-badge" style="background: #10b981; color: #020617;">جدید • آموزش عملی</span>
+            <div class="atra-resource-card-img-wrapper" style="background: radial-gradient(circle at 30% 30%, #0c4a6e 0%, #020617 85%);">
+                <svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <pattern id="gridDocker" width="24" height="24" patternUnits="userSpaceOnUse">
+                        <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(56, 189, 248, 0.08)" stroke-width="1"/>
+                    </pattern>
+                    <rect width="360" height="180" fill="url(#gridDocker)" />
+                    <g transform="translate(88, 36)">
+                        <rect x="42" y="0" width="34" height="26" rx="4" fill="#0284c7" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1.5"/>
+                        <rect x="82" y="0" width="34" height="26" rx="4" fill="#0284c7" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1.5"/>
+                        <rect x="2" y="32" width="34" height="26" rx="4" fill="#0284c7" fill-opacity="0.5" stroke="#38bdf8" stroke-width="1.5"/>
+                        <rect x="42" y="32" width="34" height="26" rx="4" fill="#0284c7" fill-opacity="0.5" stroke="#38bdf8" stroke-width="1.5"/>
+                        <rect x="82" y="32" width="34" height="26" rx="4" fill="#0284c7" fill-opacity="0.5" stroke="#38bdf8" stroke-width="1.5"/>
+                        <rect x="122" y="32" width="34" height="26" rx="4" fill="#10b981" fill-opacity="0.4" stroke="#34d399" stroke-width="1.5"/>
+                        <path d="M -10 68 L 190 68" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+                        <text x="90" y="88" fill="#f8fafc" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">docker-compose.yml</text>
+                        <text x="90" y="104" fill="#38bdf8" font-family="monospace" font-size="8.5" text-anchor="middle">Django • PostgreSQL • Redis</text>
+                    </g>
+                </svg>
+            </div>
+            <div class="atra-resource-card-content">
+                <div>
+                    <div class="card-meta-top">
+                        <span class="atra-resource-card-tag tag-backend">DevOps و زیرساخت</span>
+                        <span class="read-time">⏱️ ۱۲ دقیقه مطالعه</span>
+                    </div>
+                    <h3>داکر کامپوز (Docker Compose) چیست؟ آموزش کامل + مثال عملی فایل YAML</h3>
+                    <p>
+                        راهنمای کاربردی مدیریت و ارکستراسیون هم‌زمان کانتینرهای Django، دیتابیس PostgreSQL و Redis در محیط پروداکشن به همراه دستورات کلیدی Docker Compose V2.
+                    </p>
+                </div>
+                <a href="{% url 'core:article_docker_compose' %}" class="atra-resource-card-link">
+                    <span>مطالعه آموزش کامل Docker Compose</span>
+                    <span>←</span>
+                </a>
+            </div>
+        </article>
+
+        <!-- مقاله ۱: هوش مصنوعی و RAG -->
         <article class="atra-resource-card">
             <span class="card-featured-badge">مقاله برگزیده AI</span>
-            <div class="atra-resource-card-img-wrapper">
-                <img src="{% static 'img/costs.jpg' %}" alt="معماری هوش مصنوعی RAG و پایگاه دانش سازمانی" class="atra-resource-card-img" loading="lazy">
+            <div class="atra-resource-card-img-wrapper" style="background: radial-gradient(circle at 70% 30%, #064e3b 0%, #020617 85%);">
+                <svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <pattern id="gridRag" width="24" height="24" patternUnits="userSpaceOnUse">
+                        <circle cx="2" cy="2" r="1" fill="rgba(52, 211, 153, 0.14)"/>
+                    </pattern>
+                    <rect width="360" height="180" fill="url(#gridRag)" />
+                    <!-- اسناد سمت چپ -->
+                    <rect x="42" y="42" width="54" height="36" rx="6" fill="#065f46" fill-opacity="0.4" stroke="#34d399" stroke-width="1.5"/>
+                    <text x="69" y="64" fill="#ecfdf5" font-family="monospace" font-size="9" text-anchor="middle">DOCS/PDF</text>
+                    <rect x="42" y="92" width="54" height="36" rx="6" fill="#065f46" fill-opacity="0.4" stroke="#34d399" stroke-width="1.5"/>
+                    <text x="69" y="114" fill="#ecfdf5" font-family="monospace" font-size="9" text-anchor="middle">SQL/KB</text>
+                    <!-- خطوط اتصال به بردار -->
+                    <path d="M 96 60 L 146 85 M 96 110 L 146 95" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    <!-- هسته مرکزی Vector Retrieval -->
+                    <circle cx="180" cy="90" r="32" fill="#022c22" stroke="#10b981" stroke-width="2"/>
+                    <text x="180" y="87" fill="#34d399" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">RAG</text>
+                    <text x="180" y="100" fill="#a7f3d0" font-family="monospace" font-size="7.5" text-anchor="middle">Embeddings</text>
+                    <!-- اتصال به LLM -->
+                    <path d="M 212 90 L 256 90" stroke="#34d399" stroke-width="2"/>
+                    <rect x="256" y="62" width="66" height="56" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+                    <text x="289" y="88" fill="#ffffff" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">LLM Core</text>
+                    <text x="289" y="102" fill="#34d399" font-family="monospace" font-size="7.5" text-anchor="middle">Zero-Hallucination</text>
+                </svg>
             </div>
             <div class="atra-resource-card-content">
                 <div>
@@ -355,8 +422,22 @@
 
         <!-- مقاله ۲: پایگاه‌های برداری Vector DB -->
         <article class="atra-resource-card">
-            <div class="atra-resource-card-img-wrapper">
-                <img src="{% static 'img/banner_1.jpg' %}" alt="مقایسه دیتابیس‌های برداری ChromaDB و Qdrant" class="atra-resource-card-img" loading="lazy">
+            <div class="atra-resource-card-img-wrapper" style="background: radial-gradient(circle at 50% 20%, #0f766e 0%, #020617 85%);">
+                <svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <text x="180" y="34" fill="#99f6e4" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">VECTOR SEARCH BENCHMARK (HNSW)</text>
+                    <!-- نوار Qdrant -->
+                    <text x="45" y="68" fill="#34d399" font-family="monospace" font-size="10" font-weight="bold">Qdrant</text>
+                    <rect x="115" y="56" width="185" height="16" rx="4" fill="#10b981" fill-opacity="0.35" stroke="#34d399" stroke-width="1.2"/>
+                    <text x="308" y="68" fill="#34d399" font-family="monospace" font-size="9">99.2%</text>
+                    <!-- نوار pgvector -->
+                    <text x="45" y="102" fill="#38bdf8" font-family="monospace" font-size="10" font-weight="bold">pgvector</text>
+                    <rect x="115" y="90" width="145" height="16" rx="4" fill="#0284c7" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1.2"/>
+                    <text x="268" y="102" fill="#38bdf8" font-family="monospace" font-size="9">94.8%</text>
+                    <!-- نوار ChromaDB -->
+                    <text x="45" y="136" fill="#c084fc" font-family="monospace" font-size="10" font-weight="bold">ChromaDB</text>
+                    <rect x="115" y="124" width="115" height="16" rx="4" fill="#9333ea" fill-opacity="0.35" stroke="#c084fc" stroke-width="1.2"/>
+                    <text x="238" y="136" fill="#c084fc" font-family="monospace" font-size="9">89.5%</text>
+                </svg>
             </div>
             <div class="atra-resource-card-content">
                 <div>
@@ -378,8 +459,22 @@
 
         <!-- مقاله ۳: فاین‌تیونینگ مدل‌های زبانی -->
         <article class="atra-resource-card">
-            <div class="atra-resource-card-img-wrapper">
-                <img src="{% static 'img/blog.jpg' %}" alt="فاین تیونینگ مدل زبانی لاما با روش لورا LoRA" class="atra-resource-card-img" loading="lazy">
+            <div class="atra-resource-card-img-wrapper" style="background: radial-gradient(circle at 25% 75%, #4c1d95 0%, #020617 85%);">
+                <svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- ماتریس وزن پایه -->
+                    <rect x="52" y="45" width="90" height="90" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
+                    <text x="97" y="85" fill="#e0e7ff" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">Base Weights</text>
+                    <text x="97" y="102" fill="#818cf8" font-family="monospace" font-size="8.5" text-anchor="middle">Frozen (4-bit)</text>
+                    <!-- علامت جمع -->
+                    <circle cx="175" cy="90" r="14" fill="#312e81" stroke="#34d399" stroke-width="1.5"/>
+                    <text x="175" y="94" fill="#34d399" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">+</text>
+                    <!-- ماتریس LoRA -->
+                    <rect x="208" y="55" width="42" height="70" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+                    <text x="229" y="94" fill="#34d399" font-family="monospace" font-size="9" font-weight="bold" text-anchor="middle">A</text>
+                    <rect x="260" y="55" width="42" height="70" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+                    <text x="281" y="94" fill="#34d399" font-family="monospace" font-size="9" font-weight="bold" text-anchor="middle">B</text>
+                    <text x="255" y="144" fill="#a7f3d0" font-family="monospace" font-size="9" text-anchor="middle">QLoRA Adapter (Rank r=16)</text>
+                </svg>
             </div>
             <div class="atra-resource-card-content">
                 <div>
@@ -401,8 +496,23 @@
 
         <!-- مقاله ۴: فلاتر آفلاین فرست -->
         <article class="atra-resource-card">
-            <div class="atra-resource-card-img-wrapper">
-                <img src="{% static 'img/banner_1.jpg' %}" alt="معماری اپلیکیشن فلاتر آفلاین فرست با سینک پس زمینه" class="atra-resource-card-img" loading="lazy">
+            <div class="atra-resource-card-img-wrapper" style="background: radial-gradient(circle at 75% 25%, #0369a1 0%, #020617 85%);">
+                <svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- موبایل و کش لوکال -->
+                    <rect x="58" y="34" width="76" height="112" rx="12" fill="#082f49" stroke="#38bdf8" stroke-width="1.8"/>
+                    <rect x="68" y="50" width="56" height="32" rx="4" fill="#0284c7" fill-opacity="0.35" stroke="#7dd3fc" stroke-width="1"/>
+                    <text x="96" y="70" fill="#f0f9ff" font-family="monospace" font-size="8.5" font-weight="bold" text-anchor="middle">Flutter UI</text>
+                    <rect x="68" y="92" width="56" height="34" rx="4" fill="#065f46" fill-opacity="0.5" stroke="#34d399" stroke-width="1"/>
+                    <text x="96" y="113" fill="#ecfdf5" font-family="monospace" font-size="8" text-anchor="middle">Local SQLite</text>
+                    <!-- فلش‌های سینک دوطرفه -->
+                    <path d="M 148 76 L 212 76" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
+                    <path d="M 212 104 L 148 104" stroke="#34d399" stroke-width="2"/>
+                    <text x="180" y="66" fill="#7dd3fc" font-family="monospace" font-size="8" text-anchor="middle">Auto Sync</text>
+                    <!-- سرور ابری -->
+                    <rect x="224" y="52" width="82" height="76" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+                    <text x="265" y="88" fill="#ffffff" font-family="monospace" font-size="9.5" font-weight="bold" text-anchor="middle">Django API</text>
+                    <text x="265" y="104" fill="#34d399" font-family="monospace" font-size="8" text-anchor="middle">Conflict-Free</text>
+                </svg>
             </div>
             <div class="atra-resource-card-content">
                 <div>
@@ -424,8 +534,23 @@
 
         <!-- مقاله ۵: توسعه بک‌اند جنگو و صف‌های سلری -->
         <article class="atra-resource-card">
-            <div class="atra-resource-card-img-wrapper">
-                <img src="{% static 'img/costs.jpg' %}" alt="مدیریت صف کارهای سنگین هوش مصنوعی با جنگو سلری و ردیس" class="atra-resource-card-img" loading="lazy">
+            <div class="atra-resource-card-img-wrapper" style="background: radial-gradient(circle at 30% 70%, #7f1d1d 0%, #020617 85%);">
+                <svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- کلاینت / جنگو -->
+                    <rect x="38" y="64" width="68" height="52" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+                    <text x="72" y="94" fill="#ffffff" font-family="monospace" font-size="9.5" font-weight="bold" text-anchor="middle">DRF API</text>
+                    <path d="M 106 90 L 142 90" stroke="#f87171" stroke-width="2"/>
+                    <!-- صف Redis -->
+                    <rect x="142" y="56" width="76" height="68" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="1.5"/>
+                    <text x="180" y="84" fill="#fca5a5" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">Redis</text>
+                    <text x="180" y="100" fill="#fecaca" font-family="monospace" font-size="8" text-anchor="middle">Task Broker</text>
+                    <!-- ورکرهای Celery -->
+                    <path d="M 218 75 L 254 58 M 218 105 L 254 122" stroke="#34d399" stroke-width="1.5"/>
+                    <rect x="254" y="40" width="70" height="36" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+                    <text x="289" y="62" fill="#ecfdf5" font-family="monospace" font-size="8.5" text-anchor="middle">Worker #1</text>
+                    <rect x="254" y="104" width="70" height="36" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+                    <text x="289" y="126" fill="#ecfdf5" font-family="monospace" font-size="8.5" text-anchor="middle">Worker #2</text>
+                </svg>
             </div>
             <div class="atra-resource-card-content">
                 <div>
@@ -438,17 +563,32 @@
                         جلوگیری از قفل شدن ریکوئست‌های وب‌سرویس هنگام تولید تصویر یا اجرای استنتاج‌های طولانی متن با ایجاد ورکرهای ناهمگام و سوکت‌های وب در Django REST Framework.
                     </p>
                 </div>
-               <a href="{% url 'core:backend_celery_redis' %}" class="atra-resource-card-link">
-    <span>بررسی معماری Celery & Redis</span>
-    <span>←</span>
-</a>
+                <a href="{% url 'core:backend_celery_redis' %}" class="atra-resource-card-link">
+                    <span>بررسی معماری Celery & Redis</span>
+                    <span>←</span>
+                </a>
             </div>
         </article>
 
         <!-- مقاله ۶: استودیو و تولید تصویر مولد -->
         <article class="atra-resource-card">
-            <div class="atra-resource-card-img-wrapper">
-                <img src="{% static 'img/blog.jpg' %}" alt="استودیو اختصاصی هوش مصنوعی مولد تصویر و چهره" class="atra-resource-card-img" loading="lazy">
+            <div class="atra-resource-card-img-wrapper" style="background: radial-gradient(circle at 65% 35%, #581c87 0%, #020617 85%);">
+                <svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- پرامپت ورودی -->
+                    <rect x="40" y="62" width="74" height="56" rx="8" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.5"/>
+                    <text x="77" y="88" fill="#f3e8ff" font-family="monospace" font-size="9" font-weight="bold" text-anchor="middle">Prompt</text>
+                    <text x="77" y="102" fill="#d8b4fe" font-family="monospace" font-size="7.5" text-anchor="middle">+ Face Ref</text>
+                    <path d="M 114 90 L 148 90" stroke="#c084fc" stroke-width="2"/>
+                    <!-- موتور Diffusion -->
+                    <rect x="148" y="52" width="76" height="76" rx="14" fill="#3b0764" stroke="#e879f9" stroke-width="1.8"/>
+                    <text x="186" y="88" fill="#ffffff" font-family="monospace" font-size="9.5" font-weight="bold" text-anchor="middle">ComfyUI</text>
+                    <text x="186" y="103" fill="#f0abfc" font-family="monospace" font-size="7.5" text-anchor="middle">Diffusion GPU</text>
+                    <path d="M 224 90 L 256 90" stroke="#34d399" stroke-width="2"/>
+                    <!-- خروجی تصویر -->
+                    <rect x="256" y="58" width="66" height="64" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+                    <circle cx="278" cy="80" r="6" fill="#34d399"/>
+                    <path d="M 264 112 L 282 94 L 296 106 L 306 96 L 316 112 Z" fill="#10b981"/>
+                </svg>
             </div>
             <div class="atra-resource-card-content">
                 <div>

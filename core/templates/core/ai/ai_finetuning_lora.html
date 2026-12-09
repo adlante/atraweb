@@ -2,8 +2,8 @@
 {% load static %}
 
 {% block title %}سفارشی‌سازی و فاین‌تیونینگ مدل‌های زبانی با متد LoRA و QLoRA | آتراوب{% endblock %}
-{% block meta_description %}تنظیم دقیق و فاین‌تیونینگ تخصصی مدل‌های زبانی بزرگ (LLM) شامل Llama 3 و DeepSeek با متد کم‌رتبه LoRA؛ کاهش ۸۰ درصدی مصرف حافظه VRAM و بومی‌سازی لحن و واژگان سازمانی.{% endblock %}
-{% block meta_keywords %}فاین تیونینگ مدل زبانی, آموزش LLM با LoRA, تنظیم دقیق QLoRA, سفارشی سازی هوش مصنوعی سازمان, فاین تیونینگ Llama فارسی, آموزش مدل زبانی محلی{% endblock %}
+{% block meta_description %}خدمات تخصصی تنظیم دقیق و فاین‌تیونینگ مدل‌های زبانی بزرگ (LLM) شامل Llama 3، Qwen و DeepSeek با متد کم‌رتبه LoRA و QLoRA؛ کاهش ۸۰ درصدی مصرف حافظه VRAM و بومی‌سازی لحن و دانش سازمانی.{% endblock %}
+{% block meta_keywords %}سفارش فاین تیونینگ مدل زبانی, آموزش LLM با LoRA, تنظیم دقیق QLoRA, سفارشی سازی هوش مصنوعی سازمان, فاین تیونینگ Llama فارسی, هزینه آموزش مدل زبانی محلی{% endblock %}
 
 {% block extra_schema %}
 <script type="application/ld+json">
@@ -13,7 +13,7 @@
     {
       "@type": "SoftwareApplication",
       "name": "زیرساخت آموزش و فاین‌تیونینگ مدل‌های زبانی آتراوب",
-      "operatingSystem": "Linux, NVIDIA CUDA, ROCm",
+      "operatingSystem": "Linux, NVIDIA CUDA, ROCm, vLLM",
       "applicationCategory": "DeveloperApplication",
       "offers": {
         "@type": "Offer",
@@ -158,9 +158,52 @@
             color: #94a3b8;
             font-size: clamp(0.92rem, 2vw, 1.08rem);
             line-height: 2;
-            margin: 0;
+            margin: 0 0 28px 0;
             text-align: justify;
             text-align-last: center;
+        }
+
+        .ft-hero-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .ft-hero-btn-primary {
+            background: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
+            color: #ffffff !important;
+            padding: 13px 28px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.94rem;
+            text-decoration: none;
+            border: 1px solid #fbbf24;
+            box-shadow: 0 10px 25px rgba(217, 119, 6, 0.35);
+            transition: all 0.25s ease;
+        }
+
+        .ft-hero-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(217, 119, 6, 0.55);
+        }
+
+        .ft-hero-btn-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            color: #e2e8f0 !important;
+            padding: 13px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            transition: all 0.25s ease;
+        }
+
+        .ft-hero-btn-secondary:hover {
+            border-color: #fbbf24;
+            color: #fbbf24 !important;
+            background: rgba(245, 158, 11, 0.08);
         }
 
         /* پنل کالبدشکافی تانسوری ماتریس LoRA */
@@ -215,6 +258,7 @@
             padding-bottom: 12px;
             margin-bottom: 16px;
             direction: ltr;
+            gap: 8px;
         }
 
         .ft-spec-lbl {
@@ -231,6 +275,7 @@
             font-weight: 800;
             padding: 3px 8px;
             border-radius: 6px;
+            white-space: nowrap;
         }
 
         /* گرید ۴گانه متدولوژی آموزش مدل */
@@ -252,7 +297,7 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            justify-content: flex-start;
         }
 
         .ft-card-metric::before {
@@ -349,7 +394,7 @@
 
         .ft-data-table {
             width: 100%;
-            min-width: 650px;
+            min-width: 720px;
             border-collapse: collapse;
             text-align: right;
             font-size: 0.9rem;
@@ -361,7 +406,6 @@
             font-weight: 800;
             background: rgba(255, 255, 255, 0.02);
             border-bottom: 2px solid rgba(245, 158, 11, 0.3);
-            white-space: nowrap;
         }
 
         .ft-data-table td {
@@ -369,7 +413,6 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
             color: #cbd5e1;
             vertical-align: middle;
-            white-space: nowrap;
         }
 
         .ft-data-table tr:hover td {
@@ -383,9 +426,10 @@
             border-radius: 6px;
             font-weight: 800;
             font-size: 0.78rem;
+            display: inline-block;
         }
 
-        /* سوالات متداول سئو دارک */
+        /* سوالات متداول سئو دارک با استایل مستقل و تمیز */
         .ft-faq-deck {
             background: rgba(11, 15, 25, 0.65);
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -393,6 +437,38 @@
             padding: clamp(20px, 4vw, 40px);
             margin-bottom: 60px;
             box-sizing: border-box;
+        }
+
+        .ft-faq-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .ft-faq-card {
+            background: rgba(4, 6, 13, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px 24px;
+            transition: border-color 0.25s ease;
+        }
+
+        .ft-faq-card:hover {
+            border-color: rgba(245, 158, 11, 0.35);
+        }
+
+        .ft-faq-q {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0 0 10px 0;
+        }
+
+        .ft-faq-a {
+            color: #94a3b8;
+            font-size: 0.93rem;
+            line-height: 1.9;
+            margin: 0;
+            text-align: justify;
         }
 
         /* بنر فراخوان نهایی */
@@ -475,8 +551,17 @@
             </h1>
 
             <p class="ft-lead-paragraph">
-                تبدیل مدل‌های بزرگ متن‌باز جهانی (Llama 3، DeepSeek و Mistral) به دستیاران فوق‌تخصصی سازمان شما؛ در آتراوب با استفاده از متدهای ریاضیاتی انطباق کم‌رتبه (LoRA)، بدون نیاز به کلاسترهای فوق‌سنگین پردازشی، مدل‌ها به اصطلاحات، لحن اداری، قواعد ساختاری و متون تخصصی صنف شما آموزش داده می‌شوند.
+                تبدیل مدل‌های بزرگ متن‌باز جهانی (Llama 3، Qwen و DeepSeek) به دستیاران فوق‌تخصصی سازمان شما؛ در آتراوب با استفاده از متدهای ریاضیاتی انطباق کم‌رتبه (LoRA)، بدون نیاز به کلاسترهای فوق‌سنگین پردازشی، مدل‌ها به اصطلاحات، لحن اداری، قواعد ساختاری و متون تخصصی صنف شما آموزش داده می‌شوند.
             </p>
+
+            <div class="ft-hero-actions">
+                <a href="{% url 'core:submit_ticket' %}" class="ft-hero-btn-primary">
+                    سفارش فاین‌تیونینگ مدل اختصاصی
+                </a>
+                <a href="{% url 'core:plan_finetune_consulting' %}" class="ft-hero-btn-secondary">
+                    بررسی پلن‌های مشاوره Fine-Tuning
+                </a>
+            </div>
         </header>
 
         <!-- پنل کالبدشکافی تانسوری ماتریس کم‌رتبه LoRA -->
@@ -487,7 +572,7 @@
                     آموزش کامل تمام لایه‌ها و وزن‌های یک مدل ۷۰ میلیارد پارامتری به ده‌ها ترابایت رم و سرورهای چندصد هزار دلاری مجهز به چیپست‌های H100 نیازمند است. علاوه بر هزینه گزاف، این روش دچار خطای فاجعه‌بار «فراموشی آموخته‌های پیشین» (Catastrophic Forgetting) می‌شود.
                 </p>
                 <p>
-                    در رویکرد ابداعی <strong>LoRA (Low-Rank Adaptation)</strong>، ماتریس وزن‌های اصلی قفل شده و تنها تانسورهای کم‌رتبه $A$ و $B$ در جریان گرادیان نزولی آموزش داده می‌شوند. این تغییرات پس از استقرار بر روی زیرساخت
+                    در رویکرد مهندسی <strong>LoRA (Low-Rank Adaptation)</strong>، ماتریس وزن‌های اصلی قفل شده و تنها تانسورهای کم‌رتبه <strong>A</strong> و <strong>B</strong> در جریان گرادیان نزولی آموزش داده می‌شوند. این تغییرات پس از استقرار بر روی زیرساخت
                     <a href="{% url 'core:devops_linux_ubuntu' %}" style="color: #fbbf24; font-weight: 700; text-decoration: underline;">سرورهای لینوکس اوبونتو</a>
                     و هماهنگی با
                     <a href="{% url 'core:ai_rag_system' %}" style="color: #fbbf24; font-weight: 700; text-decoration: underline;">سیستم پایگاه دانش RAG</a>،
@@ -637,27 +722,20 @@
             <h2 style="font-size: clamp(1.25rem, 2.5vw, 1.55rem); font-weight: 800; color: #ffffff; text-align: center; margin-bottom: 24px;">
                 پرسش‌های کلیدی پیرامون سفارشی‌سازی و Fine-Tuning مدل‌های زبانی
             </h2>
-            <div class="faq-grid">
-                <div class="faq-item active" style="background: rgba(4, 6, 13, 0.85); border-color: rgba(255, 255, 255, 0.08);">
-                    <div class="faq-question">
-                        <span class="q-text" style="color: #ffffff;">برای فاین‌تیونینگ یک مدل زبانی به چه تعداد نمونه داده (Dataset) نیاز است؟</span>
-                    </div>
-                    <div class="faq-answer">
-                        <div class="answer-inner">
-                            <p style="color: #94a3b8;">برای تطبیق لحن یا خروجی در فرمت خاص (مانند ساختار JSON مشخص)، بین ۱,۰۰۰ تا ۵,۰۰۰ جفت داده باکیفیت و بازبینی‌شده کفایت می‌کند؛ در حالی که برای آموزش دانش‌های کاملاً نوین، به بیش از ۵۰,۰۰۰ نمونه استاندارد نیاز خواهد بود.</p>
-                        </div>
-                    </div>
+            <div class="ft-faq-list">
+                <div class="ft-faq-card">
+                    <h3 class="ft-faq-q">برای فاین‌تیونینگ یک مدل زبانی به چه تعداد نمونه داده (Dataset) نیاز است؟</h3>
+                    <p class="ft-faq-a">برای تطبیق لحن یا خروجی در فرمت خاص (مانند ساختار JSON مشخص)، بین ۱,۰۰۰ تا ۵,۰۰۰ جفت داده باکیفیت و بازبینی‌شده کفایت می‌کند؛ در حالی که برای آموزش دانش‌های کاملاً نوین، به بیش از ۵۰,۰۰۰ نمونه استاندارد نیاز خواهد بود.</p>
                 </div>
 
-                <div class="faq-item active" style="background: rgba(4, 6, 13, 0.85); border-color: rgba(255, 255, 255, 0.08);">
-                    <div class="faq-question">
-                        <span class="q-text" style="color: #ffffff;">آیا آداپتورهای آموزش‌دیده را می‌توان روی سرورهای ابری خارجی نیز استفاده کرد؟</span>
-                    </div>
-                    <div class="faq-answer">
-                        <div class="answer-inner">
-                            <p style="color: #94a3b8;">بله؛ خروجی این روش فایل‌های استاندارد بر پایه فرمت Safetensors و HuggingFace است که هم بر روی سرورهای ایزوله On-Premise لینوکسی و هم در پلتفرم‌های ابری (RunPod، AWS و داکر) با سرورهای استنتاج vLLM و Ollama قابل اجرا هستند.</p>
-                        </div>
-                    </div>
+                <div class="ft-faq-card">
+                    <h3 class="ft-faq-q">آیا آداپتورهای آموزش‌دیده را می‌توان روی سرورهای ابری خارجی نیز استفاده کرد؟</h3>
+                    <p class="ft-faq-a">بله؛ خروجی این روش فایل‌های استاندارد بر پایه فرمت Safetensors و HuggingFace است که هم بر روی سرورهای ایزوله On-Premise لینوکسی و هم در پلتفرم‌های ابری (RunPod، AWS و داکر) با سرورهای استنتاج vLLM و Ollama قابل اجرا هستند.</p>
+                </div>
+
+                <div class="ft-faq-card">
+                    <h3 class="ft-faq-q">تفاوت اصلی RAG و Fine-Tuning در چیست و کدام برای کسب‌وکار ما مناسب‌تر است؟</h3>
+                    <p class="ft-faq-a">اگر می‌خواهید هوش مصنوعی بر اساس اسناد و فایل‌های به‌روز شرکت پاسخ دهد، <a href="{% url 'core:ai_rag_system' %}" style="color: #fbbf24; text-decoration: underline;">سیستم RAG</a> بهترین انتخاب است؛ اما اگر نیاز دارید مدل لحن تخصصی، قوانین نگارشی خاص یا فرمت خروجی پیچیده‌ای را یاد بگیرد، Fine-Tuning راه‌حل نهایی است.</p>
                 </div>
             </div>
         </section>

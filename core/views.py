@@ -437,6 +437,9 @@ def devops_store_publishing_view(request):
 
 
 # ------------------ Legal & Information Views ------------------
+def article_docker_compose_view(request):
+    """رندر مقاله آموزشی: داکر کامپوز (Docker Compose) چیست"""
+    return render(request, 'core/article/docker_compose.html', {})
 
 def terms_view(request):
     """رندر صفحه قوانین و مقررات همکاری مهندسی"""

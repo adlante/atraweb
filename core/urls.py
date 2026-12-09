@@ -40,11 +40,13 @@ from .views import (
     devops_nginx_ssl_view,
     devops_docker_container_view,
     devops_store_publishing_view,
+    article_docker_compose_view,
 
     # Legal & Support
     terms_view,
     privacy_view,
     help_center_view,
+
 )
 
 app_name = 'core'
@@ -94,6 +96,7 @@ urlpatterns = [
     path('server/nginx-ssl/', devops_nginx_ssl_view, name='devops_nginx_ssl'),
     path('server/docker-containers/', devops_docker_container_view, name='devops_docker_container'),
     path('server/store-publishing/', devops_store_publishing_view, name='devops_store_publishing'),
+    path('blog/what-is-docker-compose/', article_docker_compose_view, name='article_docker_compose'),
 
     # ------------------ حقوقی و پشتیبانی ------------------
     path('terms/', terms_view, name='terms'),

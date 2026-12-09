@@ -1,0 +1,821 @@
+{% extends 'parent/base.html' %}
+{% load static %}
+
+{% block title %}آموزش جامع داکر کامپوز (Docker Compose) از صفر تا استقرار در پروداکشن | آتراوب{% endblock %}
+{% block meta_description %}آموزش کامل و اصولی Docker Compose به زبان ساده؛ کالبدشکافی فایل docker-compose.yml، آموزش خط‌به‌خط دیپلوی Django، PostgreSQL و Nginx، مدیریت Volume و Network به همراه دستورات کاربردی.{% endblock %}
+{% block meta_keywords %}داکر کامپوز چیست, آموزش داکر کامپوز, docker compose چیست, فایل docker-compose.yml, دستورات docker compose, آموزش داکرایز جنگو, docker compose up{% endblock %}
+
+{% block extra_schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "آموزش جامع داکر کامپوز (Docker Compose) از صفر تا استقرار در پروداکشن",
+      "description": "راهنمای کامل و عملی Docker Compose، بررسی ساختار فایل YAML، شبکه‌سازی، ذخیره‌سازی پایدار با Volume و راه‌اندازی کامل استک Django + PostgreSQL + Redis + Nginx.",
+      "inLanguage": "fa-IR",
+      "author": {"@type": "Organization", "name": "آتراوب", "url": "https://atraweb.com"},
+      "publisher": {"@type": "Organization", "name": "آتراوب"},
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "تفاوت اصلی Docker و Docker Compose چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "داکر (Docker) ابزاری برای ساخت ایمیج و اجرای تک‌کانتینرها است؛ اما داکر کامپوز (Docker Compose) ابزاری برای تعریف، اتصال شبکه‌ای و اجرای هم‌زمان چندین کانتینر وابسته به هم (مثل بک‌اند، دیتابیس، کش و وب‌سرور) تنها با یک فایل YAML و یک دستور است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "تفاوت دستور docker-compose up با docker compose up چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نسخه قدیمی داکر کامپوز (V1) یک اسکریپت مجزای پایتونی بود و با خط تیره (docker-compose) اجرا می‌شد. در نسخه‌های جدید داکر (Compose V2)، این ابزار مستقیماً داخل هسته Docker CLI ادغام شده و بدون خط تیره (docker compose) با سرعت و پایداری بسیار بالاتر اجرا می‌شود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا برای محیط پروداکشن (Production) می‌توان از Docker Compose استفاده کرد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله، برای ۹۰ درصد پروژه‌های تک‌سروری (حتی با ترافیک بالا)، Docker Compose بهترین، ساده‌ترین و پایدارترین ابزار استقرار در محیط پروداکشن است. تنها زمانی که نیاز به توزیع کانتینرها روی چندین سرور مجزا (Multi-Node Clustering) داشته باشید، به سراغ Kubernetes می‌روید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چطور مطمئن شویم کانتینر بک‌اند قبل از آماده شدن کامل دیتابیس اجرا نشود؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "دستور depends_on به تنهایی فقط ترتیب استارت شدن کانتینرها را مشخص می‌کند، نه آماده شدن سرویس داخل آن را. برای حل قطعی این مشکل باید از ترکیب healthcheck در سرویس دیتابیس و شرط condition: service_healthy در بخش depends_on بک‌اند استفاده کنید."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block extra_css %}
+<link href="{% static 'css/navbar.css' %}" rel="stylesheet">
+<style>
+    /* استایل اختصاصی، مدرن و کاملاً ریسپانسیو مقالات فنی آتراوب */
+    .art-root {
+        background-color: #030712;
+        color: #e2e8f0;
+        direction: rtl;
+        font-family: var(--font-main), Tahoma, sans-serif;
+        padding: 45px 0 100px 0;
+        position: relative;
+        overflow-x: hidden;
+        line-height: 1.95;
+    }
+
+    .art-glow-top {
+        position: absolute;
+        top: -100px;
+        right: 10%;
+        width: 550px;
+        height: 550px;
+        background: radial-gradient(circle, rgba(2, 132, 199, 0.14) 0%, transparent 70%);
+        filter: blur(110px);
+        pointer-events: none;
+    }
+
+    .art-container {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 22px;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* هدر مقاله */
+    .art-header {
+        background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(6, 12, 26, 0.95));
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        border-radius: 24px;
+        padding: clamp(24px, 4vw, 44px);
+        margin-bottom: 40px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    }
+
+    .art-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .art-badge-cat {
+        background: rgba(2, 132, 199, 0.15);
+        color: #38bdf8;
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        padding: 5px 14px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 700;
+    }
+
+    .art-badge-level {
+        background: rgba(16, 185, 129, 0.15);
+        color: #34d399;
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        padding: 5px 14px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 700;
+    }
+
+    .art-title {
+        font-size: clamp(1.6rem, 3.8vw, 2.45rem);
+        font-weight: 900;
+        color: #ffffff;
+        line-height: 1.4;
+        margin: 0 0 20px 0;
+    }
+
+    .art-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        color: #94a3b8;
+        font-size: 0.86rem;
+    }
+
+    .art-meta span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* فهرست مطالب (Table of Contents) */
+    .art-toc {
+        background: rgba(15, 23, 42, 0.65);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-right: 4px solid #38bdf8;
+        border-radius: 16px;
+        padding: 22px 26px;
+        margin-bottom: 42px;
+    }
+
+    .art-toc-title {
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: #ffffff;
+        margin: 0 0 12px 0;
+    }
+
+    .art-toc ul {
+        margin: 0;
+        padding-right: 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 8px 24px;
+    }
+
+    .art-toc a {
+        color: #94a3b8;
+        text-decoration: none;
+        font-size: 0.92rem;
+        transition: color 0.2s ease;
+    }
+
+    .art-toc a:hover {
+        color: #38bdf8;
+    }
+
+    /* بدنه محتوا */
+    .art-body {
+        font-size: 1.02rem;
+        color: #cbd5e1;
+    }
+
+    .art-lead {
+        font-size: 1.12rem;
+        color: #f1f5f9;
+        line-height: 2;
+        margin-bottom: 35px;
+        text-align: justify;
+    }
+
+    .art-body h2 {
+        font-size: clamp(1.35rem, 2.8vw, 1.75rem);
+        font-weight: 900;
+        color: #ffffff;
+        margin: 48px 0 18px 0;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+        scroll-margin-top: 90px;
+    }
+
+    .art-body h3 {
+        font-size: 1.22rem;
+        font-weight: 800;
+        color: #38bdf8;
+        margin: 30px 0 12px 0;
+    }
+
+    .art-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+    }
+
+    .art-body ul, .art-body ol {
+        margin: 0 0 24px 0;
+        padding-right: 24px;
+    }
+
+    .art-body li {
+        margin-bottom: 10px;
+    }
+
+    /* کدهای درون‌خطی */
+    .art-body code:not(pre code) {
+        background: rgba(56, 189, 248, 0.12);
+        color: #7dd3fc;
+        padding: 2px 8px;
+        border-radius: 6px;
+        font-family: 'Fira Code', Consolas, monospace;
+        font-size: 0.9em;
+        direction: ltr;
+        display: inline-block;
+    }
+
+    /* باکس‌های کد حرفه‌ای با هدر و دکمه کپی */
+    .code-card {
+        background: #010409;
+        border: 1px solid rgba(56, 189, 248, 0.28);
+        border-radius: 14px;
+        margin: 24px 0 32px 0;
+        overflow: hidden;
+        direction: ltr;
+        text-align: left;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    }
+
+    .code-card-header {
+        background: rgba(15, 23, 42, 0.9);
+        padding: 10px 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: monospace;
+        font-size: 0.82rem;
+        color: #94a3b8;
+    }
+
+    .code-filename {
+        color: #38bdf8;
+        font-weight: 700;
+    }
+
+    .btn-copy-code {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #e2e8f0;
+        padding: 4px 12px;
+        border-radius: 6px;
+        font-size: 0.76rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .btn-copy-code:hover {
+        background: #0284c7;
+        border-color: #38bdf8;
+        color: #ffffff;
+    }
+
+    .code-card pre {
+        margin: 0;
+        padding: 18px 20px;
+        overflow-x: auto;
+        font-family: 'Fira Code', Consolas, Monaco, monospace;
+        font-size: 0.88rem;
+        line-height: 1.7;
+        color: #e2e8f0;
+    }
+
+    /* باکس‌های نکته و هشدار */
+    .callout-box {
+        border-radius: 14px;
+        padding: 20px 24px;
+        margin: 26px 0;
+        border-right: 4px solid;
+    }
+
+    .callout-info {
+        background: rgba(2, 132, 199, 0.1);
+        border-color: #0284c7;
+    }
+
+    .callout-warn {
+        background: rgba(245, 158, 11, 0.1);
+        border-color: #f59e0b;
+    }
+
+    .callout-title {
+        font-weight: 800;
+        margin-bottom: 8px;
+        display: block;
+        font-size: 0.98rem;
+    }
+
+    .callout-info .callout-title { color: #38bdf8; }
+    .callout-warn .callout-title { color: #fbbf24; }
+
+    /* جدول دستورات */
+    .art-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        margin: 24px 0 34px 0;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .art-table {
+        width: 100%;
+        min-width: 600px;
+        border-collapse: collapse;
+        background: rgba(15, 23, 42, 0.6);
+        text-align: right;
+    }
+
+    .art-table th {
+        background: rgba(2, 132, 199, 0.15);
+        color: #38bdf8;
+        font-weight: 800;
+        padding: 14px 18px;
+        border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .art-table td {
+        padding: 14px 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        font-size: 0.92rem;
+    }
+
+    /* باکس سوالات متداول */
+    .art-faq-item {
+        background: rgba(15, 23, 42, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        padding: 20px 24px;
+        margin-bottom: 16px;
+    }
+
+    .art-faq-item h3 {
+        margin-top: 0;
+        color: #ffffff;
+        font-size: 1.08rem;
+    }
+
+    .art-faq-item p {
+        margin-bottom: 0;
+        color: #94a3b8;
+        font-size: 0.95rem;
+    }
+
+    /* باکس فراخوان خدمات */
+    .art-cta-box {
+        margin-top: 50px;
+        padding: clamp(24px, 4vw, 36px);
+        border-radius: 20px;
+        background: linear-gradient(135deg, rgba(2, 132, 199, 0.18), rgba(16, 185, 129, 0.12));
+        border: 1.5px solid rgba(56, 189, 248, 0.4);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .art-cta-content {
+        flex: 1;
+        min-width: 260px;
+    }
+
+    .art-cta-content h3 {
+        margin: 0 0 10px 0;
+        color: #ffffff;
+        font-size: 1.3rem;
+    }
+
+    .art-cta-content p {
+        margin: 0;
+        color: #cbd5e1;
+        font-size: 0.95rem;
+    }
+
+    .art-cta-btn {
+        background: #0284c7;
+        color: #ffffff !important;
+        padding: 13px 26px;
+        border-radius: 12px;
+        font-weight: 800;
+        font-size: 0.94rem;
+        text-decoration: none;
+        border: 1px solid #38bdf8;
+        transition: all 0.25s ease;
+        white-space: nowrap;
+    }
+
+    .art-cta-btn:hover {
+        background: #0369a1;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(2, 132, 199, 0.4);
+    }
+
+    .art-back-wrap {
+        margin-top: 35px;
+        text-align: center;
+    }
+
+    .art-back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #94a3b8;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.92rem;
+        padding: 10px 20px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.2s ease;
+    }
+
+    .art-back-link:hover {
+        color: #ffffff;
+        border-color: #38bdf8;
+        background: rgba(56, 189, 248, 0.08);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="art-root">
+    <div class="art-glow-top"></div>
+
+    <div class="art-container">
+        <article>
+
+            <!-- هدر مقاله -->
+            <header class="art-header">
+                <div class="art-badges">
+                    <span class="art-badge-cat">DevOps و زیرساخت سرور</span>
+                    <span class="art-badge-level">آموزش جامع از صفر تا پروداکشن</span>
+                </div>
+                <h1 class="art-title">داکر کامپوز (Docker Compose) چیست؟ آموزش اصولی و گام‌به‌گام تا استقرار پروژه واقعی</h1>
+                <div class="art-meta">
+                    <span>✍️ تیم مهندسی زیرساخت آتراوب</span>
+                    <span>📅 ۱۸ آذر ۱۴۰۵</span>
+                    <span>⏱️ ۱۲ دقیقه مطالعه عمیق</span>
+                </div>
+            </header>
+
+            <!-- فهرست مطالب -->
+            <nav class="art-toc" aria-label="فهرست مطالب مقاله">
+                <p class="art-toc-title">📑 سرفصل‌های این آموزش:</p>
+                <ul>
+                    <li><a href="#what-is-compose">۱. داکر کامپوز چیست و چه مشکلی را حل می‌کند؟</a></li>
+                    <li><a href="#installation">۲. پیش‌نیازها و بررسی نصب Docker Compose V2</a></li>
+                    <li><a href="#anatomy">۳. کالبدشکافی کامل فایل docker-compose.yml</a></li>
+                    <li><a href="#real-project">۴. پروژه عملی: دیپلوی کامل Django + PostgreSQL + Redis</a></li>
+                    <li><a href="#healthcheck">۵. ترفند حیاتی Healthcheck و مدیریت ترتیب اجرا</a></li>
+                    <li><a href="#commands">۶. جدول جامع دستورات کاربردی در سرور</a></li>
+                    <li><a href="#faq">۷. سوالات متداول و عیب‌یابی خطاهای رایج</a></li>
+                </ul>
+            </nav>
+
+            <!-- بدنه مقاله -->
+            <div class="art-body">
+
+                <p class="art-lead">
+                    فرض کنید یک اپلیکیشن وب واقعی نوشته‌اید. این سیستم فقط یک فایل پایتون یا جاوااسکریپت نیست؛ بلکه هم‌زمان به <strong>وب‌اپلیکیشن بک‌اند (Django)</strong>، <strong>پایگاه داده (PostgreSQL)</strong>، <strong>حافظه کش و صف تسک‌ها (Redis &amp; Celery)</strong> و یک <strong>ریورس‌پروکسی (Nginx)</strong> نیاز دارد. اگر بخواهید تک‌تک این سرویس‌ها را با دستورات طولانی <code>docker run</code> بالا بیاورید، به هم شبکه کنید و مدیریتشان کنید، خیلی زود درگیر پیچیدگی و خطاهای انسانی می‌شوید. این دقیقاً همان نقطه‌ای است که <strong>داکر کامپوز (Docker Compose)</strong> وارد میدان می‌شود.
+                </p>
+
+                <h2 id="what-is-compose">۱. داکر کامپوز (Docker Compose) چیست و چه مشکلی را حل می‌کند؟</h2>
+                <p>
+                    <strong>Docker Compose</strong> ابزار رسمی اکوسیستم داکر برای تعریف، اتصال و اجرای هم‌زمان اپلیکیشن‌های <strong>چندکانتینری (Multi-Container)</strong> است. در این روش، شما به جای تایپ دستورات متعدد در ترمینال لینوکس، کل معماری زیرساخت نرم‌افزار خود را در یک فایل متنی استاندارد با فرمت YAML به نام <code>docker-compose.yml</code> می‌نویسید.
+                </p>
+                <p>
+                    پس از نوشتن این فایل، تنها با اجرای یک دستور ساده (<code>docker compose up -d</code>)، داکر به صورت خودکار:
+                </p>
+                <ul>
+                    <li>یک شبکه داخلی ایزوله (Bridge Network) مخصوص پروژه شما می‌سازد.</li>
+                    <li>فضاهای ذخیره‌سازی پایدار (Volumes) را برای دیتابیس و فایل‌ها ایجاد می‌کند.</li>
+                    <li>ایمیج‌های اختصاصی پروژه را Build کرده و تمام کانتینرها را به ترتیب منطقی اجرا می‌کند.</li>
+                </ul>
+
+                <div class="callout-box callout-info">
+                    <span class="callout-title">💡 تفاوت کلیدی Docker و Docker Compose در یک جمله:</span>
+                    <strong>داکر (Docker)</strong> مسئول ساخت و اجرای <em>تک‌کانتینرها</em> به صورت مجزا است؛ اما <strong>داکر کامپوز (Docker Compose)</strong> رهبر ارکستری است که چندین کانتینر وابسته را به عنوان یک سیستم واحد هماهنگ، شبکه و اجرا می‌کند.
+                </div>
+
+                <h2 id="installation">۲. پیش‌نیازها و بررسی نصب Docker Compose V2</h2>
+                <p>
+                    در نسخه‌های قدیمی‌تر داکر، ابزار کامپوز به صورت یک پکیج مجزای پایتونی نصب می‌شد و با خط تیره (<code>docker-compose</code>) اجرا می‌گردید. اما در نسخه‌های مدرن داکر (Compose V2)، این ابزار مستقیماً به زبان Go بازنویسی شده و درون هسته اصلی Docker CLI ادغام شده است.
+                </p>
+                <p>
+                    برای اطمینان از نصب بودن آن روی سرور اوبونتو یا سیستم شخصی خود، دستور زیر را در ترمینال اجرا کنید:
+                </p>
+
+                <div class="code-card">
+                    <div class="code-card-header">
+                        <span class="code-filename">Terminal (Bash)</span>
+                        <button type="button" class="btn-copy-code" onclick="copyCode(this)">کپی دستور</button>
+                    </div>
+                    <pre><code>docker compose version
+# خروجی استاندارد: Docker Compose version v2.29.x یا بالاتر</code></pre>
+                </div>
+
+                <p>
+                    اگر روی سرور اوبونتو با خطای نبود پلاگین مواجه شدید، تنها با یک دستور می‌توانید پلاگین رسمی را نصب کنید:
+                </p>
+
+                <div class="code-card">
+                    <div class="code-card-header">
+                        <span class="code-filename">Ubuntu Server</span>
+                        <button type="button" class="btn-copy-code" onclick="copyCode(this)">کپی دستور</button>
+                    </div>
+                    <pre><code>sudo apt-get update && sudo apt-get install docker-compose-plugin -y</code></pre>
+                </div>
+
+                <h2 id="anatomy">۳. کالبدشکافی کامل فایل docker-compose.yml</h2>
+                <p>
+                    فایل‌های YAML به فاصله‌گذاری (Indentation) بسیار حساس هستند و حتماً باید از <strong>Space</strong> (معمولاً ۲ فاصله) به جای Tab استفاده کنید. هر فایل استاندارد داکر کامپوز از بلوک‌های اصلی زیر تشکیل می‌شود:
+                </p>
+                <ul>
+                    <li><strong><code>services</code> (بخش اصلی):</strong> لیست تمام کانتینرهایی که پروژه شما نیاز دارد (مثلاً <code>web</code>، <code>db</code>، <code>redis</code>). نام هر سرویس، دقیقاً همان آدرس DNS داخلی است که بقیه کانتینرها با آن صدایش می‌زنند!</li>
+                    <li><strong><code>image</code> در برابر <code>build</code>:</strong> اگر از یک نرم‌افزار آماده مثل دیتابیس استفاده می‌کنید، نام ایمیج آن را در <code>image</code> می‌نویسید (مثلاً <code>postgres:16-alpine</code>). اگر کد خودتان است، آدرس پوشه حاوی <code>Dockerfile</code> را در <code>build: .</code> می‌دهید.</li>
+                    <li><strong><code>ports</code>:</strong> اتصال پورت سرور میزبان به پورت داخل کانتینر با فرمت <code>HOST:CONTAINER</code> (مثلاً <code>"8000:8000"</code>). نکته امنیتی: برای دیتابیس و ردیس هرگز پورت را باز نکنید تا فقط از داخل شبکه داکر در دسترس باشند.</li>
+                    <li><strong><code>volumes</code>:</strong> اتصال پوشه‌های هارد سرور به داخل کانتینر. از آنجایی که کانتینرها موقتی هستند، اگر داده‌های دیتابیس را به یک Volume متصل نکنید، با اولین ری‌استارت یا آپدیت کانتینر تمام اطلاعات پاک می‌شود!</li>
+                    <li><strong><code>env_file</code> و <code>environment</code>:</strong> تزریق امن متغیرهای محیطی (مثل پسورد دیتابیس و <code>SECRET_KEY</code>) بدون هاردکد کردن آن‌ها در سورس‌کد.</li>
+                    <li><strong><code>restart: always</code>:</strong> تضمین می‌کند که اگر کانتینر کرش کرد یا سرور ریبوت شد، سرویس‌ها به صورت خودکار مجدداً بالا بیایند.</li>
+                </ul>
+
+                <h2 id="real-project">۴. پروژه عملی: دیپلوی کامل Django + PostgreSQL + Redis</h2>
+                <p>
+                    بیایید یک سناریوی واقعی و استاندارد پروداکشن را پیاده‌سازی کنیم. فرض کنید یک پروژه جنگو داریم که ساختار پوشه‌های آن به شکل زیر است:
+                </p>
+
+                <div class="code-card">
+                    <div class="code-card-header">
+                        <span class="code-filename">Project Structure</span>
+                    </div>
+                    <pre><code>my_django_project/
+├── manage.py
+├── requirements.txt
+├── Dockerfile
+├── .env
+└── docker-compose.yml</code></pre>
+                </div>
+
+                <h3>گام اول: ساخت Dockerfile بهینه برای بک‌اند</h3>
+                <p>
+                    ابتدا باید به داکر بگوییم چطور محیط اجرای پایتون و پروژه جنگو را بسازد. این کد را در فایل <code>Dockerfile</code> قرار می‌دهیم:
+                </p>
+
+                <div class="code-card">
+                    <div class="code-card-header">
+                        <span class="code-filename">Dockerfile</span>
+                        <button type="button" class="btn-copy-code" onclick="copyCode(this)">کپی کد</button>
+                    </div>
+                    <pre><code>FROM python:3.12-slim
+
+# جلوگیری از ساخت فایل‌های pyc و بافر شدن لاگ‌ها در ترمینال داکر
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# نصب پیش‌نیازهای سیستمی برای اتصال به PostgreSQL
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# نصب پکیج‌های پایتون (استفاده از کش لایه‌های داکر)
+COPY requirements.txt /app/
+RUN pip install --no-cache-dir -r requirements.txt
+
+# کپی کردن کل سورس‌کد پروژه
+COPY . /app/</code></pre>
+                </div>
+
+                <h3>گام دوم: ساخت فایل .env برای اطلاعات محرمانه</h3>
+                <p>
+                    هرگز پسوردها را داخل <code>docker-compose.yml</code> ننویسید. یک فایل <code>.env</code> بسازید (و حتماً آن را در <code>.gitignore</code> قرار دهید):
+                </p>
+
+                <div class="code-card">
+                    <div class="code-card-header">
+                        <span class="code-filename">.env</span>
+                        <button type="button" class="btn-copy-code" onclick="copyCode(this)">کپی کد</button>
+                    </div>
+                    <pre><code>DEBUG=False
+SECRET_KEY=django-insecure-change-this-to-a-strong-random-key
+POSTGRES_DB=atra_prod_db
+POSTGRES_USER=atra_admin
+POSTGRES_PASSWORD=SuperSecurePassword2026!
+DATABASE_URL=postgres://atra_admin:SuperSecurePassword2026!@db:5432/atra_prod_db
+REDIS_URL=redis://redis:6379/0</code></pre>
+                </div>
+                <p>
+                    به آدرس <code>@db:5432</code> و <code>redis://redis:6379</code> در فایل بالا دقت کنید! در شبکه داخلی داکر کامپوز، دیگر از <code>localhost</code> یا <code>127.0.0.1</code> استفاده نمی‌کنیم؛ بلکه مستقیماً نام سرویس (<code>db</code> و <code>redis</code>) را می‌نویسیم.
+                </p>
+
+                <h3>گام سوم: نوشتن فایل کامل docker-compose.yml</h3>
+                <p>
+                    حالا تمام قطعات پازل را در فایل <code>docker-compose.yml</code> به هم متصل می‌کنیم:
+                </p>
+
+                <div class="code-card">
+                    <div class="code-card-header">
+                        <span class="code-filename">docker-compose.yml</span>
+                        <button type="button" class="btn-copy-code" onclick="copyCode(this)">کپی کد</button>
+                    </div>
+                    <pre><code>services:
+  db:
+    image: postgres:16-alpine
+    container_name: project_postgres
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - backend_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: project_redis
+    restart: always
+    networks:
+      - backend_net
+
+  web:
+    build: .
+    container_name: project_django
+    restart: always
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             python manage.py collectstatic --noinput &&
+             gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3"
+    volumes:
+      - static_volume:/app/staticfiles
+      - media_volume:/app/media
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks:
+      - backend_net
+
+volumes:
+  postgres_data:
+  static_volume:
+  media_volume:
+
+networks:
+  backend_net:
+    driver: bridge</code></pre>
+                </div>
+
+                <h2 id="healthcheck">۵. ترفند حیاتی Healthcheck و امنیت پورت‌ها</h2>
+                <p>
+                    در فایل بالایی دو نکته مهندسی بسیار مهم وجود دارد که تفاوت یک کانفیگ آماتور و یک زیرساخت پروداکشن را رقم می‌زند:
+                </p>
+                <ol>
+                    <li><strong>استفاده از <code>service_healthy</code>:</strong> اگر فقط بنویسید <code>depends_on: [db]</code>، داکر به محض روشن شدن کانتینر دیتابیس، جنگو را اجرا می‌کند؛ در حالی که دیتابیس هنوز در حال راه‌اندازی اولیه است و جنگو با خطای <code>Connection Refused</code> کرش می‌کند! بخش <code>healthcheck</code> هر ۵ ثانیه با ابزار <code>pg_isready</code> دیتابیس را تست می‌کند و تا زمانی که کاملاً آماده پذیرش اتصال نباشد، اجازه استارت به جنگو نمی‌دهد.</li>
+                    <li><strong>بایند کردن پورت روی لوکال‌هاست (<code>127.0.0.1:8000:8000</code>):</strong> با این کار، پورت ۸۰۰۰ مستقیماً به اینترنت عمومی باز نمی‌شود و فقط وب‌سرور Nginx که روی همان سرور نصب است می‌تواند ترافیک HTTPS را به آن هدایت کند.</li>
+                </ol>
+
+                <div class="callout-box callout-warn">
+                    <span class="callout-title">⚠️ هشدار مهم درباره دستور down -v:</span>
+                    هرگز در محیط پروداکشن از دستور <code>docker compose down -v</code> استفاده نکنید! فلگ <code>-v</code> تمام Volumeهای متصل‌شده (از جمله دیتابیس <code>postgres_data</code>) را به صورت کامل حذف می‌کند. برای توقف سرویس‌ها همیشه از <code>docker compose down</code> بدون فلگ <code>-v</code> استفاده کنید.
+                </div>
+
+                <h2 id="commands">۶. جدول جامع دستورات کاربردی Docker Compose در سرور</h2>
+                <p>
+                    پس از قرار دادن فایل‌ها روی سرور، روزانه با این دستورات کلیدی سر و کار خواهید داشت:
+                </p>
+
+                <div class="art-table-wrap">
+                    <table class="art-table">
+                        <thead>
+                            <tr>
+                                <th>دستور ترمینال</th>
+                                <th>عملکرد و کاربرد در محیط عملیاتی</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>docker compose up -d --build</code></td>
+                                <td>بیلد مجدد ایمیج‌ها (پس از تغییر کد یا پکیج‌ها) و اجرای تمام سرویس‌ها در پس‌زمینه</td>
+                            </tr>
+                            <tr>
+                                <td><code>docker compose ps</code></td>
+                                <td>مشاهده وضعیت لحظه‌ای کانتینرها (Up / Healthy / Exit) و پورت‌های متصل</td>
+                            </tr>
+                            <tr>
+                                <td><code>docker compose logs -f --tail=100 web</code></td>
+                                <td>نمایش ۱۰۰ خط آخر و دنبال کردن زنده لاگ‌های سرویس <code>web</code> برای دیباگ</td>
+                            </tr>
+                            <tr>
+                                <td><code>docker compose exec web python manage.py createsuperuser</code></td>
+                                <td>اجرای مستقیم دستورات مدیریتی جنگو یا Bash در داخل کانتینر در حال اجرا</td>
+                            </tr>
+                            <tr>
+                                <td><code>docker compose restart web</code></td>
+                                <td>ری‌استارت سریع تنها یک سرویس خاص بدون قطع شدن دیتابیس یا ردیس</td>
+                            </tr>
+                            <tr>
+                                <td><code>docker compose down</code></td>
+                                <td>توقف و حذف کانتینرها و شبکه موقت (با حفظ ۱۰۰٪ داده‌های دیتابیس و ولوم‌ها)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2 id="faq">۷. سوالات متداول و عیب‌یابی خطاهای رایج</h2>
+
+                <div class="art-faq-item">
+                    <h3>چرا بعد از تغییر در کدهای پروژه، تغییرات داخل کانتینر اعمال نمی‌شود؟</h3>
+                    <p>
+                        در محیط پروداکشن کدها داخل ایمیج کپی (<code>COPY . /app/</code>) می‌شوند. بنابراین هر بار که کد جدیدی را از Git دریافت (Pull) می‌کنید، باید دستور <code>docker compose up -d --build</code> را بزنید تا داکر ایمیج جدید را با کدهای به‌روز بسازد.
+                    </p>
+                </div>
+
+                <div class="art-faq-item">
+                    <h3>چطور حجم دیسک سرور را از ایمیج‌های قدیمی و بلااستفاده داکر پاکسازی کنیم؟</h3>
+                    <p>
+                        بعد از چند بار بیلد گرفتن، ایمیج‌های قدیمی (Dangling Images) فضای دیسک را پر می‌کنند. با اجرای دستور <code>docker image prune -f</code> می‌توانید بدون آسیب به کانتینرهای فعال و دیتابیس، ایمیج‌های بلااستفاده را پاک کنید.
+                    </p>
+                </div>
+
+                <!-- باکس ارتباط مستقیم با صفحه خدمات داکر -->
+                <div class="art-cta-box">
+                    <div class="art-cta-content">
+                        <h3>می‌خواهید زیرساخت پروژه خود را اصولی و بدون قطعی داکرایز کنید؟</h3>
+                        <p>
+                            تیم مهندسی زیرساخت <strong>آتراوب</strong> تمام مراحل نگارش Dockerfileهای سبک (Multi-Stage)، کانفیگ Docker Compose، اتصال به وب‌سرور Nginx با گواهی SSL و خودکارسازی بکاپ دیتابیس را برای پروژه‌های شما پیاده‌سازی می‌کند.
+                        </p>
+                    </div>
+                    <a href="{% url 'core:devops_docker_container' %}" class="art-cta-btn">
+                        مشاهده خدمات کانتینرسازی آتراوب ←
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- دکمه بازگشت -->
+            <div class="art-back-wrap">
+                <a href="{% url 'core:blog' %}" class="art-back-link">
+                    <span>→</span>
+                    <span>بازگشت به مرجع مقالات و مستندات آتراوب</span>
+                </a>
+            </div>
+
+        </article>
+    </div>
+</main>
+
+<script>
+    function copyCode(btn) {
+        const pre = btn.closest('.code-card').querySelector('pre');
+        const text = pre.innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            const originalText = btn.innerText;
+            btn.innerText = 'کپی شد ✓';
+            btn.style.background = '#10b981';
+            btn.style.color = '#020617';
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.background = '';
+                btn.style.color = '';
+            }, 2000);
+        });
+    }
+</script>
+{% endblock %}
