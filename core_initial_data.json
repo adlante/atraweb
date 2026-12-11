@@ -1,0 +1,2255 @@
+[
+{
+  "model": "core.herosection",
+  "pk": 1,
+  "fields": {
+    "meta_title": "استودیو مهندسی آتراوب | طراحی سایت اختصاصی با Django، اپلیکیشن Flutter و هوش مصنوعی",
+    "meta_description": "طراحی و توسعه نرم‌افزارهای مقیاس‌پذیر با بک‌اند Python و Django، اپلیکیشن‌های موبایل اندروید و iOS با Flutter (معماری Offline-First) و پیاده‌سازی سیستم‌های هوش مصنوعی سازمانی RAG و Fine-Tuning.",
+    "meta_keywords": "طراحی سایت اختصاصی با جنگو, ساخت اپلیکیشن موبایل فلاتر, هوش مصنوعی آترا, پیاده سازی سیستم RAG, طراحی نرم افزار سازمانی, استودیو آتراوب",
+    "badge_text": "اکوسیستم یکپارچه نرم‌افزار و هوش مصنوعی",
+    "title_p1": "توسعه نرم‌افزارهای مقیاس‌پذیر",
+    "highlight_text": "Django ،Flutter و زیرساخت LLM/RAG",
+    "description": "طراحی بک‌اند پرسرعت و امن با Python و DRF، ساخت رابط‌های کاربری چندسکویی و پایدار در شرایط آفلاین با Flutter، و معماری اختصاصی خطوط بازیابی دانش (RAG)، تنظیم دقیق مدل‌ها (Fine-Tuning) و هوش مصنوعی چندوجهی.",
+    "primary_btn_text": "مشاهده پروژه‌ها و کارنامه مهندسی",
+    "secondary_btn_text": "مشاوره و شروع همکاری",
+    "stat_1_number": "99.9%",
+    "stat_1_label": "پایداری دیتابیس و بک‌اند",
+    "stat_2_number": "< 45ms",
+    "stat_2_label": "تاخیر استریم و همگام‌سازی",
+    "stat_3_number": "Offline-1st",
+    "stat_3_label": "معماری بدون توقف کلاینت",
+    "console_filename": "pipeline_orchestrator.py",
+    "console_prompt_label": "RAG Knowledge Retrieval",
+    "console_prompt_text": "«پایگاه داده اسناد سازمانی را جستجو کن و با مدل تنظیم‌شده پاسخ را به کلاینت فلاتر استریم کن.»",
+    "vector_store_value": "Qdrant // 12.4k Chunks",
+    "llm_model_value": "LoRA PEFT v2.1",
+    "floating_card_title": "Flutter iOS & Android",
+    "floating_card_subtitle": "● Synced & 60 FPS Ready",
+    "is_active": true,
+    "updated_at": "2026-12-11T13:39:34.471Z"
+  }
+},
+{
+  "model": "core.pillarcard",
+  "pk": 1,
+  "fields": {
+    "title": "سیستم‌های RAG و دانش سازمانی",
+    "description": "طراحی خطوط بازیابی اطلاعات از اسناد شرکتی، پیاده‌سازی <span class=\"tech-tag\">Semantic Search</span> با پایگاه‌های برداری و <a href=\"/ai/rag-knowledge-base/\" style=\"color: #34d399; text-decoration: underline;\">معماری پایگاه دانش RAG</a> برای پاسخ‌دهی دقیق و مستند.",
+    "svg_icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"آیکون سیستم‌های RAG و پایگاه دانش سازمانی\">\r\n    <path d=\"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z\"></path>\r\n    <polyline points=\"3.27 6.96 12 12.01 20.73 6.96\"></polyline>\r\n    <line x1=\"12\" y1=\"22.08\" x2=\"12\" y2=\"12\"></line>\r\n</svg>",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "core.pillarcard",
+  "pk": 2,
+  "fields": {
+    "title": "Fine-Tuning و بهینه‌سازی مدل‌های زبانی",
+    "description": "تنظیم دقیق و <a href=\"/ai/finetuning-lora/\" style=\"color: #34d399; text-decoration: underline;\">آموزش وزن‌ها با LoRA و QLoRA</a>، بومی‌سازی لحن فارسی و ساخت دیتاست‌های اختصاصی با کاهش مصرف حافظه گرافیکی سرور.",
+    "svg_icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"آیکون تنظیم دقیق مدل‌های زبانی با LoRA و QLoRA\">\r\n    <circle cx=\"12\" cy=\"12\" r=\"3\"></circle>\r\n    <path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z\"></path>\r\n</svg>",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "core.pillarcard",
+  "pk": 3,
+  "fields": {
+    "title": "توسعه بک‌اند با Django و DRF",
+    "description": "طراحی وب‌سایت اختصاصی و معماری ماژولار، احراز هویت پیامکی <span class=\"tech-tag\">(OTP)</span>، مدیریت صف‌های سنگین با <span class=\"tech-tag\">Celery و Redis</span> و امنیت سطح بالا.",
+    "svg_icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"آیکون طراحی بک‌اند اختصاصی با Django و DRF\">\r\n    <rect x=\"2\" y=\"2\" width=\"20\" height=\"8\" rx=\"2\" ry=\"2\"></rect>\r\n    <rect x=\"2\" y=\"14\" width=\"20\" height=\"8\" rx=\"2\" ry=\"2\"></rect>\r\n    <line x1=\"6\" y1=\"6\" x2=\"6.01\" y2=\"6\"></line>\r\n    <line x1=\"6\" y1=\"18\" x2=\"6.01\" y2=\"18\"></line>\r\n</svg>",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "core.pillarcard",
+  "pk": 4,
+  "fields": {
+    "title": "اپلیکیشن موبایل Flutter کراس‌پلتفرم",
+    "description": "ساخت اپلیکیشن اندروید و iOS با رابط کاربری مدرن، استریم آنی داده‌ها و عملکرد پایدار در شرایط قطعی اینترنت بر پایه معماری اختصاصی <span class=\"tech-tag\">Offline-First</span>.",
+    "svg_icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"آیکون ساخت اپلیکیشن موبایل اندروید و iOS با فلاتر\">\r\n    <rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"2\" ry=\"2\"></rect>\r\n    <line x1=\"12\" y1=\"18\" x2=\"12.01\" y2=\"18\"></line>\r\n</svg>",
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "core.bentoproductionsection",
+  "pk": 1,
+  "fields": {
+    "badge_text": "پایپ‌لاین هوش مصنوعی در محیط پروداکشن",
+    "title_regular": "استقرار هوش مصنوعی؛",
+    "title_gradient": "از نظریه تا زیرساخت عملیاتی",
+    "subtitle": "حل چالش‌های کلیدی پیاده‌سازی هوش مصنوعی در کسب‌وکارها: کاهش هزینه توکن، کمینه‌سازی تاخیر پاسخ‌دهی (Latency)، به حداقل رساندن خطای توهم مدل (Hallucination) و حفظ امنیت داده‌های اختصاصی شرکت",
+    "rag_badge": "بازیابی هوشمند و پایگاه دانش",
+    "rag_title": "معماری داده‌محور RAG",
+    "rag_desc": "تبدیل اسناد، قراردادها و پایگاه‌های داده شرکتی به بردارهای معنایی، ذخیره‌سازی در پایگاه‌های برداری (<span class=\"tech-tag-accent\">ChromaDB / Qdrant / pgvector</span>) و پیاده‌سازی <a href=\"/ai/rag-knowledge-base/\" style=\"color: #047857; font-weight: 700; text-decoration: underline;\">سیستم‌های هوشمند RAG</a> با متدهای <span class=\"tech-tag-accent\">Hybrid Search</span> و <span class=\"tech-tag-accent\">Re-ranking</span> برای پاسخ‌دهی مستند و دقیق بر اساس داده‌های سازمان شما.",
+    "rag_image": "bento/1.webp",
+    "rag_image_alt": "معماری پایگاه دانش RAG و پایگاه داده برداری Qdrant و pgvector در آتراوب",
+    "finetune_badge": "بومی‌سازی و سفارشی‌سازی وزن‌ها",
+    "finetune_title": "Fine-Tuning با LoRA و QLoRA",
+    "finetune_desc": "بازآموزی و <a href=\"/ai/finetuning-lora/\" style=\"color: #047857; font-weight: 700; text-decoration: underline;\">فاین‌تیونینگ مدل‌های زبانی متن‌باز</a> (<span class=\"tech-tag-accent\">Llama, Mistral, Qwen</span>) با متدهای <span class=\"tech-tag-accent\">LoRA / QLoRA</span> جهت تطبیق لحن فارسی، یادگیری اصطلاحات تخصصی کسب‌وکار و کاهش چشمگیر مصرف سخت‌افزار سرور با تکنیک‌های کوانتیزه‌سازی (<span class=\"tech-tag-accent\">4-bit / 8-bit Quantization</span>).",
+    "finetune_image": "bento/2.webp",
+    "finetune_image_alt": "تنظیم دقیق و فاین‌تیونینگ مدل‌های زبانی بزرگ LLM با متد LoRA و QLoRA",
+    "fullstack_badge": "یکپارچه‌سازی سرتاسری (End-to-End)",
+    "fullstack_title": "بک‌اند جنگو، استریم داده و رابط کاربری فلاتر",
+    "fullstack_desc": "تبدیل مدل‌های هوش مصنوعی به محصولی تجاری، پایدار و آماده پروداکشن؛ طراحی وب‌سرویس‌ها و بک‌اند پرسرعت با <span class=\"tech-tag-accent\">Python و Django</span>، پیاده‌سازی استریم آنی توکن‌ها (<span class=\"tech-tag-accent\">Token Streaming</span> با <span class=\"tech-tag-accent\">SSE و WebSockets</span>) و ساخت اپلیکیشن موبایل اندروید و iOS در <span class=\"tech-tag-accent\">Flutter</span> همراه با کنترل سهمیه مصرف، درگاه پرداخت و احراز هویت پیامکی.",
+    "fullstack_image": "bento/3.webp",
+    "fullstack_image_alt": "توسعه نرم‌افزار فول‌استک با بک‌اند Django و اپلیکیشن Flutter متصل به هوش مصنوعی",
+    "fullstack_feature_1": "سیستم‌های تولید تصویر، عکاسی مجازی و فیس‌استودیو (<span class=\"tech-tag-accent\">Generative Pipelines</span>)",
+    "fullstack_feature_2": "پیکربندی سرورهای لینوکس، <span class=\"tech-tag-accent\">Nginx, Gunicorn, Docker</span> و مدیریت امن کلیدهای API",
+    "is_active": true,
+    "updated_at": "2026-12-11T14:02:56.301Z"
+  }
+},
+{
+  "model": "core.offlinefirstsection",
+  "pk": 1,
+  "fields": {
+    "title_regular": "معماری Offline-First،",
+    "title_highlight": "تداوم عملکرد اپلیکیشن بدون اینترنت",
+    "description": "یکی از بزرگ‌ترین چالش‌های نرم‌افزارهای تجاری و سازمانی، ناپایداری یا قطعی اینترنت است. در <a href=\"/flutter/offline-first/\" style=\"color: #047857; font-weight: 700; text-decoration: underline;\">توسعه اپلیکیشن موبایل Offline-First با Flutter</a>، از پایگاه داده‌های محلی (<span class=\"tech-tag-accent\">SQLite / Hive</span>) و صف همگام‌سازی خودکار استفاده می‌کنیم تا کاربر حتی در زمان قطعی شبکه، فرآیندهای کاری و ثبت اسناد را بدون وقفه انجام دهد و سیستم در اولین اتصال، داده‌ها را به صورت ایمن با <a href=\"/solutions/modular-architecture/\" style=\"color: #047857; font-weight: 700; text-decoration: underline;\">بک‌اند اختصاصی Django</a> همگام‌سازی (Sync) کند.",
+    "feature_1_icon": "⚡",
+    "feature_1_text": "کش و پایگاه داده محلی (SQLite)",
+    "feature_2_icon": "🔄",
+    "feature_2_text": "سینک دوطرفه و حل خودکار تعارض",
+    "feature_3_icon": "🛡️",
+    "feature_3_text": "رمزنگاری داده‌ها در لایه کلاینت",
+    "feature_4_icon": "🚀",
+    "feature_4_text": "حذف خطای لودینگ و تایم‌اوت شبکه",
+    "footer_note": "ترکیب قدرت پردازش ابری بک‌اند Django با استقلال کامل کلاینت در اپلیکیشن‌های Flutter.",
+    "image": "offline_first/4.webp",
+    "image_alt": "معماری اپلیکیشن Offline-First در فلاتر و همگام‌سازی پایگاه داده محلی با سرور جنگو",
+    "is_active": true,
+    "updated_at": "2026-12-11T14:10:21.491Z"
+  }
+},
+{
+  "model": "core.showcaseproject",
+  "pk": 1,
+  "fields": {
+    "badge": "GenAI & Mobile App",
+    "title": "پلتفرم هوش مصنوعی شیماکس (Shimax)؛ استودیو تصویر، ویدیو و دستیار هوشمند",
+    "excerpt": "طراحی و پیاده‌سازی سرتاسری پلتفرم چندوجهی شیماکس شامل استودیو تولید تصویر، فیس‌سواپ، عکاسی مجازی، ویدیوی سخنگو و استودیو موسیقی هوشمند؛ مجهز به معماری صف‌های پردازشی ناهمگام، استریم لحظه‌ای پاسخ‌ها، سیستم مدیریت سهمیه و پرداخت درون‌برنامه‌ای در کافه‌بازار و مایکت.",
+    "tech_stack": "Django + Flutter + Celery/Redis + Generative AI",
+    "project_url": "/portfolio/",
+    "image": "projects/1.webp",
+    "image_alt": "پلتفرم هوش مصنوعی شیماکس طراحی شده با بک‌اند جنگو و اپلیکیشن موبایل فلاتر در استودیو آتراوب",
+    "order": 1,
+    "is_active": true,
+    "created_at": "2026-12-11T14:17:09.816Z"
+  }
+},
+{
+  "model": "core.showcaseproject",
+  "pk": 2,
+  "fields": {
+    "badge": "HealthTech • Web & App",
+    "title": "پلتفرم جامع هلث‌لند (HealthLand)؛ سامانه نوبت‌دهی، ویزیت آنلاین و اپلیکیشن کادر درمان",
+    "excerpt": "طراحی و توسعه سرتاسری پلتفرم سلامت هلث‌لند شامل وب‌سایت مقیاس‌پذیر و اپلیکیشن موبایل برای کادر درمان و بیماران؛ مجهز به سیستم نوبت‌دهی هوشمند، زیرساخت ویزیت آنلاین و مشاوره پزشکی، مدیریت پرونده و پروفایل پزشکان و بهینه‌سازی‌شده برای سئوی فنی در مقیاس بالا.",
+    "tech_stack": "Django + Flutter + PostgreSQL + Online Visit",
+    "project_url": "/portfolio/",
+    "image": "projects/logo.png",
+    "image_alt": "پلتفرم پزشکی هلث‌لند شامل وب‌سایت و اپلیکیشن موبایل نوبت‌دهی و ویزیت آنلاین کادر درمان",
+    "order": 2,
+    "is_active": true,
+    "created_at": "2026-12-11T14:34:30.754Z"
+  }
+},
+{
+  "model": "core.showcaseproject",
+  "pk": 3,
+  "fields": {
+    "badge": "Enterprise ERP & FinTech",
+    "title": "نرم‌افزار یکپارچه حسابداری، انبارداری و گزارش کاردکس کالا",
+    "excerpt": "طراحی سیستم مالی و عملیاتی سازمانی شامل صدور پیش‌فاکتور، مدیریت طرف‌حساب‌ها، تفکیک گردش کار واحد فروش و حسابداری، کنترل چندانباره و گزارش‌گیری دقیق کاردکس کالا در بازه‌های زمانی شمسی با سرعت پردازش بالا و امنیت کامل داده‌های مالی.",
+    "tech_stack": "React + TypeScript + Django REST + PostgreSQL",
+    "project_url": "/portfolio/",
+    "image": "projects/5.webp",
+    "image_alt": "نرم‌افزار تحت وب حسابداری، انبارداری و گزارش کاردکس کالا توسعه یافته با React، TypeScript و جنگو",
+    "order": 3,
+    "is_active": true,
+    "created_at": "2026-12-11T14:40:45.050Z"
+  }
+},
+{
+  "model": "core.aimodelshowcase",
+  "pk": 1,
+  "fields": {
+    "title": "مدل‌های زبانی و پایگاه دانش سازمانی",
+    "subtitle_en": "Enterprise LLM & RAG Architecture",
+    "stack_tag": "Llama / Qwen / Qdrant",
+    "description": "تبدیل اسناد، قراردادها و پایگاه‌های داده شرکتی به دستیار هوشمند سازمانی؛ پیاده‌سازی جستجوی معنایی ترکیبی و فاین‌تیونینگ مدل‌های زبانی برای ارائه پاسخ‌های دقیق، مستند و منطبق بر داده‌های داخلی سازمان بدون افت امنیت اطلاعات.",
+    "chips": "Hybrid Search, Fine-Tuning با LoRA, کوانتیزه‌سازی AWQ/GGUF, پایگاه برداری pgvector",
+    "action_text": "سفارش راه‌اندازی RAG و چت‌بات",
+    "is_featured": false,
+    "featured_ribbon_text": "پرتقاضاترین راهکار",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "core.aimodelshowcase",
+  "pk": 2,
+  "fields": {
+    "title": "هوش مصنوعی چندوجهی، تصویر و بینایی ماشین",
+    "subtitle_en": "Vision & Generative AI Pipelines",
+    "stack_tag": "Diffusion / Vision / ComfyUI",
+    "description": "طراحی و راه‌اندازی پایپ‌لاین‌های تولید تصویر استودیویی، عکاسی مجازی محصولات، فیس‌استودیو، ویدیوی سخنگو و استخراج هوشمند داده از اسناد (Vision OCR) متصل به وب‌سرویس جنگو و اپلیکیشن موبایل فلاتر.",
+    "chips": "Flux & Stable Diffusion, Face Studio / Swap نیتیو, استخراج داده با Vision OCR, صف‌های موازی با Celery",
+    "action_text": "سفارش استودیو تصویر و ویژن",
+    "is_featured": true,
+    "featured_ribbon_text": "پرتقاضاترین راهکار",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "core.aimodelshowcase",
+  "pk": 3,
+  "fields": {
+    "title": "ایجنت‌های هوشمند و اتوماسیون فرآیندها",
+    "subtitle_en": "Autonomous AI Agents & Workflows",
+    "stack_tag": "LangGraph / Function Calling",
+    "description": "توسعه ایجنت‌های تصمیم‌گیر متصل به پایگاه‌های داده، CRM و وب‌سرویس‌های داخلی برای اجرای خودکار فرآیندهای پشتیبانی، تحلیل گزارش‌های مالی و پاسخ‌گویی چندمرحله‌ای با نظارت و کنترل دقیق امنیتی.",
+    "chips": "Function Calling مستقیم, معماری Multi-Agent, گاردریل امنیتی (Guardrails), اتصال به پایگاه داده SQL",
+    "action_text": "مشاوره طراحی ایجنت سازمانی",
+    "is_featured": false,
+    "featured_ribbon_text": "پرتقاضاترین راهکار",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "core.faqitem",
+  "pk": 1,
+  "fields": {
+    "question": "سیستم RAG چه تفاوتی با Fine-Tuning دارد و کدام برای پروژه من مناسب‌تر است؟",
+    "answer": "<strong>معماری <a href=\"/ai/rag-knowledge-base/\" style=\"color: #047857; font-weight: 700; text-decoration: underline;\">RAG (بازیابی افزوده)</a>:</strong> برای اسناد و پایگاه‌های داده‌ای که دائماً به‌روزرسانی می‌شوند و پاسخ‌ها باید مستند به فایل مرجع و بدون خطای توهم (Hallucination) باشند، بهترین انتخاب است. <strong><a href=\"/ai/finetuning-lora/\" style=\"color: #047857; font-weight: 700; text-decoration: underline;\">فاین‌تیونینگ (Fine-Tuning با LoRA)</a>:</strong> برای تطبیق لحن فارسی، یادگیری اصطلاحات تخصصی کسب‌وکار و تغییر رفتار مدل به کار می‌رود. در پروژه‌های سازمانی معمولاً ترکیب هر دو روش پیاده‌سازی می‌شود.",
+    "is_highlight": false,
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "core.faqitem",
+  "pk": 2,
+  "fields": {
+    "question": "چرا ترکیب پایتون/جنگو و فلاتر برای ساخت محصولات هوش مصنوعی بهترین انتخاب است؟",
+    "answer": "پایتون زبان بومی هوش مصنوعی است؛ بنابراین پیاده‌سازی بک‌اند با <a href=\"/solutions/modular-architecture/\" style=\"color: #047857; font-weight: 700; text-decoration: underline;\">معماری ماژولار Django</a> اجازه می‌دهد پایپ‌لاین‌های AI، صف‌های Celery و پایگاه‌های برداری بدون لایه واسط در سرور پردازش شوند. در سمت کلاینت نیز <a href=\"/flutter/crossplatform/\" style=\"color: #047857; font-weight: 700; text-decoration: underline;\">اپلیکیشن موبایل Flutter</a> با رندر نیتیو، خروجی استریم پاسخ‌ها را بدون تاخیر و پرش فریم در اندروید و iOS نمایش می‌دهد.",
+    "is_highlight": false,
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "core.faqitem",
+  "pk": 3,
+  "fields": {
+    "question": "آیا اطلاعات محرمانه سازمانی در سیستم RAG یا چت‌بات اختصاصی حفظ می‌شود؟",
+    "answer": "بله؛ در طراحی <a href=\"/ai/vector-databases/\" style=\"color: #047857; font-weight: 700; text-decoration: underline;\">پایگاه‌های داده برداری (ChromaDB / pgvector)</a>، کل مخزن اسناد روی سرور اختصاصی و ایزوله سازمان شما مستقر می‌شود. همچنین در پروژه‌هایی که نیاز به امنیت کامل دارند، مدل‌های زبانی متن‌باز به صورت Self-Hosted روی سرور لینوکس خودتان اجرا می‌شوند تا هیچ داده‌ای از شبکه سازمان خارج نشود.",
+    "is_highlight": false,
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "core.faqitem",
+  "pk": 4,
+  "fields": {
+    "question": "اپلیکیشن‌های آفلاین-فرست (Offline-First) در زمان قطعی اینترنت چگونه کار می‌کنند؟",
+    "answer": "در <a href=\"/flutter/offline-first/\" style=\"color: #047857; font-weight: 700; text-decoration: underline;\">معماری Offline-First فلاتر</a>، با قطع شدن اینترنت عملکرد اپلیکیشن متوقف نمی‌شود و تمام ثبت‌ها به صورت رمزنگاری‌شده در پایگاه داده محلی (SQLite) ذخیره می‌گردند. به محض اتصال مجدد شبکه، الگوریتم همگام‌سازی بدون تداخل داده‌ها را با بک‌اند جنگو سینک می‌کند.",
+    "is_highlight": false,
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "core.faqitem",
+  "pk": 5,
+  "fields": {
+    "question": "فرآیند تحویل سورس‌کد، استقرار روی سرور و پشتیبانی به چه صورت است؟",
+    "answer": "تمامی پروژه‌ها از طریق مخازن Git با رعایت اصول Clean Architecture، فایل‌های نیازمندی کامل، پیکربندی امنیت و راهنمای <a href=\"/server/docker-containers/\" style=\"color: #047857; font-weight: 700; text-decoration: underline;\">استقرار کانتینری با Docker و Nginx</a> تحویل داده می‌شوند تا تیم فنی شما مالکیت کامل سورس‌کد و زیرساخت را در اختیار داشته باشد.",
+    "is_highlight": false,
+    "order": 5,
+    "is_active": true
+  }
+},
+{
+  "model": "core.faqitem",
+  "pk": 6,
+  "fields": {
+    "question": "چگونه هزینه‌های سرور و پردازش مدل‌های هوش مصنوعی در مقیاس بالا کنترل می‌شود؟",
+    "answer": "با پیاده‌سازی تکنیک‌های کوانتیزه‌سازی مدل (4-bit / 8-bit Quantization)، چانک‌بندی دقیق اسناد، کش کردن بردارها و مدیریت صف‌های پردازشی با <a href=\"/solutions/celery-redis-queues/\" style=\"color: #047857; font-weight: 700; text-decoration: underline;\">Celery و Redis</a>، مصرف منابع GPU/CPU و هزینه‌های عملیاتی سرور به شکل چشمگیری بهینه می‌شود.",
+    "is_highlight": false,
+    "order": 6,
+    "is_active": true
+  }
+},
+{
+  "model": "core.newsletter",
+  "pk": 1,
+  "fields": {
+    "email": "submissions@chinacongress.press",
+    "created_at": "2026-12-01T17:56:01.900Z"
+  }
+},
+{
+  "model": "core.newsletter",
+  "pk": 2,
+  "fields": {
+    "email": "reginald174fahey1984@mailchuwee.com",
+    "created_at": "2026-12-07T03:44:46.544Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 1,
+  "fields": {
+    "ip_address": "34.76.252.250",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T03:34:54.831Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 2,
+  "fields": {
+    "ip_address": "34.76.252.250",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T03:34:57.413Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 3,
+  "fields": {
+    "ip_address": "136.108.113.212",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T05:39:50.437Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 4,
+  "fields": {
+    "ip_address": "136.108.113.212",
+    "user_agent": "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T05:39:59.081Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 5,
+  "fields": {
+    "ip_address": "136.108.113.212",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T06:28:42.047Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 6,
+  "fields": {
+    "ip_address": "136.108.113.212",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T06:28:44.265Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 7,
+  "fields": {
+    "ip_address": "136.108.113.212",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T07:29:24.479Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 8,
+  "fields": {
+    "ip_address": "136.108.113.212",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T07:29:30.235Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 9,
+  "fields": {
+    "ip_address": "136.108.113.212",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T07:36:32.545Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 10,
+  "fields": {
+    "ip_address": "136.108.113.212",
+    "user_agent": "Mozilla/5.0 (compatible; Hunyuan/1.0; +https://hunyuan.tencent.com/)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T07:36:37.004Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 11,
+  "fields": {
+    "ip_address": "136.108.113.212",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T07:37:30.749Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 12,
+  "fields": {
+    "ip_address": "136.108.113.212",
+    "user_agent": "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T07:37:34.844Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 13,
+  "fields": {
+    "ip_address": "136.108.113.212",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T07:43:24.868Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 14,
+  "fields": {
+    "ip_address": "136.108.113.212",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T07:43:27.155Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 15,
+  "fields": {
+    "ip_address": "136.108.113.212",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T07:44:21.953Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 16,
+  "fields": {
+    "ip_address": "136.108.113.212",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T07:55:34.428Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 17,
+  "fields": {
+    "ip_address": "136.108.113.212",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T07:55:40.267Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 18,
+  "fields": {
+    "ip_address": "136.108.113.212",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T10:19:38.208Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 19,
+  "fields": {
+    "ip_address": "136.108.113.212",
+    "user_agent": "Mozilla/5.0 (compatible; YouBot/1.0; +https://you.com/bot)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T10:19:43.412Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 20,
+  "fields": {
+    "ip_address": "136.108.113.212",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T11:45:28.937Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 21,
+  "fields": {
+    "ip_address": "136.108.113.212",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T11:45:32.605Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 22,
+  "fields": {
+    "ip_address": "136.108.113.212",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T12:49:16.203Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 23,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T18:58:33.209Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 24,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-AdsBot/1.0; +https://openai.com/adsbot",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T18:58:34.147Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 25,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T19:45:19.195Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 26,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T20:20:34.553Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 27,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T20:20:38.147Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 28,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T20:39:29.152Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 29,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (compatible; DeepSeekBot/1.0; +https://www.deepseek.com/)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T20:39:33.349Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 30,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T20:57:14.477Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 31,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +claudebot@anthropic.com)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T20:57:19.131Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 32,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T21:24:13.343Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 33,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T21:24:18.199Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 34,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T21:48:16.531Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 35,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T21:48:22.576Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 36,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T23:24:38.388Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 37,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T23:24:43.631Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 38,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T23:56:33.779Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 39,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-SearchBot/1.0; +claudebot@anthropic.com)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-26T23:56:39.834Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 40,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T00:05:02.915Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 41,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T00:05:09.799Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 42,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T00:21:10.364Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 43,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (compatible; GrokBot/1.0; +https://x.ai/)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T00:21:15.701Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 44,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T00:27:16.903Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 45,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (compatible; cohere-ai; +https://cohere.com/crawler)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T00:27:21.859Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 46,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T00:30:26.693Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 47,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "CCBot/2.0 (https://commoncrawl.org/faq/)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T00:30:29.034Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 48,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T03:38:32.483Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 49,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (compatible; YouBot/1.0; +https://you.com/bot)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T03:38:36.214Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 50,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T04:04:37.748Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 51,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T04:04:41.519Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 52,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T04:11:14.599Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 53,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-SearchBot/1.0; +claudebot@anthropic.com)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T04:11:17.222Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 54,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T04:27:35.062Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 55,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (compatible; Kimi-SearchBot/1.0; +https://kimi.ai/)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T04:27:38.282Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 56,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T05:01:15.709Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 57,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T05:01:23.609Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 58,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T06:17:14.911Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 59,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +claudebot@anthropic.com)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T06:17:17.457Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 60,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T08:38:58.175Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 61,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (compatible; Meta-WebIndexer/1.0; +https://developers.facebook.com/docs/sharing/webmasters/crawler)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T08:39:01.352Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 62,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T09:01:27.163Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 63,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (compatible; YouBot/1.0; +https://you.com/bot)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T09:01:30.459Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 64,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T09:43:40.461Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 65,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (compatible; Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T09:43:41.354Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 66,
+  "fields": {
+    "ip_address": "195.178.110.53",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T10:07:11.500Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 67,
+  "fields": {
+    "ip_address": "195.178.110.53",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T10:07:15.705Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 68,
+  "fields": {
+    "ip_address": "195.178.110.102",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T10:34:21.305Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 69,
+  "fields": {
+    "ip_address": "195.178.110.102",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T10:34:27.094Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 70,
+  "fields": {
+    "ip_address": "45.138.12.32",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T12:46:50.009Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 71,
+  "fields": {
+    "ip_address": "45.138.12.32",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T12:46:54.074Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 72,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T12:51:43.682Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 73,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T12:51:46.939Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 74,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T12:54:41.372Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 75,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (compatible; DeepSeekBot/1.0; +https://www.deepseek.com/)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T12:54:49.133Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 76,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T13:30:52.250Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 77,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T13:30:53.248Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 78,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T13:31:02.251Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 79,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T13:31:06.364Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 80,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T13:31:52.350Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 81,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (compatible; YouBot/1.0; +https://you.com/bot)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T13:31:54.117Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 82,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T13:36:53.761Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 83,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (compatible; Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T13:36:54.838Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 84,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T14:44:10.056Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 85,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (compatible; Baiduspider/2.0; +http://www.baidu.com/search/spider.html)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T14:44:13.623Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 86,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T15:20:41.425Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 87,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T15:20:46.680Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 88,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T15:21:40.151Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 89,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "DuckAssistBot/1.1 (https://duckduckgo.com/duckassistbot)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T15:21:45.666Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 90,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T16:23:36.428Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 91,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-SearchBot/1.0; +claudebot@anthropic.com)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T16:23:39.953Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 92,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T17:09:16.545Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 93,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (compatible; cohere-ai; +https://cohere.com/crawler)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T17:09:22.253Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 94,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T20:38:16.570Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 95,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (compatible; Bytespider; spider-feedback@bytedance.com) AppleWebKit/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T20:38:25.183Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 96,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T20:47:29.604Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 97,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T20:47:32.679Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 98,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T20:48:33.346Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 99,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (compatible; GrokBot/1.0; +https://x.ai/)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T20:48:39.731Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 100,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T21:12:27.163Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 101,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (compatible; ChatGLM-Spider/1.0; +https://zhipuai.cn/)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T21:12:29.724Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 102,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T21:40:09.848Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 103,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T21:40:13.876Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 104,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T22:34:37.225Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 105,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (compatible; YouBot/1.0; +https://you.com/bot)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T22:34:38.274Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 106,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T22:55:06.462Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 107,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T22:55:06.830Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 108,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T23:04:33.913Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 109,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T23:04:35.344Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 110,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (compatible; Meta-ExternalAgent/1.0; +https://developers.facebook.com/docs/sharing/webmasters/crawler)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T23:04:36.920Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 111,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (compatible; Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T23:04:39.687Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 112,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T23:13:27.131Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 113,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (compatible; KimiBot/1.0; +https://kimi.ai/)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T23:13:27.969Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 114,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T23:14:14.391Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 115,
+  "fields": {
+    "ip_address": "34.14.64.157",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-SearchBot/1.0; +claudebot@anthropic.com)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-27T23:14:19.897Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 116,
+  "fields": {
+    "ip_address": "195.178.110.155",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-29T10:36:35.281Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 117,
+  "fields": {
+    "ip_address": "195.178.110.155",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-29T10:36:36.548Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 118,
+  "fields": {
+    "ip_address": "97.107.129.244",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.61 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-29T20:21:48.548Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 119,
+  "fields": {
+    "ip_address": "104.196.98.228",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-30T11:55:37.235Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 120,
+  "fields": {
+    "ip_address": "104.196.98.228",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-SearchBot/1.0; +claudebot@anthropic.com)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-30T11:55:38.348Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 121,
+  "fields": {
+    "ip_address": "104.196.98.228",
+    "user_agent": "Mozilla/5.0 (compatible; KimiBot/1.0; +https://kimi.ai/)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-10-30T11:55:38.363Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 122,
+  "fields": {
+    "ip_address": "173.255.247.231",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.61 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-01T06:04:50.094Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 123,
+  "fields": {
+    "ip_address": "195.178.110.108",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-03T07:09:54.161Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 124,
+  "fields": {
+    "ip_address": "195.178.110.108",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-03T07:09:57.088Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 125,
+  "fields": {
+    "ip_address": "195.178.110.108",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-03T07:10:01.325Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 126,
+  "fields": {
+    "ip_address": "195.178.110.108",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-03T07:10:06.487Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 127,
+  "fields": {
+    "ip_address": "45.148.10.9",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-03T15:48:22.734Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 128,
+  "fields": {
+    "ip_address": "45.148.10.9",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-03T15:48:24.059Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 129,
+  "fields": {
+    "ip_address": "45.148.10.40",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-05T18:15:14.637Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 130,
+  "fields": {
+    "ip_address": "45.148.10.40",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-05T18:15:17.023Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 131,
+  "fields": {
+    "ip_address": "35.242.241.43",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-06T10:35:57.382Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 132,
+  "fields": {
+    "ip_address": "35.242.241.43",
+    "user_agent": "DuckAssistBot/1.1 (https://duckduckgo.com/duckassistbot)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-06T10:36:03.174Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 133,
+  "fields": {
+    "ip_address": "35.242.241.43",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-AdsBot/1.0; +https://openai.com/adsbot",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-06T10:36:03.235Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 134,
+  "fields": {
+    "ip_address": "35.242.241.43",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-06T10:59:51.240Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 135,
+  "fields": {
+    "ip_address": "35.242.241.43",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-06T11:47:29.875Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 136,
+  "fields": {
+    "ip_address": "35.242.241.43",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-06T11:47:32.583Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 137,
+  "fields": {
+    "ip_address": "35.242.241.43",
+    "user_agent": "Mozilla/5.0 (compatible; YouBot/1.0; +https://you.com/bot)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-06T11:47:32.777Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 138,
+  "fields": {
+    "ip_address": "35.242.241.43",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-06T11:50:45.613Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 139,
+  "fields": {
+    "ip_address": "35.242.241.43",
+    "user_agent": "Mozilla/5.0 (compatible; Hunyuan/1.0; +https://hunyuan.tencent.com/)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-06T11:50:47.242Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 140,
+  "fields": {
+    "ip_address": "35.242.241.43",
+    "user_agent": "DuckAssistBot/1.1 (https://duckduckgo.com/duckassistbot)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-06T11:50:47.482Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 141,
+  "fields": {
+    "ip_address": "35.242.241.43",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-06T12:28:10.065Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 142,
+  "fields": {
+    "ip_address": "35.242.241.43",
+    "user_agent": "Mozilla/5.0 (compatible; YouBot/1.0; +https://you.com/bot)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-06T12:28:12.562Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 143,
+  "fields": {
+    "ip_address": "35.242.241.43",
+    "user_agent": "Mozilla/5.0 (compatible; DeepSeekBot/1.0; +https://www.deepseek.com/)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-06T12:28:13.457Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 144,
+  "fields": {
+    "ip_address": "35.242.241.43",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-06T12:30:16.000Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 145,
+  "fields": {
+    "ip_address": "35.242.241.43",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-06T12:30:17.611Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 146,
+  "fields": {
+    "ip_address": "35.242.241.43",
+    "user_agent": "DuckAssistBot/1.1 (https://duckduckgo.com/duckassistbot)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-06T12:30:18.051Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 147,
+  "fields": {
+    "ip_address": "35.242.241.43",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-06T15:31:23.603Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 148,
+  "fields": {
+    "ip_address": "35.242.241.43",
+    "user_agent": "Mozilla/5.0 (compatible; Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-06T15:31:27.798Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 149,
+  "fields": {
+    "ip_address": "35.242.241.43",
+    "user_agent": "Mozilla/5.0 (compatible; Meta-ExternalFetcher/1.0; +https://developers.facebook.com/docs/sharing/webmasters/crawler)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-06T15:31:28.496Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 150,
+  "fields": {
+    "ip_address": "35.242.241.43",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-06T19:33:52.819Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 151,
+  "fields": {
+    "ip_address": "35.242.241.43",
+    "user_agent": "Mozilla/5.0 (compatible; Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-06T19:33:56.483Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 152,
+  "fields": {
+    "ip_address": "35.242.241.43",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +claudebot@anthropic.com)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-06T19:33:56.711Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 153,
+  "fields": {
+    "ip_address": "35.242.241.43",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-06T20:19:31.351Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 154,
+  "fields": {
+    "ip_address": "35.242.241.43",
+    "user_agent": "Mozilla/5.0 (compatible; Meta-ExternalAgent/1.0; +https://developers.facebook.com/docs/sharing/webmasters/crawler)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-06T20:19:34.512Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 155,
+  "fields": {
+    "ip_address": "35.242.241.43",
+    "user_agent": "Mozilla/5.0 (compatible; Bytespider; spider-feedback@bytedance.com) AppleWebKit/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-06T20:19:34.553Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 156,
+  "fields": {
+    "ip_address": "136.107.96.27",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-08T18:48:54.911Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 157,
+  "fields": {
+    "ip_address": "136.107.96.27",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-08T18:49:01.346Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 158,
+  "fields": {
+    "ip_address": "34.104.179.87",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-AdsBot/1.0; +https://openai.com/adsbot",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-12T22:01:48.913Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 159,
+  "fields": {
+    "ip_address": "34.104.179.87",
+    "user_agent": "Mozilla/5.0 (compatible; Meta-ExternalFetcher/1.0; +https://developers.facebook.com/docs/sharing/webmasters/crawler)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-12T22:01:48.933Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 160,
+  "fields": {
+    "ip_address": "34.104.179.87",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-12T22:01:51.056Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 161,
+  "fields": {
+    "ip_address": "185.177.72.66",
+    "user_agent": "curl/8.7.1",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-14T21:09:05.064Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 162,
+  "fields": {
+    "ip_address": "185.177.72.100",
+    "user_agent": "curl/8.7.1",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-14T21:11:49.592Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 163,
+  "fields": {
+    "ip_address": "153.75.90.121",
+    "user_agent": "curl/7.88.1",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-15T02:29:15.096Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 164,
+  "fields": {
+    "ip_address": "153.75.90.121",
+    "user_agent": "curl/7.88.1",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-15T02:30:57.110Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 165,
+  "fields": {
+    "ip_address": "66.175.223.80",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.61 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-15T12:58:44.441Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 166,
+  "fields": {
+    "ip_address": "206.189.163.170",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.61 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-16T07:33:12.146Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 167,
+  "fields": {
+    "ip_address": "136.119.6.3",
+    "user_agent": "Mozilla/5.0 (compatible; DeepSeekBot/1.0; +https://www.deepseek.com/)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-17T08:27:01.146Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 168,
+  "fields": {
+    "ip_address": "136.119.6.3",
+    "user_agent": "Mozilla/5.0 (compatible; Kimi-SearchBot/1.0; +https://kimi.ai/)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-17T08:27:01.154Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 169,
+  "fields": {
+    "ip_address": "136.119.6.3",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-17T08:27:01.889Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 170,
+  "fields": {
+    "ip_address": "136.119.6.3",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-17T14:36:32.351Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 171,
+  "fields": {
+    "ip_address": "136.119.6.3",
+    "user_agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-17T14:36:33.085Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 172,
+  "fields": {
+    "ip_address": "136.119.6.3",
+    "user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-17T14:36:33.168Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 173,
+  "fields": {
+    "ip_address": "185.177.72.31",
+    "user_agent": "curl/8.7.1",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-18T06:56:50.318Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 174,
+  "fields": {
+    "ip_address": "45.138.12.40",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-30T01:20:06.173Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 175,
+  "fields": {
+    "ip_address": "45.138.12.40",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-30T05:28:13.799Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 176,
+  "fields": {
+    "ip_address": "45.138.12.41",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-30T10:57:36.715Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 177,
+  "fields": {
+    "ip_address": "45.138.12.6",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-11-30T23:47:39.843Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 178,
+  "fields": {
+    "ip_address": "185.177.72.31",
+    "user_agent": "curl/8.7.1",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-12-01T13:11:22.251Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 179,
+  "fields": {
+    "ip_address": "185.177.72.31",
+    "user_agent": "curl/8.7.1",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-12-01T15:09:48.987Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 180,
+  "fields": {
+    "ip_address": "185.177.72.70",
+    "user_agent": "curl/8.7.1",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-12-01T16:14:50.630Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 181,
+  "fields": {
+    "ip_address": "45.138.12.6",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-12-02T00:51:24.439Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 182,
+  "fields": {
+    "ip_address": "185.177.72.51",
+    "user_agent": "curl/8.7.1",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-12-02T02:30:30.554Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 183,
+  "fields": {
+    "ip_address": "45.138.12.41",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-12-02T03:19:19.300Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 184,
+  "fields": {
+    "ip_address": "96.62.48.35",
+    "user_agent": "Mozilla/5.0 (cve-2026-132092-recon)",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-12-04T11:09:12.039Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 185,
+  "fields": {
+    "ip_address": "185.177.72.41",
+    "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-12-05T04:45:36.639Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 186,
+  "fields": {
+    "ip_address": "185.177.72.41",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-12-05T13:35:03.220Z"
+  }
+},
+{
+  "model": "core.securitytraplog",
+  "pk": 187,
+  "fields": {
+    "ip_address": "45.138.12.47",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "path_attempted": "/admin/",
+    "timestamp": "2026-12-07T09:57:49.388Z"
+  }
+},
+{
+  "model": "core.supportroom",
+  "pk": 1,
+  "fields": {
+    "user": "74f6992e-1bb3-4f5b-a913-b956002666e5",
+    "created_at": "2026-12-07T21:10:48.239Z",
+    "updated_at": "2026-12-07T21:13:13.083Z",
+    "is_active": true
+  }
+},
+{
+  "model": "core.supportroom",
+  "pk": 2,
+  "fields": {
+    "user": "f8aa6f73-35be-4e1a-8877-14efc7d6d116",
+    "created_at": "2026-12-07T21:13:32.332Z",
+    "updated_at": "2026-12-07T21:13:32.332Z",
+    "is_active": true
+  }
+},
+{
+  "model": "core.supportmessage",
+  "pk": 1,
+  "fields": {
+    "room": 1,
+    "sender": null,
+    "is_admin": true,
+    "text": "سلام 👋 به پشتیبانی آنلاین استودیو مهندسی آترا خوش آمدید. سوال یا جزئیات پروژه خود را بنویسید؛ کارشناسان ما همین‌جا پاسخگوی شما هستند.",
+    "is_read": true,
+    "created_at": "2026-12-07T21:10:48.244Z"
+  }
+},
+{
+  "model": "core.supportmessage",
+  "pk": 2,
+  "fields": {
+    "room": 1,
+    "sender": "74f6992e-1bb3-4f5b-a913-b956002666e5",
+    "is_admin": false,
+    "text": "سلام",
+    "is_read": true,
+    "created_at": "2026-12-07T21:12:18.867Z"
+  }
+},
+{
+  "model": "core.supportmessage",
+  "pk": 3,
+  "fields": {
+    "room": 1,
+    "sender": "74f6992e-1bb3-4f5b-a913-b956002666e5",
+    "is_admin": false,
+    "text": "من یک پروزه دارم میخوام ببینم میتونید",
+    "is_read": true,
+    "created_at": "2026-12-07T21:12:33.054Z"
+  }
+},
+{
+  "model": "core.supportmessage",
+  "pk": 4,
+  "fields": {
+    "room": 1,
+    "sender": "f8aa6f73-35be-4e1a-8877-14efc7d6d116",
+    "is_admin": true,
+    "text": "سلام بله دقیقا چه چیزی میخواین ؟",
+    "is_read": true,
+    "created_at": "2026-12-07T21:13:13.082Z"
+  }
+},
+{
+  "model": "core.supportmessage",
+  "pk": 5,
+  "fields": {
+    "room": 2,
+    "sender": null,
+    "is_admin": true,
+    "text": "سلام 👋 به پشتیبانی آنلاین استودیو مهندسی آترا خوش آمدید. سوال یا جزئیات پروژه خود را بنویسید؛ کارشناسان ما همین‌جا پاسخگوی شما هستند.",
+    "is_read": true,
+    "created_at": "2026-12-07T21:13:32.337Z"
+  }
+}
+]
