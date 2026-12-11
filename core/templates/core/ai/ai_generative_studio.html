@@ -15,11 +15,6 @@
       "name": "موتور استودیو مولد تصویر و پایپ‌لاین هوش مصنوعی آتراوب",
       "operatingSystem": "Linux, NVIDIA CUDA, Docker",
       "applicationCategory": "MultimediaApplication",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.97",
-        "reviewCount": "94"
-      },
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -29,7 +24,7 @@
     {
       "@type": "TechArticle",
       "headline": "اصول مهندسی و راه‌اندازی استودیوهای تولید تصویر Generative AI با Diffusion Models",
-      "description": "تحلیل گام‌به‌گام فرایند نویززدایی نهفته در Latent Space، هدایت هندسی با ControlNet، استقرار خودکار ComfyUI با سرورهای لینوکس و کاهش زمان استنتاج تصویر به زیر ۳ ثانیه",
+      "description": "تحلیل گام‌به‌گام فرایند نویززدایی نهفته در Latent Space، هدایت هندسی با ControlNet، استقرار خودکار ComfyUI با سرورهای لینوکس و بهینه‌سازی سرعت استنتاج تصویر",
       "inLanguage": "fa-IR",
       "author": {"@type": "Organization", "name": "آتراوب", "url": "https://atraweb.com"},
       "publisher": {"@type": "Organization", "name": "آتراوب"}
@@ -50,7 +45,7 @@
           "name": "تفاوت مدل نسل نوین Flux.1 با استیبل دیفیوژن SDXL چیست؟",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "مدل Flux.1 از معماری ترکیبی ترنسفورمر-دیفیوژن (DiT) با ۱۲ میلیارد پارامتر بهره می‌برد که درک پرامپت‌های متنی طولانی، رندر آناتومی دست و انگشتان، و تایپ متون داخل تصویر را بدون خطا و با کیفیتی معادل عکاسی استودیویی انجام می‌دهد."
+            "text": "مدل Flux.1 از معماری ترکیبی ترنسفورمر-دیفیوژن (DiT) با ۱۲ میلیارد پارامتر بهره می‌برد که درک پرامپت‌های متنی طولانی، رندر آناتومی دست و انگشتان، و تایپ متون داخل تصویر را با دقت بالا و کیفیتی نزدیک به عکاسی استودیویی انجام می‌دهد."
           }
         },
         {
@@ -59,6 +54,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "با استخراج نقشه عمق (Depth)، لبه‌ها (Canny) یا پوزیشن اسکلت انسانی (OpenPose) از تصویر اولیه، کنترل‌نت مدل مولد را مقید می‌کند که بدون دستکاری ساختار اصلی، بافت، استایل و نورپردازی را بازآفرینی کند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "برای راه‌اندازی استودیو اختصاصی به چه سخت‌افزار سروری نیاز است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "با اعمال تکنیک‌های فشرده‌سازی کوانتایز وزن‌ها به FP8، مدل Flux.1 بر روی کارت‌های گرافیک با حداقل ۱۶ تا ۲۴ گیگابایت VRAM (نظیر RTX 3090 یا RTX 4090) با سرعت استنتاج بالا اجرا می‌شود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا امکان آموزش هوش مصنوعی روی محصولات اختصاصی کارخانه ما وجود دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ با جمع‌آوری ۱۵ الی ۳۰ تصویر باکیفیت از زوایای مختلف کالا، آداپتور سبک‌وزن LoRA اختصاصی آموزش داده شده و مدل یاد می‌گیرد همان محصول را با بسته‌بندی واقعی در سناریوهای تبلیغاتی متنوع بازآفرینی کند."
           }
         }
       ]
@@ -187,9 +198,52 @@
             color: #94a3b8;
             font-size: clamp(0.94rem, 2vw, 1.08rem);
             line-height: 2;
-            margin: 0;
+            margin: 0 0 28px 0;
             text-align: justify;
             text-align-last: center;
+        }
+
+        .gen-hero-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .gen-hero-btn-primary {
+            background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+            color: #ffffff !important;
+            padding: 13px 28px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.94rem;
+            text-decoration: none;
+            border: 1px solid #c084fc;
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.35);
+            transition: all 0.25s ease;
+        }
+
+        .gen-hero-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(139, 92, 246, 0.55);
+        }
+
+        .gen-hero-btn-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            color: #e2e8f0 !important;
+            padding: 13px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            transition: all 0.25s ease;
+        }
+
+        .gen-hero-btn-secondary:hover {
+            border-color: #c084fc;
+            color: #c084fc !important;
+            background: rgba(139, 92, 246, 0.08);
         }
 
         /* استیج پایپ‌لاین ComfyUI و نودهای رندرینگ */
@@ -514,8 +568,17 @@
             </h1>
 
             <p class="gen-lead-text">
-                تولید محتوای بصری فوتورئال، کاتالوگ محصولات صنعتی و تصویرسازی‌های تبلیغاتی بدون محدودیت و تحریم سرویس‌های ابری؛ در آتراوب، استودیوهای تولید تصویر بر پایه آخرین مدل‌های انتشار نظیر Flux.1 و پایپ‌لاین‌های نودمحور ComfyUI روی سرورهای اختصاصی سازمان پیاده‌سازی و یکپارچه می‌شوند.
+                تولید محتوای بصری فوتورئال، کاتالوگ محصولات صنعتی و تصویرسازی‌های تبلیغاتی بدون محدودیت و تحریم سرویس‌های ابری؛ در آتراوب، استودیوهای تولید تصویر بر پایه آخرین مدل‌های انتشار نظیر Flux.1 و پایپ‌لاین‌های نودمحور ComfyUI روی سرورهای اختصاصی سازمان پیاده‌سازی و به وب‌سایت و اپلیکیشن‌های شما متصل می‌شوند.
             </p>
+
+            <div class="gen-hero-actions">
+                <a href="{% url 'core:submit_ticket' %}" class="gen-hero-btn-primary">
+                    سفارش راه‌اندازی استودیو تصویر
+                </a>
+                <a href="{% url 'core:portfolio' %}" class="gen-hero-btn-secondary">
+                    مشاهده نمونه‌کارهای اجراشده
+                </a>
+            </div>
         </header>
 
         <!-- استیج معرفی با اینفوگرافیک پایپ‌لاین نودمحور ComfyUI -->
@@ -526,16 +589,18 @@
                     سرویس‌های ابری نظیر میدجورنی علاوه بر هزینه‌های دلاری مداوم و محدودیت‌های اعمالی، امکان حفظ سبک ثابت برند، کنترل روی ژست محصول با ابزارهایی نظیر ControlNet و اعمال پالت‌های سازمانی اختصاصی را فراهم نمی‌کنند.
                 </p>
                 <p>
-                    در پایپ‌لاین‌های استودیو تصویر آتراوب، مدل‌های مولد به صورت ایزوله روی سرورهای پردازش ابری سازمان با مدیریت صف‌های غیرهمزمان
+                    در پایپ‌لاین‌های استودیو تصویر آتراوب، مدل‌های مولد به صورت ایزوله روی سرورهای پردازشی سازمان با مدیریت صف‌های غیرهمزمان
                     <a href="{% url 'core:backend_celery_redis' %}" style="color: #c084fc; font-weight: 700; text-decoration: underline;">Celery و Redis</a>
-                    راه‌اندازی می‌شوند تا کلاینت‌های فلاتر و پورتال‌های وب، تصاویر با رزولوشن 4K و 8K را در چند ثانیه و بدون کوچک‌ترین افت کیفیت رندر کنند.
+                    راه‌اندازی و با
+                    <a href="{% url 'core:ai_finetuning_lora' %}" style="color: #c084fc; font-weight: 700; text-decoration: underline;">آداپتورهای اختصاصی LoRA</a>
+                    ترکیب می‌شوند تا کلاینت‌های موبایل (فلاتر) و پورتال‌های وب، تصاویر با رزولوشن 4K و 8K را در چند ثانیه و بدون افت کیفیت رندر کنند.
                 </p>
             </div>
 
             <!-- اینفوگرافیک پایپ‌لاین ComfyUI به صورت SVG کاملاً ریسپانسیو -->
             <div class="gen-svg-container">
                 <div class="gen-circuit-header">
-                    <span class="gen-circuit-title">PIPELINE: TEXT ENCODER -> DIT DENOISING -> VAE</span>
+                    <span class="gen-circuit-title">PIPELINE: TEXT ENCODER -&gt; DIT DENOISING -&gt; VAE</span>
                     <span class="gen-badge-metric">FLUX.1 SCHEDULER</span>
                 </div>
 
@@ -574,11 +639,11 @@
                     <rect x="175" y="155" width="250" height="85" rx="12" fill="#070a14" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 4"/>
                     <text x="300" y="185" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle" font-family="monospace">High-Resolution Output</text>
                     <text x="300" y="205" fill="#94a3b8" font-size="9" text-anchor="middle">Photorealistic 4K / Consistent Brand Identity</text>
-                    <text x="300" y="223" fill="#6ee7b7" font-size="8.5" text-anchor="middle">Latency: 2.8s on RTX 4090</text>
+                    <text x="300" y="223" fill="#6ee7b7" font-size="8.5" text-anchor="middle">Latency: ~2.8s on RTX 4090</text>
                 </svg>
 
                 <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; font-size: 0.78rem; color: #94a3b8; direction: rtl;">
-                    <span>سرعت رندرینگ: <strong>۲.۸ ثانیه برای هر تصویر</strong></span>
+                    <span>سرعت رندرینگ: <strong>حدود ۲.۸ ثانیه برای هر تصویر</strong></span>
                     <span>رزولوشن خروجی خالص: <strong>تا سقف 4K و 8K</strong></span>
                 </div>
             </div>
@@ -593,7 +658,7 @@
                     </svg>
                 </div>
                 <h3 class="gen-card-h3">ثبات چهره و کاراکتر (Face Consistency)</h3>
-                <p class="gen-card-p">پیاده‌سازی ماژول‌های اختصاصی InstantID و PhotoMaker جهت تولید تصاویر در موقعیت‌ها و زوایای مختلف با چهره ۱۰۰٪ یکسان.</p>
+                <p class="gen-card-p">پیاده‌سازی ماژول‌های اختصاصی InstantID و PhotoMaker جهت تولید تصاویر در موقعیت‌ها و زوایای مختلف با حفظ شباهت چهره برند.</p>
             </div>
 
             <div class="gen-quad-card">
@@ -624,7 +689,7 @@
                         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                     </svg>
                 </div>
-                <h3 class="gen-card-h3">مالکیت معنوی ۱۰۰٪ محلی</h3>
+                <h3 class="gen-card-h3">مالکیت معنوی محلی و ایزوله</h3>
                 <p class="gen-card-p">حفظ محرمانگی طراحی محصولات قبل از معرفی رسمی به بازار با استقرار کانتینرهای مستقل بدون ارسال اطلاعات به سرورهای ابری خارجی.</p>
             </div>
         </section>
@@ -648,7 +713,7 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td>استقرار ۱۰۰٪ لوکال و بدون تحریم</td>
+                            <td>استقرار لوکال و بدون تحریم</td>
                             <td><span class="gen-chip-purple">بله (روی سرورهای اختصاصی داخل سازمان)</span></td>
                             <td>خیر (کاملاً ابری با ریسک فیلترینگ و تحریم)</td>
                             <td>خیر (سرویس ابری وابسته به API شرکت OpenAI)</td>
@@ -682,7 +747,7 @@
             </div>
         </section>
 
-        <!-- سوالات متداول سئو دارک -->
+        <!-- سوالات متداول سئو دارک (همگام با اسکیمای JSON-LD) -->
         <section class="gen-faq-wrapper">
             <h2 style="font-size: clamp(1.25rem, 2.5vw, 1.55rem); font-weight: 800; color: #ffffff; text-align: center; margin-bottom: 24px;">
                 پرسش‌های متداول پیرامون راه‌اندازی استودیو تولید تصویر هوش مصنوعی
@@ -690,11 +755,44 @@
             <div class="faq-grid">
                 <div class="faq-item active" style="background: rgba(3, 5, 12, 0.85); border-color: rgba(255, 255, 255, 0.08);">
                     <div class="faq-question">
+                        <span class="q-text" style="color: #ffffff;">چرا سازمان‌ها به استودیوی اختصاصی تولید تصویر نیاز دارند در حالی که Midjourney وجود دارد؟</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="answer-inner">
+                            <p style="color: #94a3b8;">سرویس‌های ابری نظیر Midjourney عمومی بوده و اطلاعات و محصولات تجاری شما را به سرورهای خارجی ارسال می‌کنند؛ مالکیت معنوی طرح‌ها مبهم است و امکان کنترل دقیق روی زوایا، کاراکترهای ثابت برند، پالت‌های رنگ سازمانی و اتوماسیون با APIهای داخلی در آن‌ها وجود ندارد.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item active" style="background: rgba(3, 5, 12, 0.85); border-color: rgba(255, 255, 255, 0.08);">
+                    <div class="faq-question">
+                        <span class="q-text" style="color: #ffffff;">تفاوت مدل نسل نوین Flux.1 با استیبل دیفیوژن SDXL چیست؟</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="answer-inner">
+                            <p style="color: #94a3b8;">مدل Flux.1 از معماری ترکیبی ترنسفورمر-دیفیوژن (DiT) با ۱۲ میلیارد پارامتر بهره می‌برد که درک پرامپت‌های متنی طولانی، رندر آناتومی دست و انگشتان، و تایپ متون داخل تصویر را با دقت بالا و کیفیتی نزدیک به عکاسی استودیویی انجام می‌دهد.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item active" style="background: rgba(3, 5, 12, 0.85); border-color: rgba(255, 255, 255, 0.08);">
+                    <div class="faq-question">
+                        <span class="q-text" style="color: #ffffff;">ابزار ControlNet چگونه ترکیب‌بندی و پوزیشن محصول را در تولید تصویر تثبیت می‌کند؟</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="answer-inner">
+                            <p style="color: #94a3b8;">با استخراج نقشه عمق (Depth)، لبه‌ها (Canny) یا پوزیشن اسکلت انسانی (OpenPose) از تصویر اولیه، کنترل‌نت مدل مولد را مقید می‌کند که بدون دستکاری ساختار اصلی، بافت، استایل و نورپردازی را بازآفرینی کند.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item active" style="background: rgba(3, 5, 12, 0.85); border-color: rgba(255, 255, 255, 0.08);">
+                    <div class="faq-question">
                         <span class="q-text" style="color: #ffffff;">برای راه‌اندازی استودیو اختصاصی به چه سخت‌افزار سروری نیاز است؟</span>
                     </div>
                     <div class="faq-answer">
                         <div class="answer-inner">
-                            <p style="color: #94a3b8;">با اعمال تکنیک‌های فشرده‌سازی کوانتایز وزن‌ها به FP8، مدل Flux.1 بر روی کارت‌های گرافیک تک‌هسته‌ای با حداقل ۱۶ تا ۲۴ گیگابایت VRAM (نظیر RTX 3090 یا RTX 4090) با حداکثر سرعت استنتاج ران می‌شود.</p>
+                            <p style="color: #94a3b8;">با اعمال تکنیک‌های فشرده‌سازی کوانتایز وزن‌ها به FP8، مدل Flux.1 بر روی کارت‌های گرافیک با حداقل ۱۶ تا ۲۴ گیگابایت VRAM (نظیر RTX 3090 یا RTX 4090) با سرعت استنتاج بالا اجرا می‌شود.</p>
                         </div>
                     </div>
                 </div>
@@ -705,7 +803,7 @@
                     </div>
                     <div class="faq-answer">
                         <div class="answer-inner">
-                            <p style="color: #94a3b8;">بله؛ با جمع‌آوری ۱۵ الی ۳۰ تصویر باکیفیت از زوایای مختلف کالا، آداپتور سبک‌وزن LoRA اختصاصی آموزش داده شده و مدل یاد می‌گیرد دقیقاً همان محصول را با بسته‌بندی واقعی در هر سناریوی تبلیغاتی بازآفرینی کند.</p>
+                            <p style="color: #94a3b8;">بله؛ با جمع‌آوری ۱۵ الی ۳۰ تصویر باکیفیت از زوایای مختلف کالا، آداپتور سبک‌وزن LoRA اختصاصی آموزش داده شده و مدل یاد می‌گیرد همان محصول را با بسته‌بندی واقعی در سناریوهای تبلیغاتی متنوع بازآفرینی کند.</p>
                         </div>
                     </div>
                 </div>
@@ -719,7 +817,7 @@
                     می‌خواهید استودیو اختصاصی تولید تصویر هوش مصنوعی برند خود را راه‌اندازی کنید؟
                 </h3>
                 <p style="color: #cbd5e1; font-size: 0.95rem; margin: 0; line-height: 1.85;">
-                    پایپ‌لاین‌های نودمحور ComfyUI، آموزش LoRA روی محصولات شما و استقرار سرورهای رندرینگ توسط مهندسین آتراوب انجام می‌شود.
+                    پایپ‌لاین‌های نودمحور ComfyUI، آموزش LoRA روی محصولات شما و اتصال به وب‌سایت و اپلیکیشن توسط مهندسین آتراوب انجام می‌شود.
                 </p>
             </div>
             <a href="{% url 'core:submit_ticket' %}" class="gen-cta-btn">

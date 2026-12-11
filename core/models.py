@@ -2,56 +2,83 @@ from django.db import models
 
 
 class HeroSection(models.Model):
-    """مدیریت بخش هیرو صفحه اصلی (استودیو آترا)"""
+    """مدیریت بخش هیرو و سئوی صفحه اصلی (استودیو آترا)"""
+    # --- تنظیمات سئو صفحه اصلی ---
+    meta_title = models.CharField(
+        max_length=200,
+        default="",
+        verbose_name="عنوان سئو صفحه اصلی (Title)"
+    )
+    meta_description = models.TextField(
+        default="",
+        verbose_name="توضیحات متا صفحه اصلی (Meta Description)"
+    )
+    meta_keywords = models.TextField(
+        blank=True,
+        default="",
+        verbose_name="کلمات کلیدی سئو (Meta Keywords)"
+    )
+
+    # --- محتوای هیرو ---
     badge_text = models.CharField(
         max_length=150,
-        default="اکوسیستم یکپارچه نرم‌افزار و هوش مصنوعی",
+        default="",
         verbose_name="متن نشانک (Badge)"
     )
     title_p1 = models.CharField(
         max_length=200,
-        default="توسعه نرم‌افزارهای مقیاس‌پذیر",
+        default="",
         verbose_name="تیتر اصلی (بخش اول)"
     )
     highlight_text = models.CharField(
         max_length=200,
-        default="Django ،Flutter و زیرساخت LLM/RAG",
+        default="",
         verbose_name="متن هایلایت زمردی"
     )
     description = models.TextField(
-        default="طراحی بک‌اند پرسرعت و امن با Python و DRF، ساخت رابط‌های کاربری چندسکویی و پایدار در شرایط آفلاین با Flutter، و معماری اختصاصی خطوط بازیابی دانش (RAG)، تنظیم دقیق مدل‌ها (Fine-Tuning) و هوش مصنوعی چندوجهی.",
+        default="",
         verbose_name="شرح معرفی (Lead Text)"
     )
 
+    # دکمه‌های فراخوان (CTA)
+    primary_btn_text = models.CharField(
+        max_length=100,
+        default="",
+        verbose_name="متن دکمه اول (اصلی)"
+    )
+    secondary_btn_text = models.CharField(
+        max_length=100,
+        default="",
+        verbose_name="متن دکمه دوم (مشاوره)"
+    )
+
     # آمارهای کلیدی (Stats Band)
-    stat_1_number = models.CharField(max_length=50, default="99.9%", verbose_name="عدد شاخص ۱")
-    stat_1_label = models.CharField(max_length=100, default="پایداری دیتابیس و بک‌اند", verbose_name="عنوان شاخص ۱")
+    stat_1_number = models.CharField(max_length=50, default="", verbose_name="عدد شاخص ۱")
+    stat_1_label = models.CharField(max_length=100, default="", verbose_name="عنوان شاخص ۱")
 
-    stat_2_number = models.CharField(max_length=50, default="< 45ms", verbose_name="عدد شاخص ۲")
-    stat_2_label = models.CharField(max_length=100, default="تاخیر استریم و همگام‌سازی", verbose_name="عنوان شاخص ۲")
+    stat_2_number = models.CharField(max_length=50, default="", verbose_name="عدد شاخص ۲")
+    stat_2_label = models.CharField(max_length=100, default="", verbose_name="عنوان شاخص ۲")
 
-    stat_3_number = models.CharField(max_length=50, default="Offline-1st", verbose_name="عدد شاخص ۳")
-    stat_3_label = models.CharField(max_length=100, default="معماری بدون توقف کلاینت", verbose_name="عنوان شاخص ۳")
+    stat_3_number = models.CharField(max_length=50, default="", verbose_name="عدد شاخص ۳")
+    stat_3_label = models.CharField(max_length=100, default="", verbose_name="عنوان شاخص ۳")
 
     # کنسول شبیه‌ساز مهندسی هوش مصنوعی (سمت چپ)
-    console_filename = models.CharField(max_length=100, default="pipeline_orchestrator.py",
-                                        verbose_name="نام فایل کنسول")
-    console_prompt_label = models.CharField(max_length=100, default="RAG Knowledge Retrieval",
-                                            verbose_name="برچسب پرامپت")
-    console_prompt_text = models.TextField(
-        default="«پایگاه داده اسناد سازمانی را جستجو کن و با مدل تنظیم‌شده پاسخ را به کلاینت فلاتر استریم کن.»",
-        verbose_name="متن پرامپت مهندسی"
-    )
-    vector_store_value = models.CharField(max_length=100, default="Qdrant // 12.4k Chunks",
-                                          verbose_name="مقدار دیتابیس برداری")
-    llm_model_value = models.CharField(max_length=100, default="LoRA PEFT v2.1", verbose_name="نسخه مدل فاین‌تیون‌شده")
+    console_filename = models.CharField(max_length=100, default="", verbose_name="نام فایل کنسول")
+    console_prompt_label = models.CharField(max_length=100, default="", verbose_name="برچسب پرامپت")
+    console_prompt_text = models.TextField(default="", verbose_name="متن پرامپت مهندسی")
+    vector_store_value = models.CharField(max_length=100, default="", verbose_name="مقدار دیتابیس برداری")
+    llm_model_value = models.CharField(max_length=100, default="", verbose_name="نسخه مدل فاین‌تیون‌شده")
+
+    # کارت شناور فلاتر
+    floating_card_title = models.CharField(max_length=100, default="", verbose_name="عنوان کارت شناور")
+    floating_card_subtitle = models.CharField(max_length=100, default="", verbose_name="زیرعنوان کارت شناور")
 
     is_active = models.BooleanField(default=True, verbose_name="فعال باشد؟")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="تاریخ بروزرسانی")
 
     class Meta:
-        verbose_name = "تنظیمات هیرو صفحه اصلی"
-        verbose_name_plural = "تنظیمات هیرو صفحه اصلی"
+        verbose_name = "تنظیمات هیرو و سئو صفحه اصلی"
+        verbose_name_plural = "تنظیمات هیرو و سئو صفحه اصلی"
 
     def __str__(self):
         return f"هیرو صفحه اصلی (آخرین ویرایش: {self.updated_at.strftime('%Y-%m-%d %H:%M')})"
@@ -111,10 +138,16 @@ class BentoProductionSection(models.Model):
         default="تبدیل اسناد، پایگاه‌های داده و مکاتبات سازمانی به بردارهای معنایی، ذخیره در پایگاه‌های برداری (<span class=\"tech-tag-accent\">ChromaDB / Qdrant / pgvector</span>) و پیاده‌سازی متدهای <span class=\"tech-tag-accent\">Hybrid Search</span> و <span class=\"tech-tag-accent\">Re-ranking</span> برای پاسخ‌دهی کاملاً منطبق بر اسناد سازمانی.",
         verbose_name="متن کارت RAG"
     )
-    rag_image_url = models.URLField(
-        max_length=500,
-        default="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=700&q=80",
-        verbose_name="آدرس تصویر پس‌زمینه RAG"
+    rag_image = models.ImageField(
+        upload_to="bento/",
+        blank=True,
+        null=True,
+        verbose_name="آپلود تصویر کارت RAG"
+    )
+    rag_image_alt = models.CharField(
+        max_length=250,
+        default="معماری پایگاه دانش RAG و پایگاه داده برداری Qdrant و pgvector در آتراوب",
+        verbose_name="متن جایگزین سئو تصویر RAG (Alt Text)"
     )
 
     # کارت ۲: Fine-Tuning
@@ -126,10 +159,16 @@ class BentoProductionSection(models.Model):
         default="بازآموزی مدل‌های زبانی متن‌باز (<span class=\"tech-tag-accent\">Llama, Mistral, Qwen</span>) جهت تطبیق لحن، یادگیری ساختارهای دستوری اختصاصی و کاهش مصرف منابع سرور با تکنیک‌های مدرن کوانتیزه‌سازی (<span class=\"tech-tag-accent\">4-bit / 8-bit Quantization</span>).",
         verbose_name="متن کارت فاین‌تیونینگ"
     )
-    finetune_image_url = models.URLField(
-        max_length=500,
-        default="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=700&q=80",
-        verbose_name="آدرس تصویر پس‌زمینه فاین‌تیونینگ"
+    finetune_image = models.ImageField(
+        upload_to="bento/",
+        blank=True,
+        null=True,
+        verbose_name="آپلود تصویر کارت فاین‌تیونینگ"
+    )
+    finetune_image_alt = models.CharField(
+        max_length=250,
+        default="تنظیم دقیق و فاین‌تیونینگ مدل‌های زبانی بزرگ LLM با متد LoRA و QLoRA",
+        verbose_name="متن جایگزین سئو تصویر فاین‌تیونینگ (Alt Text)"
     )
 
     # کارت ۳: کارت بزرگ سرتاسری (End-to-End)
@@ -141,10 +180,16 @@ class BentoProductionSection(models.Model):
         default="تبدیل خروجی مدل‌های هوش مصنوعی به محصولی پایدار و آماده پروداکشن؛ طراحی وب‌سرویس‌های ناهمگام با جنگو، پیاده‌سازی مکانیزم استریم آنی توکن‌ها (<span class=\"tech-tag-accent\">Token Streaming</span> با <span class=\"tech-tag-accent\">SSE</span> و <span class=\"tech-tag-accent\">WebSockets</span>) و ساخت کلاینت‌های نیتیو در فلاتر همراه با کنترل سهمیه مصرف، احراز هویت پیامکی و مدیریت بهینه حافظه.",
         verbose_name="متن کارت فول‌استک"
     )
-    fullstack_image_url = models.URLField(
-        max_length=500,
-        default="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80",
-        verbose_name="آدرس تصویر پس‌زمینه فول‌استک"
+    fullstack_image = models.ImageField(
+        upload_to="bento/",
+        blank=True,
+        null=True,
+        verbose_name="آپلود تصویر کارت فول‌استک"
+    )
+    fullstack_image_alt = models.CharField(
+        max_length=250,
+        default="توسعه نرم‌افزار فول‌استک با بک‌اند Django و اپلیکیشن Flutter متصل به هوش مصنوعی",
+        verbose_name="متن جایگزین سئو تصویر فول‌استک (Alt Text)"
     )
     fullstack_feature_1 = models.CharField(
         max_length=255,
@@ -177,37 +222,46 @@ class OfflineFirstSection(models.Model):
     )
     title_highlight = models.CharField(
         max_length=150,
-        default="تداوم عملکرد بدون اینترنت",
+        default="تداوم عملکرد اپلیکیشن بدون اینترنت",
         verbose_name="متن هایلایت عنوان"
     )
     description = models.TextField(
-        default="یکی از بزرگ‌ترین چالش‌های اپلیکیشن‌ها در دنیای واقعی، ناپایداری شبکه است. راهکارهای نرم‌افزاری پیاده‌سازی‌شده با پایگاه داده‌های محلی (Local Cache/SQLite) تضمین می‌کنند که کاربر بدون کوچک‌ترین اختلال اسناد و داده‌ها را ثبت کند و سیستم به صورت هوشمند و بدون تعارض، در اولین اتصال دیتا را با سرور ابری همگام (Sync) کند.",
+        default="یکی از بزرگ‌ترین چالش‌های اپلیکیشن‌های تجاری و سازمانی، ناپایداری یا قطعی اینترنت است. در <a href=\"/flutter-mobile-app/\" style=\"color: #047857; font-weight: 700; text-decoration: underline;\">توسعه اپلیکیشن موبایل با Flutter</a> از پایگاه داده‌های محلی (<span class=\"tech-tag-accent\">SQLite / Hive</span>) و صف همگام‌سازی استفاده می‌کنیم تا کاربر بدون اختلال داده‌ها را ثبت کند و سیستم در اولین اتصال، اطلاعات را به صورت هوشمند با سرور <span class=\"tech-tag-accent\">Django</span> سینک کند.",
         verbose_name="متن توضیحات"
     )
 
     # ویژگی‌های چهارگانه
     feature_1_icon = models.CharField(max_length=20, default="⚡", verbose_name="آیکون ویژگی ۱")
-    feature_1_text = models.CharField(max_length=100, default="کش و پایگاه داده محلی", verbose_name="عنوان ویژگی ۱")
+    feature_1_text = models.CharField(max_length=100, default="کش و پایگاه داده محلی (SQLite)",
+                                      verbose_name="عنوان ویژگی ۱")
 
     feature_2_icon = models.CharField(max_length=20, default="🔄", verbose_name="آیکون ویژگی ۲")
-    feature_2_text = models.CharField(max_length=100, default="سینک دوطرفه بدون تعارض", verbose_name="عنوان ویژگی ۲")
+    feature_2_text = models.CharField(max_length=100, default="سینک دوطرفه و حل خودکار تعارض",
+                                      verbose_name="عنوان ویژگی ۲")
 
     feature_3_icon = models.CharField(max_length=20, default="🛡️", verbose_name="آیکون ویژگی ۳")
-    feature_3_text = models.CharField(max_length=100, default="رمزنگاری داده در لایه کلاینت",
+    feature_3_text = models.CharField(max_length=100, default="رمزنگاری داده‌ها در لایه کلاینت",
                                       verbose_name="عنوان ویژگی ۳")
 
     feature_4_icon = models.CharField(max_length=20, default="🚀", verbose_name="آیکون ویژگی ۴")
-    feature_4_text = models.CharField(max_length=100, default="صفر شدن خطای لودینگ شبکه", verbose_name="عنوان ویژگی ۴")
+    feature_4_text = models.CharField(max_length=100, default="حذف خطای لودینگ و تایم‌اوت شبکه",
+                                      verbose_name="عنوان ویژگی ۴")
 
     footer_note = models.CharField(
         max_length=255,
-        default="ترکیب قدرت پردازش ابری جنگو با استقلال کامل دستگاه کاربر در فلاتر.",
+        default="ترکیب قدرت پردازش ابری بک‌اند Django با استقلال کامل کلاینت در اپلیکیشن‌های Flutter.",
         verbose_name="یادداشت پایانی"
     )
-    image_url = models.URLField(
-        max_length=500,
-        default="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85",
-        verbose_name="آدرس تصویر داشبورد"
+    image = models.ImageField(
+        upload_to="offline_first/",
+        blank=True,
+        null=True,
+        verbose_name="آپلود تصویر داشبورد Offline-First"
+    )
+    image_alt = models.CharField(
+        max_length=250,
+        default="معماری اپلیکیشن Offline-First در فلاتر و همگام‌سازی پایگاه داده محلی با سرور جنگو",
+        verbose_name="متن جایگزین سئو تصویر (Alt Text)"
     )
 
     is_active = models.BooleanField(default=True, verbose_name="فعال باشد؟")
@@ -222,34 +276,57 @@ class OfflineFirstSection(models.Model):
 
 
 class ShowcaseProject(models.Model):
-    """مدیریت پروژه‌ها و محصولات نمایش‌داده‌شده در صفحه اصلی"""
-    title = models.CharField(max_length=150, verbose_name="عنوان پروژه")
+    """مدیریت کارت‌های نمونه‌کار و محصولات پیاده‌سازی‌شده در صفحه اصلی"""
     badge = models.CharField(
-        max_length=80,
-        default="GenAI Workspace",
-        verbose_name="نشانک دسته‌بندی (Badge)"
+        max_length=100,
+        verbose_name="بج دسته‌بندی پروژه (مثلاً: GenAI & Flutter)"
     )
-    excerpt = models.TextField(verbose_name="خلاصه چالش و شرح فنی پروژه")
+    title = models.CharField(
+        max_length=150,
+        verbose_name="عنوان سئوشده پروژه"
+    )
+    excerpt = models.TextField(
+        verbose_name="توضیحات فنی و دستاوردهای پروژه"
+    )
     tech_stack = models.CharField(
         max_length=200,
-        default="Django Tasks + Flutter App + Image Models",
-        verbose_name="فناوری‌ها و استک فنی"
+        verbose_name="استک فنی (تکنولوژی‌ها)"
     )
-    image_url = models.URLField(
-        max_length=500,
-        default="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80",
-        verbose_name="آدرس تصویر پروژه"
+    project_url = models.CharField(
+        max_length=255,
+        default="/portfolio/",
+        verbose_name="لینک صفحه جزئیات پروژه یا نمونه‌کارها"
     )
-    order = models.PositiveIntegerField(default=1, verbose_name="ترتیب نمایش")
-    is_active = models.BooleanField(default=True, verbose_name="فعال باشد؟")
+    image = models.ImageField(
+        upload_to="projects/",
+        blank=True,
+        null=True,
+        verbose_name="آپلود تصویر کاور پروژه"
+    )
+    image_alt = models.CharField(
+        max_length=250,
+        verbose_name="متن جایگزین سئو تصویر (Alt Text)"
+    )
+    order = models.PositiveIntegerField(
+        default=1,
+        verbose_name="ترتیب نمایش"
+    )
+    is_active = models.BooleanField(
+        default=True,
+        verbose_name="فعال باشد؟"
+    )
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name="تاریخ ایجاد"
+    )
 
     class Meta:
+        ordering = ['order', '-created_at']
         verbose_name = "پروژه صفحه اصلی"
         verbose_name_plural = "پروژه‌های صفحه اصلی"
-        ordering = ['order']
 
     def __str__(self):
-        return self.title
+        return f"{self.order}. {self.title}"
 
 
 class AIModelShowcase(models.Model):
@@ -387,7 +464,6 @@ class SecurityTrapLog(models.Model):
 
     def __str__(self):
         return f"نفوذ از آی‌پی {self.ip_address} در {self.timestamp.strftime('%Y-%m-%d %H:%M')}"
-
 
 
 class SupportRoom(models.Model):

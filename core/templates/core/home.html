@@ -1,15 +1,16 @@
 {% extends 'parent/base.html' %}
 {% load static %}
 
+{% block title %}{{ hero.meta_title }}{% endblock %}
+{% block meta_description %}{{ hero.meta_description }}{% endblock %}
+{% block meta_keywords %}{{ hero.meta_keywords }}{% endblock %}
+
 {% block content %}
 
-    <!-- ========================================== -->
-    <!-- بخش اول: بنر اصلی (Hero Banner)            -->
-    <!-- ========================================== -->
 <!-- ========================================== -->
 <!-- بخش ۱: هیرو سکشن استودیو (Hero Section)  -->
 <!-- ========================================== -->
-<section class="atra-hero-root">
+<section class="atra-hero-root" aria-label="{{ hero.title_p1 }} {{ hero.highlight_text }}">
     <div class="hero-cyber-grid"></div>
     <div class="hero-glow-emerald"></div>
     <div class="hero-glow-azure"></div>
@@ -19,53 +20,53 @@
         <div class="hero-content-col">
             <div class="hero-live-chip">
                 <span class="live-chip-dot"></span>
-                <span class="live-chip-text">{{ hero.badge_text|default:"اکوسیستم یکپارچه نرم‌افزار و هوش مصنوعی" }}</span>
+                <span class="live-chip-text">{{ hero.badge_text }}</span>
             </div>
 
             <h1 class="hero-main-title">
-                {{ hero.title_p1|default:"توسعه نرم‌افزارهای مقیاس‌پذیر" }}<br>
-                <span class="text-emerald-glow">{{ hero.highlight_text|default:"Django ،Flutter و زیرساخت LLM/RAG" }}</span>
+                {{ hero.title_p1 }}<br>
+                <span class="text-emerald-glow">{{ hero.highlight_text }}</span>
             </h1>
 
             <p class="hero-lead-text">
-                {{ hero.description|default:"طراحی بک‌اند پرسرعت و امن با Python و DRF، ساخت رابط‌های کاربری چندسکویی و پایدار در شرایط آفلاین با Flutter، و معماری اختصاصی خطوط بازیابی دانش (RAG)، تنظیم دقیق مدل‌ها (Fine-Tuning) و هوش مصنوعی چندوجهی." }}
+                {{ hero.description }}
             </p>
 
             <div class="hero-cta-actions">
-                <a href="{% url 'core:portfolio' %}" class="btn-emerald-solid">
-                    <span>مشاهده پروژه‌ها و کارنامه مهندسی</span>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <a href="{% url 'core:portfolio' %}" class="btn-emerald-solid" title="{{ hero.primary_btn_text }}">
+                    <span>{{ hero.primary_btn_text }}</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <line x1="19" y1="12" x2="5" y2="12"></line>
                         <polyline points="12 19 5 12 12 5"></polyline>
                     </svg>
                 </a>
-                <a href="{% url 'core:submit_ticket' %}" class="btn-glass-outline">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <a href="{% url 'core:submit_ticket' %}" class="btn-glass-outline" title="{{ hero.secondary_btn_text }}">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                     </svg>
-                    <span>مشاوره و شروع همکاری</span>
+                    <span>{{ hero.secondary_btn_text }}</span>
                 </a>
             </div>
 
             <div class="hero-stats-band">
                 <div class="stat-metric-block">
-                    <span class="stat-number">{{ hero.stat_1_number|default:"99.9%" }}</span>
-                    <span class="stat-label">{{ hero.stat_1_label|default:"پایداری دیتابیس و بک‌اند" }}</span>
+                    <span class="stat-number">{{ hero.stat_1_number }}</span>
+                    <span class="stat-label">{{ hero.stat_1_label }}</span>
                 </div>
                 <div class="stat-metric-block">
-                    <span class="stat-number">{{ hero.stat_2_number|default:"< 45ms" }}</span>
-                    <span class="stat-label">{{ hero.stat_2_label|default:"تاخیر استریم و همگام‌سازی" }}</span>
+                    <span class="stat-number">{{ hero.stat_2_number }}</span>
+                    <span class="stat-label">{{ hero.stat_2_label }}</span>
                 </div>
                 <div class="stat-metric-block">
-                    <span class="stat-number">{{ hero.stat_3_number|default:"Offline-1st" }}</span>
-                    <span class="stat-label">{{ hero.stat_3_label|default:"معماری بدون توقف کلاینت" }}</span>
+                    <span class="stat-number">{{ hero.stat_3_number }}</span>
+                    <span class="stat-label">{{ hero.stat_3_label }}</span>
                 </div>
             </div>
         </div>
 
         <!-- ستون کنسول شبیه‌ساز مهندسی هوش مصنوعی -->
         <div class="hero-visual-col">
-            <div class="ai-studio-window">
+            <div class="ai-studio-window" role="region" aria-label="شبیه‌ساز پایپ‌لاین هوش مصنوعی و بک‌اند جنگو">
                 <div class="window-header">
                     <div class="window-traffic-dots">
                         <span class="traffic-dot dot-close"></span>
@@ -73,26 +74,26 @@
                         <span class="traffic-dot dot-max"></span>
                     </div>
                     <div class="window-title-tag">
-                        <span>{{ hero.console_filename|default:"pipeline_orchestrator.py" }}</span>
+                        <span>{{ hero.console_filename }}</span>
                     </div>
                 </div>
 
                 <div class="window-body">
                     <div class="studio-prompt-card">
-                        <span class="prompt-label">{{ hero.console_prompt_label|default:"RAG Knowledge Retrieval" }}</span>
+                        <span class="prompt-label">{{ hero.console_prompt_label }}</span>
                         <div class="prompt-body">
-                            {{ hero.console_prompt_text|default:"«پایگاه داده اسناد سازمانی را جستجو کن و با مدل تنظیم‌شده پاسخ را به کلاینت فلاتر استریم کن.»" }}
+                            {{ hero.console_prompt_text }}
                         </div>
                     </div>
 
                     <div class="studio-pipelines-status">
                         <div class="pipeline-status-card active-emerald">
                             <span class="status-key">Vector Store</span>
-                            <span class="status-value val-emerald">{{ hero.vector_store_value|default:"Qdrant // 12.4k Chunks" }}</span>
+                            <span class="status-value val-emerald">{{ hero.vector_store_value }}</span>
                         </div>
                         <div class="pipeline-status-card">
                             <span class="status-key">Fine-Tuned LLM</span>
-                            <span class="status-value val-sky">{{ hero.llm_model_value|default:"LoRA PEFT v2.1" }}</span>
+                            <span class="status-value val-sky">{{ hero.llm_model_value }}</span>
                         </div>
                     </div>
 
@@ -107,14 +108,14 @@
 
             <div class="floating-flutter-card">
                 <div class="flutter-card-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="آیکون اپلیکیشن موبایل فلاتر iOS و Android">
                         <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
                         <line x1="12" y1="18" x2="12.01" y2="18"></line>
                     </svg>
                 </div>
                 <div class="flutter-card-info">
-                    <span class="flutter-card-title">Flutter iOS & Android</span>
-                    <span class="flutter-card-sub">● Synced & 60 FPS Ready</span>
+                    <span class="flutter-card-title">{{ hero.floating_card_title }}</span>
+                    <span class="flutter-card-sub">{{ hero.floating_card_subtitle }}</span>
                 </div>
             </div>
         </div>
@@ -122,10 +123,11 @@
 </section>
 
 
+
 <!-- ========================================== -->
 <!-- بخش ۲: ۴ ستون مهندسی (Core Pillars)       -->
 <!-- ========================================== -->
-<section class="pillar-cards-section" id="ai-architecture">
+<section class="pillar-cards-section" id="ai-architecture" aria-label="ستون‌های اصلی فناوری و معماری نرم‌افزار آتراوب">
     <div class="pillar-ambient-glows">
         <div class="ambient-orb-emerald"></div>
         <div class="ambient-orb-cyan"></div>
@@ -135,284 +137,599 @@
 
     <div class="pillar-cards-grid">
         {% for card in pillars %}
-            <div class="pillar-glass-card">
+            <article class="pillar-glass-card">
                 <div class="pillar-icon-box">
-                    {% if card.svg_icon %}
-                        {{ card.svg_icon|safe }}
-                    {% else %}
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                            <polyline points="2 17 12 22 22 17"></polyline>
-                            <polyline points="2 12 12 17 22 12"></polyline>
-                        </svg>
-                    {% endif %}
+                    {{ card.svg_icon|safe }}
                 </div>
-                <h3 class="pillar-card-title">{{ card.title }}</h3>
+                <h2 class="pillar-card-title" style="font-size: 1.2rem;">{{ card.title }}</h2>
                 <p class="pillar-card-desc">
                     {{ card.description|safe }}
                 </p>
-            </div>
-        {% empty %}
-            <!-- حالت پیش‌فرض در صورت خالی بودن دیتابیس -->
-            <div class="pillar-glass-card">
-                <div class="pillar-icon-box">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                    </svg>
-                </div>
-                <h3 class="pillar-card-title">سیستم‌های RAG و دانش سازمانی</h3>
-                <p class="pillar-card-desc">
-                    خطوط بازیابی اطلاعات از اسناد، پیاده‌سازی <span class="tech-tag">Semantic Search</span> با <span class="tech-tag">Vector DB</span>ها و پاسخ‌دهی دقیق بدون توهم مدل.
-                </p>
-            </div>
-
-            <div class="pillar-glass-card">
-                <div class="pillar-icon-box">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="3"></circle>
-                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                    </svg>
-                </div>
-                <h3 class="pillar-card-title">Fine-Tuning و بهینه‌سازی</h3>
-                <p class="pillar-card-desc">
-                    آموزش وزن‌ها با متدهای مدرن <span class="tech-tag">LoRA / QLoRA</span>، بومی‌سازی لحن و ساخت دیتاست‌های اختصاصی مطابق استانداردهای شما.
-                </p>
-            </div>
-
-            <div class="pillar-glass-card">
-                <div class="pillar-icon-box">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-                        <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-                        <line x1="6" y1="6" x2="6.01" y2="6"></line>
-                        <line x1="6" y1="18" x2="6.01" y2="18"></line>
-                    </svg>
-                </div>
-                <h3 class="pillar-card-title">بک‌اند با Django & DRF</h3>
-                <p class="pillar-card-desc">
-                    طراحی معماری ماژولار، سیستم‌های احراز هویت پیامکی <span class="tech-tag">(OTP)</span>، صف‌های سنگین با <span class="tech-tag">Celery/Redis</span> و امنیت سطح بالا.
-                </p>
-            </div>
-
-            <div class="pillar-glass-card">
-                <div class="pillar-icon-box">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-                        <line x1="12" y1="18" x2="12.01" y2="18"></line>
-                    </svg>
-                </div>
-                <h3 class="pillar-card-title">اپلیکیشن Flutter کراس‌پلتفرم</h3>
-                <p class="pillar-card-desc">
-                    رابط کاربری مدرن، استریم آنی توکن‌ها و کارایی بی‌وقفه در شرایط قطعی اینترنت بر پایه معماری اختصاصی <span class="tech-tag">Offline-First</span>.
-                </p>
-            </div>
+            </article>
         {% endfor %}
     </div>
 </section>
 
+
 <!-- ========================================== -->
 <!-- بخش ۳: استک هوش مصنوعی (Bento Grid)        -->
 <!-- ========================================== -->
-<section class="premium-bento-analytics">
+<section class="premium-bento-analytics" aria-label="{{ bento.title_regular }} {{ bento.title_gradient }}">
     <div class="bento-header">
-        <span class="badge">پایپ‌لاین هوش مصنوعی در محیط پروداکشن</span>
-        <h2 class="bento-title">استقرار هوش مصنوعی؛ <span class="text-gradient">از نظریه تا زیرساخت عملیاتی</span></h2>
-        <p>حل چالش‌های کلیدی سیستم‌های هوش مصنوعی: کاهش هزینه توکن، کمینه‌سازی تاخیر (Latency)، حذف خطای توهم و حفظ امنیت داده‌های شرکتی</p>
+        <span class="badge">{{ bento.badge_text }}</span>
+        <h2 class="bento-title">{{ bento.title_regular }} <span class="text-gradient">{{ bento.title_gradient }}</span></h2>
+        <p>{{ bento.subtitle }}</p>
     </div>
 
     <div class="bento-grid">
         <div class="bento-col-left">
-            <div class="bento-card-styled" style="position: relative; overflow: hidden; padding: 26px;">
-                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.12; pointer-events: none;">
-                    <img src="{{ rag_card_image|default:'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=700&q=80' }}"
-                         alt="معماری دیتابیس و RAG"
-                         style="width: 100%; height: 100%; object-fit: cover; filter: grayscale(30%);">
+            <article class="bento-card-styled" style="position: relative; overflow: hidden; padding: 26px;">
+                {% if bento.rag_image %}
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.24; pointer-events: none;">
+                    <img src="{{ bento.rag_image.url }}"
+                         alt="{{ bento.rag_image_alt }}"
+                         title="{{ bento.rag_image_alt }}"
+                         loading="lazy"
+                         decoding="async"
+                         style="width: 100%; height: 100%; object-fit: cover;">
                 </div>
+                {% endif %}
                 <div style="position: relative; z-index: 1;">
-                    <span class="bento-badge">بازیابی هوشمند و پایگاه دانش</span>
-                    <h3 style="font-size: 1.25rem;">معماری داده‌محور RAG</h3>
-                    <p>
-                        تبدیل اسناد، پایگاه‌های داده و مکاتبات سازمانی به بردارهای معنایی، ذخیره در پایگاه‌های برداری (<span class="tech-tag-accent">ChromaDB / Qdrant / pgvector</span>) و پیاده‌سازی متدهای <span class="tech-tag-accent">Hybrid Search</span> و <span class="tech-tag-accent">Re-ranking</span> برای پاسخ‌دهی کاملاً منطبق بر اسناد سازمانی.
-                    </p>
+                    <span class="bento-badge">{{ bento.rag_badge }}</span>
+                    <h3 style="font-size: 1.25rem;">{{ bento.rag_title }}</h3>
+                    <p>{{ bento.rag_desc|safe }}</p>
                 </div>
-            </div>
+            </article>
 
-            <div class="bento-card-styled" style="position: relative; overflow: hidden; padding: 26px;">
-                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.12; pointer-events: none;">
-                    <img src="{{ finetune_card_image|default:'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=700&q=80' }}"
-                         alt="یادگیری ماشین و فاین‌تیونینگ"
-                         style="width: 100%; height: 100%; object-fit: cover; filter: grayscale(30%);">
+            <article class="bento-card-styled" style="position: relative; overflow: hidden; padding: 26px;">
+                {% if bento.finetune_image %}
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.24; pointer-events: none;">
+                    <img src="{{ bento.finetune_image.url }}"
+                         alt="{{ bento.finetune_image_alt }}"
+                         title="{{ bento.finetune_image_alt }}"
+                         loading="lazy"
+                         decoding="async"
+                         style="width: 100%; height: 100%; object-fit: cover;">
                 </div>
+                {% endif %}
                 <div style="position: relative; z-index: 1;">
-                    <span class="bento-badge">بومی‌سازی و سفارشی‌سازی وزن‌ها</span>
-                    <h3 style="font-size: 1.25rem;">Fine-Tuning با LoRA و QLoRA</h3>
-                    <p>
-                        بازآموزی مدل‌های زبانی متن‌باز (<span class="tech-tag-accent">Llama, Mistral, Qwen</span>) جهت تطبیق لحن، یادگیری ساختارهای دستوری اختصاصی و کاهش مصرف منابع سرور با تکنیک‌های مدرن کوانتیزه‌سازی (<span class="tech-tag-accent">4-bit / 8-bit Quantization</span>).
-                    </p>
+                    <span class="bento-badge">{{ bento.finetune_badge }}</span>
+                    <h3 style="font-size: 1.25rem;">{{ bento.finetune_title }}</h3>
+                    <p>{{ bento.finetune_desc|safe }}</p>
                 </div>
-            </div>
+            </article>
         </div>
 
         <div class="bento-col-right">
-            <div class="bento-card-styled" style="position: relative; overflow: hidden; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 34px;">
-                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.10; pointer-events: none;">
-                    <img src="{{ fullstack_card_image|default:'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80' }}"
-                         alt="توسعه بک‌اند و اپلیکیشن فلاتر"
+            <article class="bento-card-styled" style="position: relative; overflow: hidden; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 34px;">
+                {% if bento.fullstack_image %}
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.22; pointer-events: none;">
+                    <img src="{{ bento.fullstack_image.url }}"
+                         alt="{{ bento.fullstack_image_alt }}"
+                         title="{{ bento.fullstack_image_alt }}"
+                         loading="lazy"
+                         decoding="async"
                          style="width: 100%; height: 100%; object-fit: cover;">
                 </div>
+                {% endif %}
                 <div style="position: relative; z-index: 1;">
-                    <span class="bento-badge" style="width: fit-content;">یکپارچه‌سازی سرتاسری (End-to-End)</span>
-                    <h3 style="font-size: 1.55rem;">بک‌اند جنگو، استریم داده و رابط کاربری فلاتر</h3>
-                    <p style="font-size: 0.92rem; line-height: 1.9; margin-bottom: 14px;">
-                        تبدیل خروجی مدل‌های هوش مصنوعی به محصولی پایدار و آماده پروداکشن؛ طراحی وب‌سرویس‌های ناهمگام با جنگو، پیاده‌سازی مکانیزم استریم آنی توکن‌ها (<span class="tech-tag-accent">Token Streaming</span> با <span class="tech-tag-accent">SSE</span> و <span class="tech-tag-accent">WebSockets</span>) و ساخت کلاینت‌های نیتیو در فلاتر همراه با کنترل سهمیه مصرف، احراز هویت پیامکی و مدیریت بهینه حافظه.
-                    </p>
+                    <span class="bento-badge" style="width: fit-content;">{{ bento.fullstack_badge }}</span>
+                    <h3 style="font-size: 1.55rem;">{{ bento.fullstack_title }}</h3>
+                    <p style="font-size: 0.92rem; line-height: 1.9; margin-bottom: 14px;">{{ bento.fullstack_desc|safe }}</p>
 
                     <ul class="bento-features-list">
                         <li>
                             <span class="check-icon">✓</span>
-                            <span>سیستم‌های تولید تصویر، عکاسی مجازی و فیس‌استودیو (<span class="tech-tag-accent">Generative Pipelines</span>)</span>
+                            <span>{{ bento.fullstack_feature_1|safe }}</span>
                         </li>
                         <li>
                             <span class="check-icon">✓</span>
-                            <span>پیکربندی سرورهای لینوکس، <span class="tech-tag-accent">Nginx, Gunicorn, Docker</span> و مدیریت امن کلیدهای API</span>
+                            <span>{{ bento.fullstack_feature_2|safe }}</span>
                         </li>
                     </ul>
                 </div>
-            </div>
+            </article>
         </div>
     </div>
 </section>
 
 
+
 <!-- ========================================== -->
-<!-- بخش ۴: معماری Offline-First و کلاینت       -->
+<!-- بخش ۴: معماری Offline-First و تداوم بدون نت -->
 <!-- ========================================== -->
-<section class="real-finance">
+<section class="real-finance" aria-label="{{ offline_section.title_regular }} {{ offline_section.title_highlight }}">
     <div class="real-grid">
         <div class="real-content">
             <h2>
-                {{ offline_section.title_regular|default:"معماری Offline-First،" }}
-                <span class="highlight-text">{{ offline_section.title_highlight|default:"تداوم عملکرد بدون اینترنت" }}</span>
+                {{ offline_section.title_regular }}
+                <span class="highlight-text">{{ offline_section.title_highlight }}</span>
             </h2>
 
             <p class="real-desc">
-                {{ offline_section.description|default:"یکی از بزرگ‌ترین چالش‌های اپلیکیشن‌ها در دنیای واقعی، ناپایداری شبکه است. راهکارهای نرم‌افزاری پیاده‌سازی‌شده با پایگاه داده‌های محلی (Local Cache/SQLite) تضمین می‌کنند که کاربر بدون کوچک‌ترین اختلال اسناد و داده‌ها را ثبت کند و سیستم به صورت هوشمند و بدون تعارض، در اولین اتصال دیتا را با سرور ابری همگام (Sync) کند." }}
+                {{ offline_section.description|safe }}
             </p>
 
             <div class="real-features">
                 <div class="feature-card">
-                    <span class="icon">{{ offline_section.feature_1_icon|default:"⚡" }}</span>
-                    <span class="text">{{ offline_section.feature_1_text|default:"کش و پایگاه داده محلی" }}</span>
+                    <span class="icon" aria-hidden="true">{{ offline_section.feature_1_icon }}</span>
+                    <span class="text">{{ offline_section.feature_1_text }}</span>
                 </div>
                 <div class="feature-card">
-                    <span class="icon">{{ offline_section.feature_2_icon|default:"🔄" }}</span>
-                    <span class="text">{{ offline_section.feature_2_text|default:"سینک دوطرفه بدون تعارض" }}</span>
+                    <span class="icon" aria-hidden="true">{{ offline_section.feature_2_icon }}</span>
+                    <span class="text">{{ offline_section.feature_2_text }}</span>
                 </div>
                 <div class="feature-card">
-                    <span class="icon">{{ offline_section.feature_3_icon|default:"🛡️" }}</span>
-                    <span class="text">{{ offline_section.feature_3_text|default:"رمزنگاری داده در لایه کلاینت" }}</span>
+                    <span class="icon" aria-hidden="true">{{ offline_section.feature_3_icon }}</span>
+                    <span class="text">{{ offline_section.feature_3_text }}</span>
                 </div>
                 <div class="feature-card">
-                    <span class="icon">{{ offline_section.feature_4_icon|default:"🚀" }}</span>
-                    <span class="text">{{ offline_section.feature_4_text|default:"صفر شدن خطای لودینگ شبکه" }}</span>
+                    <span class="icon" aria-hidden="true">{{ offline_section.feature_4_icon }}</span>
+                    <span class="text">{{ offline_section.feature_4_text }}</span>
                 </div>
             </div>
 
             <p class="real-footer">
-                {{ offline_section.footer_note|default:"ترکیب قدرت پردازش ابری جنگو با استقلال کامل دستگاه کاربر در فلاتر." }}
+                {{ offline_section.footer_note|safe }}
             </p>
         </div>
 
         <div class="real-image-wrapper">
             <div class="glow-halo"></div>
+            {% if offline_section.image %}
             <div class="large-dashboard-mockup">
-                <img src="{{ offline_section.image_url|default:'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85' }}"
-                     alt="معماری مهندسی Offline-First و پردازش ابری">
+                <img src="{{ offline_section.image.url }}"
+                     alt="{{ offline_section.image_alt }}"
+                     title="{{ offline_section.image_alt }}"
+                     loading="lazy"
+                     decoding="async">
             </div>
+            {% endif %}
         </div>
     </div>
 </section>
-    <!-- ========================================== -->
-    <!-- نمونه دستاوردها و حوزه‌های عملیاتی         -->
-    <!-- ========================================== -->
-<section class="atra-knowledge-section">
-    <div class="knowledge-container">
 
-        <div class="knowledge-header">
-            <h2 class="knowledge-title">محصولات و پروژه‌های <span>پیاده‌سازی‌شده</span></h2>
-            <p class="knowledge-subtitle">نمونه‌هایی از چالش‌های فنی در زمینه سیستم‌های مقیاس‌پذیر و هوش مصنوعی</p>
-        </div>
 
-        <div class="knowledge-grid">
-            {% for project in showcase_projects %}
-                <article class="glass-article-card">
-                    <div class="card-image-wrapper">
-                        <span class="article-badge">{{ project.badge }}</span>
-                        <img src="{{ project.image_url }}" alt="{{ project.title }}">
-                    </div>
-                    <div class="card-content">
-                        <h3 class="card-title">{{ project.title }}</h3>
-                        <p class="card-excerpt">{{ project.excerpt }}</p>
-                        <span class="card-link" style="color: #38bdf8;">{{ project.tech_stack }}</span>
-                    </div>
-                </article>
-            {% empty %}
-                <!-- پروژه ۱: استودیو و ورودی‌های هوش مصنوعی -->
-                <article class="glass-article-card">
-                    <div class="card-image-wrapper">
-                        <span class="article-badge">GenAI Workspace</span>
-                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80"
-                             alt="پروژه پلتفرم هوش مصنوعی">
-                    </div>
-                    <div class="card-content">
-                        <h3 class="card-title">استودیو چهره‌پردازی و هوش چندوجهی</h3>
-                        <p class="card-excerpt">توسعه خطوط تولید عکس و تبدیل پرتره با استفاده از هوش مصنوعی مولد، صف‌های پردازشی سنگین، مدیریت صف کاربری و تسک‌های ناهمگام.</p>
-                        <span class="card-link" style="color: #38bdf8;">Django Tasks + Flutter App + Image Models</span>
-                    </div>
-                </article>
 
-                <!-- پروژه ۲: موتور جستجوی اسناد RAG سازمانی -->
-                <article class="glass-article-card">
-                    <div class="card-image-wrapper">
-                        <span class="article-badge">RAG & Vector DB</span>
-                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80"
-                             alt="سیستم جستجوی معنایی و پایگاه دانش">
-                    </div>
-                    <div class="card-content">
-                        <h3 class="card-title">سیستم پایگاه دانش و چت‌بات شرکتی</h3>
-                        <p class="card-excerpt">بازیابی اسناد، قراردادها و مستندات فنی با بردارسازی و جستجوی معنایی؛ ارائه پاسخ دقیق و استناد مستقیم به فایل منبع بدون خطای توهم.</p>
-                        <span class="card-link" style="color: #38bdf8;">Embedding + ChromaDB + LLM Pipelines</span>
-                    </div>
-                </article>
+<!-- ========================================== -->
+<!-- بخش ۵: محصولات و پروژه‌های پیاده‌سازی‌شده   -->
+<!-- ========================================== -->
+<style>
+    .atra-showcase-sec {
+        padding: 70px 20px;
+        max-width: 1240px;
+        margin: 0 auto;
+    }
+    .atra-showcase-header {
+        text-align: center;
+        margin-bottom: 44px;
+    }
+    .atra-showcase-title {
+        font-size: 2rem;
+        font-weight: 900;
+        color: #0f172a;
+        margin-bottom: 12px;
+    }
+    .atra-showcase-title span {
+        background: linear-gradient(135deg, #059669, #0284c7);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .atra-showcase-subtitle {
+        font-size: 1rem;
+        color: #475569;
+        max-width: 680px;
+        margin: 0 auto;
+        line-height: 1.8;
+    }
+    .atra-showcase-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+        align-items: stretch;
+    }
+    @media (max-width: 992px) {
+        .atra-showcase-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+        .atra-showcase-grid { grid-template-columns: 1fr; }
+    }
+    .atra-sc-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 24px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.07);
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .atra-sc-card:hover {
+        transform: translateY(-6px);
+        border-color: #10b981;
+        box-shadow: 0 20px 40px -12px rgba(16, 185, 129, 0.18);
+    }
+    .atra-sc-media {
+        position: relative;
+        width: 100%;
+        height: 190px;
+        border-radius: 16px;
+        overflow: hidden;
+        background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+    .atra-sc-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        padding: 16px;
+        transition: transform 0.35s ease;
+    }
+    .atra-sc-card:hover .atra-sc-media img {
+        transform: scale(1.06);
+    }
+    .atra-sc-badge {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: rgba(15, 23, 42, 0.82);
+        backdrop-filter: blur(8px);
+        color: #34d399;
+        border: 1px solid rgba(52, 211, 153, 0.3);
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 999px;
+        direction: ltr;
+    }
+    .atra-sc-title {
+        font-size: 1.12rem;
+        font-weight: 800;
+        color: #0f172a;
+        line-height: 1.55;
+        margin: 0 0 10px 0;
+    }
+    .atra-sc-excerpt {
+        font-size: 0.88rem;
+        color: #475569;
+        line-height: 1.85;
+        margin: 0 0 20px 0;
+        flex-grow: 1;
+    }
+    .atra-sc-footer {
+        padding-top: 14px;
+        border-top: 1px solid #f1f5f9;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .atra-sc-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .atra-sc-tag {
+        background: #f0fdf4;
+        color: #047857;
+        border: 1px solid #bbf7d0;
+        font-size: 0.76rem;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 8px;
+        direction: ltr;
+    }
+    .atra-sc-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 9px 14px;
+        background: #f8fafc;
+        color: #0f172a;
+        border-radius: 12px;
+        font-size: 0.84rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+    .atra-sc-btn:hover {
+        background: #059669;
+        color: #ffffff;
+    }
+</style>
 
-                <!-- پروژه ۳: سیستم یکپارچه آفلاین-فرست -->
-                <article class="glass-article-card">
-                    <div class="card-image-wrapper">
-                        <span class="article-badge">FinTech & Offline Sync</span>
-                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80"
-                             alt="زیرساخت ابری و همگام‌سازی">
-                    </div>
-                    <div class="card-content">
-                        <h3 class="card-title">نرم‌افزار مدیریت مالی بدون وقفه</h3>
-                        <p class="card-excerpt">سیستم ثبت تراکنش‌ها و فاکتورها به صورت کاملاً آفلاین روی دستگاه کاربر همراه با پروتکل همگام‌سازی لحظه‌ای با سرور لینوکس پس از اتصال اینترنت.</p>
-                        <span class="card-link" style="color: #38bdf8;">Local SQLite + REST API + Auto Sync</span>
-                    </div>
-                </article>
-            {% endfor %}
-        </div>
+<section class="atra-showcase-sec" aria-label="محصولات و پروژه‌های نرم‌افزاری پیاده‌سازی‌شده در آتراوب">
+    <div class="atra-showcase-header">
+        <h2 class="atra-showcase-title">محصولات و پروژه‌های <span>پیاده‌سازی‌شده</span></h2>
+        <p class="atra-showcase-subtitle">نمونه‌های واقعی از طراحی پلتفرم‌های هوش مصنوعی، سامانه‌های تحت وب و اپلیکیشن‌های سازمانی در محیط پروداکشن</p>
+    </div>
 
+    <div class="atra-showcase-grid">
+        {% for project in showcase_projects %}
+            <article class="atra-sc-card">
+                <div class="atra-sc-media">
+                    <span class="atra-sc-badge">{{ project.badge }}</span>
+                    {% if project.image %}
+                        <img src="{{ project.image.url }}"
+                             alt="{{ project.image_alt }}"
+                             title="{{ project.image_alt }}"
+                             loading="lazy"
+                             decoding="async">
+                    {% endif %}
+                </div>
+
+                <h3 class="atra-sc-title">{{ project.title }}</h3>
+                <p class="atra-sc-excerpt">{{ project.excerpt }}</p>
+
+                <div class="atra-sc-footer">
+                    <div class="atra-sc-tags">
+                        <span class="atra-sc-tag">{{ project.tech_stack }}</span>
+                    </div>
+                    <a href="{{ project.project_url|default:'/portfolio/' }}" title="{{ project.title }}" class="atra-sc-btn">
+                        <span>بررسی معماری و جزئیات پروژه</span>
+                        <span>←</span>
+                    </a>
+                </div>
+            </article>
+        {% endfor %}
     </div>
 </section>
 
-    <!-- ========================================== -->
-    <!-- پلن‌های همکاری فنی (خدمات جامع مهندسی)    -->
-    <!-- ========================================== -->
-<section class="ai-models-showcase" id="engineering-plans">
+
+
+
+<!-- ======================================================== -->
+<!-- بخش ۶: ویترین مهندسی مدل‌های هوش مصنوعی (سئوشده و تراز) -->
+<!-- ======================================================== -->
+<style>
+    section.ai-models-showcase#engineering-plans {
+        position: relative !important;
+        background: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 50%, #f0fdfa 100%) !important;
+        color: #0f172a !important;
+        padding: 90px 20px !important;
+        margin: 40px 0 !important;
+        border-top: 1px solid #a7f3d0 !important;
+        border-bottom: 1px solid #bae6fd !important;
+        overflow: visible !important;
+    }
+    section.ai-models-showcase#engineering-plans::before,
+    section.ai-models-showcase#engineering-plans::after {
+        display: none !important;
+    }
+    .ai-models-container {
+        max-width: 1240px;
+        margin: 0 auto;
+    }
+    .ai-showcase-header {
+        text-align: center;
+        max-width: 760px;
+        margin: 0 auto 56px auto;
+    }
+    .ai-header-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #ffffff !important;
+        border: 1px solid #6ee7b7 !important;
+        color: #047857 !important;
+        padding: 6px 18px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 800;
+        margin-bottom: 16px;
+        box-shadow: 0 4px 14px rgba(16, 185, 129, 0.12);
+    }
+    .ai-header-badge .badge-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #10b981 !important;
+    }
+    .ai-showcase-title {
+        font-size: 2.15rem;
+        font-weight: 900;
+        color: #0f172a !important;
+        line-height: 1.4;
+        margin: 0 0 14px 0;
+    }
+    .ai-showcase-title .text-emerald-glow {
+        background: linear-gradient(135deg, #047857 0%, #0284c7 100%) !important;
+        -webkit-background-clip: text !important;
+        -webkit-text-fill-color: transparent !important;
+    }
+    .ai-showcase-desc {
+        font-size: 1rem;
+        color: #334155 !important;
+        line-height: 1.85;
+        margin: 0;
+    }
+    .ai-models-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+        align-items: stretch;
+    }
+    @media (max-width: 992px) {
+        .ai-models-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+        .ai-models-grid { grid-template-columns: 1fr; gap: 36px; }
+    }
+    .ai-model-card {
+        position: relative !important;
+        overflow: visible !important;
+        background: rgba(255, 255, 255, 0.96) !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 24px !important;
+        padding: 32px 24px 26px 24px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        text-align: right !important;
+        box-shadow: 0 14px 34px -10px rgba(15, 23, 42, 0.08) !important;
+        transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
+    }
+    .ai-model-card:hover {
+        transform: translateY(-6px);
+        border-color: #0284c7 !important;
+        box-shadow: 0 22px 44px -12px rgba(2, 132, 199, 0.18) !important;
+    }
+    .ai-model-card.featured-glow {
+        background: #ffffff !important;
+        border: 2px solid #10b981 !important;
+        box-shadow: 0 24px 48px -12px rgba(16, 185, 129, 0.24) !important;
+    }
+    .featured-ribbon {
+        position: absolute !important;
+        top: -15px !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        background: linear-gradient(135deg, #059669 0%, #0284c7 100%) !important;
+        color: #ffffff !important;
+        font-size: 0.78rem !important;
+        font-weight: 800 !important;
+        padding: 5px 18px !important;
+        border-radius: 999px !important;
+        white-space: nowrap !important;
+        z-index: 10 !important;
+        box-shadow: 0 6px 16px rgba(5, 150, 105, 0.35) !important;
+    }
+    .model-card-top {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 12px !important;
+        margin-bottom: 20px !important;
+    }
+    .model-icon-box {
+        width: 48px !important;
+        height: 48px !important;
+        border-radius: 14px !important;
+        background: #e0f2fe !important;
+        border: 1px solid #bae6fd !important;
+        color: #0284c7 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-shrink: 0 !important;
+    }
+    .model-icon-box svg {
+        width: 24px;
+        height: 24px;
+    }
+    .model-icon-box.accent-emerald {
+        background: #d1fae5 !important;
+        border-color: #6ee7b7 !important;
+        color: #047857 !important;
+    }
+    .model-stack-tag {
+        font-size: 0.76rem !important;
+        font-weight: 700 !important;
+        color: #0369a1 !important;
+        background: #f0f9ff !important;
+        border: 1px solid #bae6fd !important;
+        padding: 5px 12px !important;
+        border-radius: 10px !important;
+        direction: ltr !important;
+    }
+    .model-stack-tag.tag-emerald {
+        color: #047857 !important;
+        background: #ecfdf5 !important;
+        border-color: #a7f3d0 !important;
+    }
+    .model-card-content {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+    .model-title {
+        font-size: 1.22rem !important;
+        font-weight: 800 !important;
+        color: #0f172a !important;
+        margin: 0 0 4px 0 !important;
+        line-height: 1.5 !important;
+    }
+    .model-subtitle-en {
+        font-size: 0.8rem !important;
+        font-weight: 700 !important;
+        color: #0284c7 !important;
+        margin: 0 0 14px 0 !important;
+        direction: ltr !important;
+        text-align: right !important;
+    }
+    .ai-model-card.featured-glow .model-subtitle-en {
+        color: #059669 !important;
+    }
+    .model-desc {
+        font-size: 0.9rem !important;
+        color: #334155 !important;
+        line-height: 1.85 !important;
+        margin: 0 0 22px 0 !important;
+    }
+    .model-chips-group {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+        margin-bottom: 24px !important;
+    }
+    .model-chip {
+        font-size: 0.76rem !important;
+        font-weight: 700 !important;
+        color: #1e293b !important;
+        background: #f1f5f9 !important;
+        border: 1px solid #e2e8f0 !important;
+        padding: 5px 11px !important;
+        border-radius: 8px !important;
+    }
+    .model-chip.chip-highlight {
+        background: #ecfdf5 !important;
+        border-color: #a7f3d0 !important;
+        color: #047857 !important;
+    }
+    .model-card-bottom {
+        margin-top: auto !important;
+    }
+    .btn-model-action {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        width: 100% !important;
+        padding: 13px 18px !important;
+        border-radius: 14px !important;
+        font-size: 0.9rem !important;
+        font-weight: 800 !important;
+        text-decoration: none !important;
+        transition: all 0.25s ease !important;
+    }
+    .btn-model-action.outline {
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+    }
+    .btn-model-action.outline:hover {
+        background: #0284c7 !important;
+        border-color: #0284c7 !important;
+        color: #ffffff !important;
+    }
+    .btn-model-action.solid {
+        background: linear-gradient(135deg, #059669 0%, #0284c7 100%) !important;
+        color: #ffffff !important;
+        border: none !important;
+        box-shadow: 0 10px 22px -6px rgba(5, 150, 105, 0.38) !important;
+    }
+    .btn-model-action.solid:hover {
+        filter: brightness(1.06);
+        transform: translateY(-2px);
+    }
+</style>
+
+<section class="ai-models-showcase" id="engineering-plans" aria-label="توسعه و استقرار مدل‌های هوش مصنوعی در پروداکشن">
     <div class="ai-models-container">
 
-        <!-- هدر مدرن و مینیمال -->
         <div class="ai-showcase-header">
             <div class="ai-header-badge">
                 <span class="badge-dot"></span>
@@ -422,15 +739,13 @@
                 توسعه مدل‌های هوش مصنوعی <span class="text-emerald-glow">عملیاتی و آماده پروداکشن</span>
             </h2>
             <p class="ai-showcase-desc">
-                شخصی‌سازی، تنظیم دقیق وزن‌ها و توسعه خطوط پردازش داده با کمترین تاخیر (Latency) و حداکثر دقت برای پاسخ‌گویی به نیازهای اختصاصی شما
+                شخصی‌سازی مدل‌های زبانی و بینایی ماشین، تنظیم دقیق وزن‌ها و توسعه خطوط پردازش داده با کمترین تاخیر (Latency) و حداکثر دقت برای پاسخ‌گویی به نیازهای اختصاصی کسب‌وکار شما
             </p>
         </div>
 
-        <!-- گرید سه‌گانه مدرن -->
         <div class="ai-models-grid">
-
             {% for item in ai_models %}
-                <div class="ai-model-card {% if item.is_featured %}featured-glow{% endif %}">
+                <article class="ai-model-card {% if item.is_featured %}featured-glow{% endif %}">
                     {% if item.is_featured %}
                         <div class="featured-ribbon">
                             <span>{{ item.featured_ribbon_text|default:"پرتقاضاترین راهکار" }}</span>
@@ -438,7 +753,7 @@
                     {% endif %}
 
                     <div class="model-card-top">
-                        <div class="model-icon-box {% if item.is_featured %}accent-emerald{% endif %}">
+                        <div class="model-icon-box {% if item.is_featured %}accent-emerald{% endif %}" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
                                 <polyline points="2 17 12 22 22 17"></polyline>
@@ -449,11 +764,9 @@
                     </div>
 
                     <div class="model-card-content">
-                        <h3 class="model-title">
-                            {{ item.title }}
-                            <span class="model-subtitle-en">{{ item.subtitle_en }}</span>
-                        </h3>
-                        <p class="model-desc">{{ item.description }}</p>
+                        <h3 class="model-title">{{ item.title }}</h3>
+                        <p class="model-subtitle-en">{{ item.subtitle_en }}</p>
+                        <p class="model-desc">{{ item.description|safe }}</p>
 
                         <div class="model-chips-group">
                             {% for chip in item.get_chips_list %}
@@ -463,154 +776,38 @@
                     </div>
 
                     <div class="model-card-bottom">
-                        <a href="{% url 'core:submit_ticket' %}" class="btn-model-action {% if item.is_featured %}solid{% else %}outline{% endif %}">
+                        <a href="{% if forloop.counter == 1 %}{% url 'core:ai_rag_system' %}{% elif forloop.counter == 2 %}{% url 'core:ai_generative_studio' %}{% else %}{% url 'core:plan_fullstack_ai' %}{% endif %}"
+                           class="btn-model-action {% if item.is_featured %}solid{% else %}outline{% endif %}"
+                           title="{{ item.title }} - {{ item.action_text }}">
                             <span>{{ item.action_text }}</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
                         </a>
                     </div>
-                </div>
-            {% empty %}
-                <!-- حالت پیش‌فرض در صورت خالی بودن دیتابیس -->
-
-                <!-- کارت ۱: مدل‌های زبانی و RAG -->
-                <div class="ai-model-card">
-                    <div class="model-card-top">
-                        <div class="model-icon-box">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                                <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                            </svg>
-                        </div>
-                        <span class="model-stack-tag">Llama / Qwen / Qdrant</span>
-                    </div>
-
-                    <div class="model-card-content">
-                        <h3 class="model-title">
-                            مدل‌های زبانی و دانش سازمانی
-                            <span class="model-subtitle-en">LLM & Enterprise RAG</span>
-                        </h3>
-                        <p class="model-desc">
-                            آموزش وزن‌ها و پایگاه دانش اختصاصی جهت درک اسناد، تحلیل گزارش‌ها و چت‌بات‌های کاملاً فکت‌محور بدون خطای توهم.
-                        </p>
-
-                        <div class="model-chips-group">
-                            <span class="model-chip">Hybrid Search</span>
-                            <span class="model-chip">Fine-Tuning با LoRA</span>
-                            <span class="model-chip">کوانتیزه‌سازی AWQ/GGUF</span>
-                            <span class="model-chip">پایگاه داده برداری pgvector</span>
-                        </div>
-                    </div>
-
-                    <div class="model-card-bottom">
-                        <a href="{% url 'core:submit_ticket' %}" class="btn-model-action outline">
-                            <span>سفارش راه‌اندازی RAG</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- کارت ۲: چندوجهی و تصویر (کارت برجسته ویژه) -->
-                <div class="ai-model-card featured-glow">
-                    <div class="featured-ribbon">
-                        <span>پرتقاضاترین راهکار</span>
-                    </div>
-
-                    <div class="model-card-top">
-                        <div class="model-icon-box accent-emerald">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                                <polyline points="21 15 16 10 5 21"></polyline>
-                            </svg>
-                        </div>
-                        <span class="model-stack-tag tag-emerald">Diffusion / Vision / ComfyUI</span>
-                    </div>
-
-                    <div class="model-card-content">
-                        <h3 class="model-title">
-                            هوش مصنوعی چندوجهی و تصویر
-                            <span class="model-subtitle-en">Vision & Generative Studio</span>
-                        </h3>
-                        <p class="model-desc">
-                            پایپ‌لاین‌های تولید تصویر استودیویی، عکاسی مجازی تجاری، فیس‌استودیو و بینایی ماشین متصل به وب‌سرویس و موبایل.
-                        </p>
-
-                        <div class="model-chips-group">
-                            <span class="model-chip chip-highlight">Flux & Stable Diffusion</span>
-                            <span class="model-chip chip-highlight">Face Studio / Swap نیتیو</span>
-                            <span class="model-chip">استخراج داده با Vision OCR</span>
-                            <span class="model-chip">صف‌های موازی با Celery</span>
-                        </div>
-                    </div>
-
-                    <div class="model-card-bottom">
-                        <a href="{% url 'core:submit_ticket' %}" class="btn-model-action solid">
-                            <span>سفارش مدل تصویر و ویژن</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- کارت ۳: ایجنت‌های تصمیم‌گیر خودکار -->
-                <div class="ai-model-card">
-                    <div class="model-card-top">
-                        <div class="model-icon-box">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                                <line x1="8" y1="21" x2="16" y2="21"></line>
-                                <line x1="12" y1="17" x2="12" y2="21"></line>
-                            </svg>
-                        </div>
-                        <span class="model-stack-tag">LangGraph / Function Calling</span>
-                    </div>
-
-                    <div class="model-card-content">
-                        <h3 class="model-title">
-                            ایجنت‌های مستقل و تصمیم‌گیر
-                            <span class="model-subtitle-en">Autonomous AI Agents</span>
-                        </h3>
-                        <p class="model-desc">
-                            مدل‌های هوشمند با قابلیت تصمیم‌گیری زنجیره‌ای، اتصال به پایگاه‌های داده، اجرای خودکار API و نظارت بر وظایف سازمانی.
-                        </p>
-
-                        <div class="model-chips-group">
-                            <span class="model-chip">Function Calling مستقیم</span>
-                            <span class="model-chip">معماری Multi-Agent</span>
-                            <span class="model-chip">گاردریل امنیتی (Guardrails)</span>
-                            <span class="model-chip">همگام‌سازی با پایگاه داده</span>
-                        </div>
-                    </div>
-
-                    <div class="model-card-bottom">
-                        <a href="{% url 'core:submit_ticket' %}" class="btn-model-action outline">
-                            <span>مشاوره ایجنت‌های هوشمند</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-                        </a>
-                    </div>
-                </div>
+                </article>
             {% endfor %}
-
         </div>
+
     </div>
 </section>
-    <!-- ========================================== -->
-    <!-- سوالات متداول جامع مهندسی نرم‌افزار و AI  -->
-    <!-- ========================================== -->
-<section class="premium-faq-section">
+
+
+<!-- ======================================================== -->
+<!-- بخش ۷: سوالات متداول فنی و معماری + اسکیمای JSON-LD گوگل -->
+<!-- ======================================================== -->
+<section class="premium-faq-section" id="faq" aria-label="سوالات متداول فنی درباره هوش مصنوعی، جنگو و فلاتر">
     <div class="faq-container">
         <div class="faq-header">
             <span class="faq-badge">راهنمای فنی و شفافیت فرآیند</span>
             <h2 class="faq-title">پاسخ به سوالات <span class="text-neon-green">فنی و معماری</span></h2>
-            <p class="faq-subtitle">همه چیز درباره پیاده‌سازی هوش مصنوعی، امنیت داده‌ها، و استانداردهای توسعه نرم‌افزار</p>
+            <p class="faq-subtitle">همه چیز درباره پیاده‌سازی هوش مصنوعی سازمانی، امنیت داده‌ها، طراحی بک‌اند جنگو و اپلیکیشن موبایل فلاتر</p>
         </div>
 
         <div class="faq-grid">
             {% for item in faqs %}
                 <div class="faq-item {% if item.is_highlight %}highlight-offline{% endif %}">
-                    <button class="faq-question">
+                    <button type="button" class="faq-question" aria-expanded="false">
                         <span class="q-text">{{ item.question }}</span>
-                        <div class="q-icon-box">
+                        <div class="q-icon-box" aria-hidden="true">
                             <svg class="q-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
                         </div>
                     </button>
@@ -620,100 +817,32 @@
                         </div>
                     </div>
                 </div>
-            {% empty %}
-                <!-- سوال ۱ -->
-                <div class="faq-item highlight-offline">
-                    <button class="faq-question">
-                        <span class="q-text">سیستم RAG چه تفاوتی با Fine-Tuning دارد و کدام برای پروژه من مناسب‌تر است؟</span>
-                        <div class="q-icon-box">
-                            <svg class="q-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                        </div>
-                    </button>
-                    <div class="faq-answer">
-                        <div class="answer-inner">
-                            <p><strong>RAG (بازیابی افزوده):</strong> مانند دادن یک کتابچه باز به مدل در جلسه امتحان است؛ برای اسنادی که دائماً آپدیت می‌شوند یا نباید در آن‌ها توهم (Hallucination) وجود داشته باشد ایده‌آل است. <strong>Fine-Tuning:</strong> مانند آموزش دادن یک رفتار، لحن و فرمت فکری جدید به مدل است. اگر دیتای تخصصی سازمانی دارید RAG انتخاب اول است، اما اگر ساختار خروجی خاص یا لحن متفاوتی می‌خواهید، Fine-Tuning یا ترکیب هر دو پیاده‌سازی می‌شود.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- سوال ۲ -->
-                <div class="faq-item">
-                    <button class="faq-question">
-                        <span class="q-text">چرا ترکیب پایتون/جنگو و فلاتر برای محصولات هوش مصنوعی بهترین انتخاب است؟</span>
-                        <div class="q-icon-box">
-                            <svg class="q-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                        </div>
-                    </button>
-                    <div class="faq-answer">
-                        <div class="answer-inner">
-                            <p>پایتون زبان بومی هوش مصنوعی است؛ در نتیجه پیاده‌سازی بک‌اند با جنگو اجازه می‌دهد تمام پایپ‌لاین‌های AI، صف‌ها و دیتابیس‌های برداری بدون لایه واسط و مستقیم در سرور پردازش شوند. از طرف دیگر، کلاینت فلاتر با معماری نیتیو خود خروجی استریم پاسخ‌ها را بدون کوچک‌ترین تاخیر یا پرش فریم در iOS و Android به کاربر نمایش می‌دهد.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- سوال ۳ -->
-                <div class="faq-item highlight-offline">
-                    <button class="faq-question">
-                        <span class="q-text">آیا اطلاعات محرمانه سازمانی در سیستم RAG یا فاین‌تیون لو می‌رود؟</span>
-                        <div class="q-icon-box">
-                            <svg class="q-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                        </div>
-                    </button>
-                    <div class="faq-answer">
-                        <div class="answer-inner">
-                            <p>خیر. ما سیستم‌ها را به گونه‌ای طراحی می‌کنیم که کل دیتابیس برداری روی سرور اختصاصی و ایزوله شما مستقر شود. همچنین در صورت نیاز به امنیت صد درصدی، مدل‌های پرقدرت متن‌باز به صورت سلف‌هاست (Self-Hosted) روی سرور اختصاصی اجرا می‌شوند تا حتی یک کلمه به سرورهای خارجی ارسال نگردد.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- سوال ۴ -->
-                <div class="faq-item">
-                    <button class="faq-question">
-                        <span class="q-text">سیستم‌های آفلاین-فرست (Offline-First) چگونه کار می‌کنند؟</span>
-                        <div class="q-icon-box">
-                            <svg class="q-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                        </div>
-                    </button>
-                    <div class="faq-answer">
-                        <div class="answer-inner">
-                            <p>در شرایطی که شبکه قطع شود، اپلیکیشن فلاتر متوقف نمی‌شود؛ بلکه تمام داده‌ها با ساختار رمزنگاری‌شده در دیتابیس محلی دستگاه ذخیره می‌شوند. به محض دسترسی به اینترنت، الگوریتم هماهنگ‌سازی تداخل‌ها را برطرف کرده و به شکل بی‌صدا دیتا را با پایگاه داده بک‌اند جنگو سینک می‌کند.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- سوال ۵ -->
-                <div class="faq-item">
-                    <button class="faq-question">
-                        <span class="q-text">فرآیند تحویل سورس‌کد، مستندات و پشتیبانی به چه صورت است؟</span>
-                        <div class="q-icon-box">
-                            <svg class="q-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                        </div>
-                    </button>
-                    <div class="faq-answer">
-                        <div class="answer-inner">
-                            <p>تمام پروژه‌ها از طریق مخازن گیت (Git) با رعایت Clean Architecture، کامنت‌های ساختاریافته، فایل نیازمندی‌های کامل (requirements.txt و pubspec.yaml)، متغیرهای امنیتی محیطی (.env) و راهنمای استقرار سرور تحویل داده می‌شوند.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- سوال ۶ -->
-                <div class="faq-item">
-                    <button class="faq-question">
-                        <span class="q-text">آیا هزینه‌های پردازش مدل‌های سنگین هوش مصنوعی سرسام‌آور نیست؟</span>
-                        <div class="q-icon-box">
-                            <svg class="q-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                        </div>
-                    </button>
-                    <div class="faq-answer">
-                        <div class="answer-inner">
-                            <p>با پیاده‌سازی متدهای بهینه‌سازی توکن، کش کردن امبدینگ‌ها با Redis، انتخاب چانک‌های دقیق و بهره‌گیری از مدل‌های کوانتیزه و سبک، هزینه‌های سرور و مصرف منابع سخت‌افزاری تا بیش از ۷۰ درصد کاهش پیدا می‌کند.</p>
-                        </div>
-                    </div>
-                </div>
             {% endfor %}
         </div>
     </div>
 </section>
+
+{% if faqs %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for item in faqs %}
+    {
+      "@type": "Question",
+      "name": "{{ item.question|escapejs }}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{{ item.answer|striptags|escapejs }}"
+      }
+    }{% if not forloop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endif %}
+
 
     <!-- ========================================== -->
     <!-- دکمه شناور ارتباط مستقیم                   -->

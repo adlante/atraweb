@@ -21,8 +21,17 @@ from .models import (
 class HeroSectionAdmin(admin.ModelAdmin):
     list_display = ('title_p1', 'highlight_text', 'is_active', 'updated_at')
     fieldsets = (
-        ('بخش معرفی و تیترها', {
-            'fields': ('badge_text', 'title_p1', 'highlight_text', 'description')
+        ('تنظیمات سئو و متاتگ‌های صفحه اصلی (SEO)', {
+            'fields': ('meta_title', 'meta_description', 'meta_keywords')
+        }),
+        ('بخش معرفی، تیترها و دکمه‌های فراخوان', {
+            'fields': (
+                'badge_text',
+                'title_p1',
+                'highlight_text',
+                'description',
+                ('primary_btn_text', 'secondary_btn_text'),
+            )
         }),
         ('آمارهای سه‌گانه', {
             'fields': (
@@ -31,12 +40,13 @@ class HeroSectionAdmin(admin.ModelAdmin):
                 ('stat_3_number', 'stat_3_label'),
             )
         }),
-        ('کنسول هوش مصنوعی و پایپ‌لاین', {
+        ('کنسول هوش مصنوعی و کارت شناور', {
             'fields': (
                 'console_filename',
                 'console_prompt_label',
                 'console_prompt_text',
                 ('vector_store_value', 'llm_model_value'),
+                ('floating_card_title', 'floating_card_subtitle'),
             )
         }),
         ('وضعیت انتشار', {
@@ -63,15 +73,20 @@ class BentoProductionSectionAdmin(admin.ModelAdmin):
             'fields': ('badge_text', 'title_regular', 'title_gradient', 'subtitle')
         }),
         ('کارت ۱: معماری RAG', {
-            'fields': ('rag_badge', 'rag_title', 'rag_desc', 'rag_image_url')
+            'fields': ('rag_badge', 'rag_title', 'rag_desc', 'rag_image', 'rag_image_alt')
         }),
         ('کارت ۲: فاین‌تیونینگ و LoRA', {
-            'fields': ('finetune_badge', 'finetune_title', 'finetune_desc', 'finetune_image_url')
+            'fields': ('finetune_badge', 'finetune_title', 'finetune_desc', 'finetune_image', 'finetune_image_alt')
         }),
         ('کارت ۳: کارت جامع Full-Stack & Flutter', {
             'fields': (
-                'fullstack_badge', 'fullstack_title', 'fullstack_desc',
-                'fullstack_image_url', 'fullstack_feature_1', 'fullstack_feature_2'
+                'fullstack_badge',
+                'fullstack_title',
+                'fullstack_desc',
+                'fullstack_image',
+                'fullstack_image_alt',
+                'fullstack_feature_1',
+                'fullstack_feature_2',
             )
         }),
         ('وضعیت انتشار', {
@@ -87,8 +102,8 @@ class BentoProductionSectionAdmin(admin.ModelAdmin):
 class OfflineFirstSectionAdmin(admin.ModelAdmin):
     list_display = ('title_regular', 'title_highlight', 'is_active', 'updated_at')
     fieldsets = (
-        ('عناوین و متن توضیحات', {
-            'fields': ('title_regular', 'title_highlight', 'description', 'footer_note')
+        ('عنوان و توضیحات اصلی', {
+            'fields': ('title_regular', 'title_highlight', 'description')
         }),
         ('ویژگی‌های چهارگانه', {
             'fields': (
@@ -98,8 +113,11 @@ class OfflineFirstSectionAdmin(admin.ModelAdmin):
                 ('feature_4_icon', 'feature_4_text'),
             )
         }),
-        ('تصویر ماک‌آپ و وضعیت', {
-            'fields': ('image_url', 'is_active')
+        ('تصویر داشبورد، سئو و یادداشت پایانی', {
+            'fields': ('image', 'image_alt', 'footer_note')
+        }),
+        ('وضعیت انتشار', {
+            'fields': ('is_active',)
         }),
     )
 
@@ -109,9 +127,20 @@ class OfflineFirstSectionAdmin(admin.ModelAdmin):
 
 @admin.register(ShowcaseProject)
 class ShowcaseProjectAdmin(admin.ModelAdmin):
-    list_display = ('title', 'badge', 'tech_stack', 'order', 'is_active')
+    list_display = ('order', 'title', 'badge', 'tech_stack', 'is_active')
     list_editable = ('order', 'is_active')
-    search_fields = ('title', 'excerpt', 'tech_stack')
+    list_display_links = ('title',)
+    fieldsets = (
+        ('اطلاعات اصلی پروژه', {
+            'fields': ('order', 'badge', 'title', 'excerpt', 'tech_stack', 'project_url')
+        }),
+        ('تصویر کاور و سئو', {
+            'fields': ('image', 'image_alt')
+        }),
+        ('وضعیت انتشار', {
+            'fields': ('is_active',)
+        }),
+    )
 
 
 @admin.register(AIModelShowcase)
@@ -173,12 +202,14 @@ class SupportMessageInline(admin.TabularInline):
         return format_html(
             '<span style="background:#e2e8f0; color:#0f172a; padding:3px 10px; border-radius:8px; font-size:12px;">کاربر</span>'
         )
+
     sender_badge.short_description = "فرستنده"
 
     def formatted_time(self, obj):
         if not obj.pk:
             return "هم‌اکنون"
         return timezone.localtime(obj.created_at).strftime('%Y-%m-%d %H:%M')
+
     formatted_time.short_description = "زمان ارسال"
 
 
@@ -192,6 +223,7 @@ class SupportRoomAdmin(admin.ModelAdmin):
 
     def user_phone(self, obj):
         return getattr(obj.user, 'phone', obj.user.username)
+
     user_phone.short_description = "شماره موبایل / کاربر"
 
     def unread_status(self, obj):
@@ -202,6 +234,7 @@ class SupportRoomAdmin(admin.ModelAdmin):
                 count
             )
         return format_html('<span style="color:#10b981; font-size:12px;">✓ پاسخ داده‌شده</span>')
+
     unread_status.short_description = "وضعیت پیام"
 
     def last_message_preview(self, obj):
@@ -210,6 +243,7 @@ class SupportRoomAdmin(admin.ModelAdmin):
             prefix = "شما: " if last_msg.is_admin else "کاربر: "
             return f"{prefix}{last_msg.text[:55]}"
         return "بدون پیام"
+
     last_message_preview.short_description = "آخرین پیام"
 
     def change_view(self, request, object_id, form_url='', extra_context=None):
