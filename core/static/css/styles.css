@@ -5,29 +5,31 @@
 /* =========================================
    1. FONTS (تنظیمات فونت‌های اصلی و ایرانی)
    ========================================= */
-
-/* دانا معمولی */
+/* دانا معمولی (اعداد فارسی) */
 @font-face {
     font-family: "Dana";
-    src: url("/static/fonts/DanaPro(10Wt)/Farsi%20numerals/Dana-Regular.ttf") format("truetype");
+    src: url("/static/fonts/DanaPro(10Wt)/Farsi%20numerals/DanaFaNum-Regular.ttf") format("truetype");
     font-weight: normal;
     font-style: normal;
+    font-display: swap;
 }
 
-/* دانا مدیوم */
+/* دانا مدیوم (اعداد فارسی) */
 @font-face {
     font-family: "Dana";
-    src: url("/static/fonts/DanaPro(10Wt)/Farsi%20numerals/Dana-Medium.ttf") format("truetype");
+    src: url("/static/fonts/DanaPro(10Wt)/Farsi%20numerals/DanaFaNum-Medium.ttf") format("truetype");
     font-weight: 500;
     font-style: normal;
+    font-display: swap;
 }
 
-/* دانا بولد */
+/* دانا بولد (اعداد فارسی) */
 @font-face {
     font-family: "Dana";
-    src: url("/static/fonts/DanaPro(10Wt)/Farsi%20numerals/Dana-Bold.ttf") format("truetype");
+    src: url("/static/fonts/DanaPro(10Wt)/Farsi%20numerals/DanaFaNum-Bold.ttf") format("truetype");
     font-weight: bold;
     font-style: normal;
+    font-display: swap;
 }
 
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700&display=swap');
