@@ -1,5 +1,6 @@
 from django.contrib import admin
 from django.utils.html import format_html
+from django.utils.safestring import mark_safe
 from django.utils import timezone
 from .models import (
     HeroSection,
@@ -194,12 +195,12 @@ class SupportMessageInline(admin.TabularInline):
 
     def sender_badge(self, obj):
         if not obj.pk:
-            return format_html('<span style="color:#047857; font-weight:bold;">✍️ پاسخ جدید شما (ادمین)</span>')
+            return mark_safe('<span style="color:#047857; font-weight:bold;">✍️ پاسخ جدید شما (ادمین)</span>')
         if obj.is_admin:
-            return format_html(
+            return mark_safe(
                 '<span style="background:#0b192c; color:#fff; padding:3px 10px; border-radius:8px; font-size:12px;">پشتیبان آترا</span>'
             )
-        return format_html(
+        return mark_safe(
             '<span style="background:#e2e8f0; color:#0f172a; padding:3px 10px; border-radius:8px; font-size:12px;">کاربر</span>'
         )
 
@@ -233,7 +234,7 @@ class SupportRoomAdmin(admin.ModelAdmin):
                 '<span style="background:#ef4444; color:#fff; padding:3px 10px; border-radius:999px; font-weight:bold; font-size:12px;">{} پیام جدید</span>',
                 count
             )
-        return format_html('<span style="color:#10b981; font-size:12px;">✓ پاسخ داده‌شده</span>')
+        return mark_safe('<span style="color:#10b981; font-size:12px;">✓ پاسخ داده‌شده</span>')
 
     unread_status.short_description = "وضعیت پیام"
 
