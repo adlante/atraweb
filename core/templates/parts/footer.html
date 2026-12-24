@@ -10,9 +10,17 @@
 
             <!-- ستون ۱: برند و معرفی تخصص‌ها -->
             <div class="footer-col brand-col">
-                <a href="{% url 'core:home' %}" title="بازگشت به صفحه اصلی">
-                    <img src="{% static 'img/logo.png' %}" alt="لوگو استودیو آترا" class="footer-main-logo">
+                               <a href="{% url 'core:home' %}"
+                   title="بازگشت به صفحه اصلی"
+                   style="display: inline-flex; align-items: center; justify-content: center; width: 72px !important; height: 72px !important; padding: 10px; margin-bottom: 16px; background: rgba(255, 255, 255, 0.95); border: 2px solid rgba(52, 211, 153, 0.45); border-radius: 50% !important; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3), 0 0 18px rgba(16, 185, 129, 0.22); overflow: hidden; transition: transform 0.25s ease, box-shadow 0.25s ease;"
+                   onmouseover="this.style.transform='translateY(-2px) scale(1.04)'; this.style.boxShadow='0 12px 26px rgba(0, 0, 0, 0.35), 0 0 24px rgba(16, 185, 129, 0.38)';"
+                   onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='0 8px 22px rgba(0, 0, 0, 0.3), 0 0 18px rgba(16, 185, 129, 0.22)';">
+                    <img src="{% static 'img/logo.png' %}"
+                         alt="لوگو استودیو آترا"
+                         class="footer-main-logo"
+                         style="display: block; margin: 0 !important; width: 100% !important; height: 100% !important; object-fit: contain !important;">
                 </a>
+
                 <p class="brand-desc">
                     طراحی و پیاده‌سازی سیستم‌های نرم‌افزاری مقیاس‌پذیر، معماری بک‌اند با Django REST، اپلیکیشن‌های
                     چندسکویی Flutter و ادغام خطوط اختصاصی RAG، Fine-Tuning و هوش مصنوعی مولد در محیط پروداکشن.
