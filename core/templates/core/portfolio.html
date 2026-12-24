@@ -1,70 +1,205 @@
 {% extends 'parent/base.html' %}
 {% load static %}
 
-{% block title %}نمونه پروژه‌ها و کارنامه مهندسی نرم‌افزار و هوش مصنوعی | آترا{% endblock %}
-{% block meta_description %}مجموعه ۵۰+ پروژه پیاده‌سازی‌شده با Django ،Flutter، هوش مصنوعی RAG و پلتفرم پرچمدار شیمکس (Shimax AI). مشاهده بنچ‌مارک‌ها و معماری‌های توسعه.{% endblock %}
-{% block meta_keywords %}پروژه های هوش مصنوعی, نمونه کار برنامه نویسی جنگو, نمونه کارهای فلاتر, پروژه شیمکس, شیمکس ai, توسعه نرم افزار آترا{% endblock %}
+{% block title %}نمونه پروژه‌های واقعی و محصولات زنده هوش مصنوعی، فلاتر و جنگو | آتراوب{% endblock %}
+{% block meta_description %}مشاهده و تست زنده محصولات مهندسی‌شده در آتراوب: اپلیکیشن هوش مصنوعی شیمکس (کافه‌بازار)، اپلیکیشن سلامت هلث‌لند، کلینیک پزشکی آنلاین، پلتفرم املاک ملک ایرانیان و سامانه حسابداری جامع.{% endblock %}
 
 {% block extra_schema %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "کارنامه پروژه‌های مهندسی آترا و اکوسیستم هوش مصنوعی شیمکس",
-  "publisher": {"@type": "Organization", "name": "آترا"}
+  "name": "کارنامه پروژه‌های واقعی و محصولات زنده آتراوب",
+  "url": "https://atraweb.com/portfolio/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "آتراوب",
+    "url": "https://atraweb.com"
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "شیمکس (Shimax AI) - اپلیکیشن هوش مصنوعی در کافه‌بازار",
+        "url": "https://cafebazaar.ir/app/app.shimax"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "هلث‌لند (HealthLand App) - اپلیکیشن مدیریت سلامت",
+        "url": "https://healthland.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "کلینیک پزشکی و فروشگاه سلامت هلث‌لند",
+        "url": "https://healthland.shop/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "ملک ایرانیان (MelkIranian) - پلتفرم املاک با لاراول",
+        "url": "https://melkiranian.com/"
+      }
+    ]
+  }
 }
 </script>
 {% endblock %}
 
 {% block extra_css %}
     <link href="{% static 'css/navbar.css' %}" rel="stylesheet">
+    <style>
+        /* بک‌گراند رنگی و پرمیوم برای کارت پرچمدار شیمکس */
+        .flagship-project-card {
+            background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 50%, #f8fafc 100%) !important;
+            border: 1px solid rgba(16, 185, 129, 0.38) !important;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+            position: relative;
+            overflow: hidden;
+        }
+        .flagship-project-card .flagship-metrics-box {
+            background: rgba(255, 255, 255, 0.85) !important;
+            border: 1px solid rgba(16, 185, 129, 0.2) !important;
+            backdrop-filter: blur(8px);
+        }
+
+        /* دکمه‌ها */
+        .live-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+            padding: 10px 18px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff !important;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.22);
+            transition: all 0.2s ease;
+        }
+        .live-cta-btn:hover {
+            opacity: 0.95;
+            transform: translateY(-2px);
+        }
+        /* دکمه دوم برای کارت‌های تیره */
+        .live-cta-btn.secondary {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #e2e8f0 !important;
+            box-shadow: none;
+        }
+        /* دکمه دوم برای کارت روشن شیمکس (رفع مشکل نامرئی بودن) */
+        .flagship-project-card .live-cta-btn.secondary {
+            background: #ffffff;
+            border: 1px solid rgba(15, 23, 42, 0.18);
+            color: #0f172a !important;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+        .flagship-project-card .live-cta-btn.secondary:hover {
+            border-color: #10b981;
+            color: #047857 !important;
+            background: #f0fdf4;
+        }
+
+        /* گرید محصولات زنده */
+        .live-products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 20px;
+            margin: 28px 0 42px;
+        }
+        .live-product-card {
+            background: linear-gradient(160deg, #0f172a 0%, #111827 100%);
+            border: 1px solid rgba(52, 211, 153, 0.26);
+            border-radius: 18px;
+            padding: 22px;
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+        .live-product-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(52, 211, 153, 0.65);
+        }
+        .live-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #34d399;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+            width: fit-content;
+        }
+    </style>
 {% endblock %}
 
 {% block content %}
 <div class="portfolio-page-root">
-    
+
     <!-- هدر صفحه -->
     <div class="portfolio-hero-section">
-        <span class="linux-shield-badge">💎 کارنامه مهندسی و تجارب عملیاتی پروداکشن</span>
+        <span class="linux-shield-badge">💎 محصولات زنده و کارنامه مهندسی پروداکشن</span>
         <h1 class="hero-main-title" style="color: #0f172a;">
-            پروژه‌ها، سامانه‌ها و <span class="text-emerald-glow">راهکارهای نرم‌افزاری پیاده‌سازی‌شده</span>
+            پروژه‌های واقعی که می‌توانید <span class="text-emerald-glow">همین الان تست و بررسی کنید</span>
         </h1>
         <p class="hero-lead-text" style="color: #475569; margin: 0 auto;">
-            از پرچمدار چندوجهی هوش مصنوعی شیمکس (Shimax AI) تا سیستم‌های پردازش ابری، بک‌اند‌های پرسرعت جنگو و کلاینت‌های آفلاین‌محور فلاتر.
+            به جای نمونه‌کارهای تئوری، محصولات زنده ما را روی کافه‌بازار و وب ببینید: از اپلیکیشن هوش مصنوعی شیمکس تا اکوسیستم پزشکی هلث‌لند، پلتفرم املاک ملک ایرانیان و سامانه حسابداری جامع.
         </p>
     </div>
 
     <!-- پروژه پرچمدار: شیمکس (Shimax AI Flagship Showcase) -->
     <section class="flagship-project-card">
-        <div class="flagship-badge">⭐ پروژه پرچمدار هوش مصنوعی (Featured Flagship)</div>
+        <div class="flagship-badge">⭐ محصول پرچمدار زنده در کافه‌بازار</div>
         <div class="flagship-grid">
             <div>
                 <h2 class="flagship-title">شیمکس AI (Shimax AI Platform)</h2>
                 <p class="flagship-desc">
-                    پلتفرم جامع هوش مصنوعی چندوجهی (Multimodal AI Workspace) با معماری توزیع‌شده بک‌اند جنگو و کلاینت نیتیو فلاتر. این سیستم مجهز به استودیوهای تولید تصویر پرتره تبلیغاتی، فیس‌استودیو (Face Studio) با حفظ جزئیات کامل چهره، پایگاه دانش اختصاصی برای پردازش زبان فارسی، و چت هوشمند با مدل‌های پیشرفته جهانی است. بهینه‌سازی دقیق مصرف حافظه رم و اجرای بی‌نقص بر روی سرورهای ابری شخصی.
+                    اپلیکیشن و پلتفرم جامع هوش مصنوعی چندوجهی با بک‌اند توزیع‌شده جنگو و کلاینت نیتیو فلاتر. مجهز به چت هوشمند، استودیو تولید تصویر، تولید موزیک و ویدیو، سیستم هدایای ورود، کیف پول و پرداخت درون‌برنامه‌ای. بهینه‌سازی‌شده برای اجرا روی سرورهای ابری لینوکس با پایداری بالا.
                 </p>
                 <div class="flagship-tags-wrap">
                     <span class="flagship-tag">Python & Django REST</span>
                     <span class="flagship-tag">Flutter Cross-Platform</span>
-                    <span class="flagship-tag">ComfyUI & Flux Pipelines</span>
-                    <span class="flagship-tag">Face Studio / InsightFace</span>
-                    <span class="flagship-tag">Celery & Redis Cluster</span>
-                    <span class="flagship-tag">Ubuntu Cloud Infrastructure</span>
+                    <span class="flagship-tag">AI Chat & Music/Video</span>
+                    <span class="flagship-tag">CafeBazaar Billing</span>
+                    <span class="flagship-tag">Celery & Redis</span>
+                    <span class="flagship-tag">Ubuntu Cloud</span>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px;">
+                    <a href="https://cafebazaar.ir/app/app.shimax" target="_blank" rel="noopener noreferrer" class="live-cta-btn" style="margin-top: 0;">
+                        مشاهده و دانلود شیمکس از کافه‌بازار ↗
+                    </a>
+                    <a href="{% url 'core:submit_ticket' %}" class="live-cta-btn secondary" style="margin-top: 0;">
+                        سفارش اپلیکیشن هوش مصنوعی مشابه
+                    </a>
                 </div>
             </div>
 
             <div class="flagship-metrics-box">
                 <div>
+                    <span class="metric-item-val">~1,200+</span>
+                    <span class="metric-item-lbl">نصب فعال در کافه‌بازار</span>
+                </div>
+                <div>
                     <span class="metric-item-val">> 60 FPS</span>
                     <span class="metric-item-lbl">روانی رندرینگ در اپلیکیشن</span>
                 </div>
                 <div>
-                    <span class="metric-item-val">< 6s</span>
-                    <span class="metric-item-lbl">تولید و رندر تصاویر استودیویی</span>
-                </div>
-                <div>
-                    <span class="metric-item-val">Zero Leak</span>
-                    <span class="metric-item-lbl">مهار کامل نشت حافظه VRAM</span>
+                    <span class="metric-item-val">Multi-AI</span>
+                    <span class="metric-item-lbl">چت، موزیک، تصویر و ویدیو</span>
                 </div>
                 <div>
                     <span class="metric-item-val">99.9%</span>
@@ -73,9 +208,115 @@
             </div>
         </div>
     </section>
+<!-- بنر گواهینامه‌های رسمی OpenAI Academy -->
+<section style="margin: 34px 0; padding: 24px; border-radius: 20px; background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%); border: 1px solid rgba(52, 211, 153, 0.35); color: #f8fafc; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);">
+    <div style="display: flex; align-items: center; gap: 16px; flex: 1; min-width: 260px;">
+        <img src="{% static 'img/openai-academy-rag-badge.png' %}"
+             alt="OpenAI Academy Verified Credentials"
+             style="width: 68px; height: 68px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(52, 211, 153, 0.5); box-shadow: 0 0 20px rgba(16, 185, 129, 0.35); flex-shrink: 0;">
+        <div>
+            <span style="display: inline-block; font-size: 11px; font-weight: 700; color: #34d399; background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(52, 211, 153, 0.35); padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;">✓ تاییدیه‌های بین‌المللی قابل استعلام</span>
+            <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 6px; color: #ffffff;">گواهینامه‌های رسمی OpenAI Academy</h3>
+            <p style="font-size: 13px; color: #cbd5e1; margin: 0; line-height: 1.7;">
+                Build with RAG • Design & Build Agentic Systems • Evaluate AI Applications • Optimize AI Performance • Scope AI Solutions
+            </p>
+        </div>
+    </div>
+    <a href="https://oaiacademy.credential.net/profile/adelsafari960244/wallet"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="live-cta-btn"
+       style="margin-top: 0; white-space: nowrap;">
+        استعلام اصالت تمام مدارک ↗
+    </a>
+</section>
+
+    <!-- ویترین محصولات زنده (Live Products with Real URLs) -->
+    <div class="projects-category-header" style="margin-top: 36px;">
+        <span class="projects-cat-badge">محصولات زنده</span>
+        <h3>سامانه‌ها و اپلیکیشن‌های فعال (با لینک مستقیم)</h3>
+    </div>
+
+    <div class="live-products-grid">
+        <!-- هلث‌لند اپلیکیشن -->
+        <article class="live-product-card">
+            <div>
+                <span class="live-status-pill">● آنلاین و قابل دانلود</span>
+                <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 10px; color: #f8fafc;">اپلیکیشن سلامت هلث‌لند (HealthLand)</h3>
+                <p style="font-size: 13.5px; line-height: 1.75; color: #cbd5e1;">
+                    اپلیکیشن اختصاصی سلامت و مشاوره پزشکی با رابط کاربری فلاتر، مدیریت سهمیه و نشست‌های چت هوشمند پزشکی، تاریخچه پیام‌ها و اشتراک/کیف پول کاربر.
+                </p>
+                <div class="flagship-tags-wrap" style="margin-top: 14px;">
+                    <span class="flagship-tag">Flutter</span>
+                    <span class="flagship-tag">AI Medical Chat</span>
+                    <span class="flagship-tag">Wallet & Plans</span>
+                </div>
+            </div>
+            <a href="https://healthland.app/" target="_blank" rel="noopener noreferrer" class="live-cta-btn">
+                دانلود اپلیکیشن از healthland.app ↗
+            </a>
+        </article>
+
+        <!-- کلینیک پزشکی هلث‌لند -->
+        <article class="live-product-card">
+            <div>
+                <span class="live-status-pill">● آنلاین و فعال</span>
+                <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 10px; color: #f8fafc;">کلینیک پزشکی و مشاوره آنلاین هلث‌لند</h3>
+                <p style="font-size: 13.5px; line-height: 1.75; color: #cbd5e1;">
+                    پلتفرم جامع کلینیک پزشکی با Next.js و Django و کنترل دسترسی نقش‌محور (RBAC) برای ۶ نقش: سوپرادمین، ادمین، پزشک، بیمار، آزمایشگاه و حسابدار.
+                </p>
+                <div class="flagship-tags-wrap" style="margin-top: 14px;">
+                    <span class="flagship-tag">Next.js</span>
+                    <span class="flagship-tag">Django & Nginx</span>
+                    <span class="flagship-tag">RBAC (6 Roles)</span>
+                </div>
+            </div>
+            <a href="https://healthland.shop/" target="_blank" rel="noopener noreferrer" class="live-cta-btn">
+                مشاهده سایت کلینیک (healthland.shop) ↗
+            </a>
+        </article>
+
+        <!-- پلتفرم املاک ملک ایرانیان (Laravel) -->
+        <article class="live-product-card">
+            <div>
+                <span class="live-status-pill">● آنلاین و فعال</span>
+                <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 10px; color: #f8fafc;">پلتفرم املاک ملک ایرانیان (MelkIranian)</h3>
+                <p style="font-size: 13.5px; line-height: 1.75; color: #cbd5e1;">
+                    سامانه جامع خرید، فروش و اجاره املاک پیاده‌سازی‌شده با فریم‌ورک Laravel، دارای جستجوی پیشرفته ملک، پنل مدیریت اختصاصی و درگاه پرداخت آنلاین.
+                </p>
+                <div class="flagship-tags-wrap" style="margin-top: 14px;">
+                    <span class="flagship-tag">Laravel</span>
+                    <span class="flagship-tag">PHP & MySQL</span>
+                    <span class="flagship-tag">Payment Gateway</span>
+                </div>
+            </div>
+            <a href="https://melkiranian.com/" target="_blank" rel="noopener noreferrer" class="live-cta-btn">
+                مشاهده سایت ملک ایرانیان (melkiranian.com) ↗
+            </a>
+        </article>
+
+        <!-- سیستم حسابداری جامع -->
+        <article class="live-product-card">
+            <div>
+                <span class="live-status-pill">● آماده ارائه دمو</span>
+                <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 10px; color: #f8fafc;">سامانه حسابداری و حقوق‌ودستمزد جامع</h3>
+                <p style="font-size: 13.5px; line-height: 1.75; color: #cbd5e1;">
+                    نرم‌افزار تحت وب حسابداری با اعداد فارسی، صدور اسناد چاپی A4، گردش کار برگشت سند، ردیابی پرداخت‌های بانکی، ذخیره سنوات و مرخصی، لاگ حسابرسی و قفل دوره.
+                </p>
+                <div class="flagship-tags-wrap" style="margin-top: 14px;">
+                    <span class="flagship-tag">Next.js & Tailwind</span>
+                    <span class="flagship-tag">Payroll & A4 Vouchers</span>
+                    <span class="flagship-tag">Audit Log</span>
+                </div>
+            </div>
+            <a href="{% url 'core:submit_ticket' %}" class="live-cta-btn secondary">
+                درخواست دمو و مشاوره پیاده‌سازی ←
+            </a>
+        </article>
+    </div>
 
     <!-- ========================================================
-         دسته ۱: سیستم‌های هوش مصنوعی، مدل‌های زبانی، RAG و تصویر (پروژه‌های ۱ تا ۱۲)
+         دسته ۱: سیستم‌های هوش مصنوعی، مدل‌های زبانی، RAG و تصویر
          ======================================================== -->
     <div class="projects-category-header">
         <span class="projects-cat-badge">بخش ۱</span>
@@ -83,95 +324,72 @@
     </div>
 
     <div class="projects-showcase-grid">
-        <!-- پروژه ۱ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#AI-01</span>
             <h4 class="project-card-name">سامانه تحلیل و چت با اسناد مناقصات (DocuRAG Enterprise)</h4>
             <p class="project-card-brief">تبدیل فایل‌های حجیم PDF مناقصات به پایگاه داده برداری Qdrant با جستجوی هیبریدی و پاسخ‌دهی به مفاد بدون توهم.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Django</span><span class="project-tech-pill">Qdrant</span><span class="project-tech-pill">Llama 3</span></div>
         </div>
-
-        <!-- پروژه ۲ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#AI-02</span>
             <h4 class="project-card-name">استودیو تولید پرتره و عکاسی مجازی مدلینگ (Virtual Studio AI)</h4>
             <p class="project-card-brief">پایپ‌لاین اختصاصی عکاسی تجاری از محصولات و مدل‌ها با استایل‌های خیابانی و ادغام درگاه پرداخت و صف Celery.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">ComfyUI</span><span class="project-tech-pill">Flux.1</span><span class="project-tech-pill">DRF</span></div>
         </div>
-
-        <!-- پروژه ۳ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#AI-03</span>
             <h4 class="project-card-name">سامانه بومی‌سازی و Fine-Tuning مدل زبانی برای حقوق تجاری</h4>
             <p class="project-card-brief">تنظیم دقیق وزن‌های مدل زبانی Qwen با متد LoRA روی ۱۰۰ هزار بند حقوقی جهت نگارش پیش‌نویس قراردادها با فرمت JSON.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">QLoRA</span><span class="project-tech-pill">PEFT</span><span class="project-tech-pill">vLLM</span></div>
         </div>
-
-        <!-- پروژه ۴ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#AI-04</span>
             <h4 class="project-card-name">موتور تبدیل صورت و ادغام چهره بلادرنگ (FaceSwap 4K Pipeline)</h4>
             <p class="project-card-brief">سیستم تطبیق فرم صورت و اصلاح نورپردازی با الگوریتم‌های بازیابی کیفیت GFPGAN بدون خطای کشیدگی لبه‌ها.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">InsightFace</span><span class="project-tech-pill">OpenCV</span><span class="project-tech-pill">Python</span></div>
         </div>
-
-        <!-- پروژه ۵ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#AI-05</span>
             <h4 class="project-card-name">پایگاه استعلام قوانین و آیین‌نامه‌های گمرکی (Customs Knowledge Base)</h4>
             <p class="project-card-brief">سامانه RAG متصل به pgvector جهت استخراج لحظه‌ای تعرفه‌های گمرکی و قوانین صادرات از میان ۴۰ جلد آیین‌نامه.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">PostgreSQL</span><span class="project-tech-pill">pgvector</span><span class="project-tech-pill">Django</span></div>
         </div>
-
-        <!-- پروژه ۶ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#AI-06</span>
             <h4 class="project-card-name">ایجنت هوشمند تحلیل صورت‌های مالی و ترازنامه (FinAgent)</h4>
             <p class="project-card-brief">ایجنت مستقل با قابلیت Function Calling جهت استخراج اقلام سود و زیان از اکسل و صدور گزارش ریسک اعتباری.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">LangGraph</span><span class="project-tech-pill">Pandas</span><span class="project-tech-pill">FastAPI</span></div>
         </div>
-
-        <!-- پروژه ۷ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#AI-07</span>
             <h4 class="project-card-name">سیستم OCR هوشمند و استخراج فاکتورهای رسمی (Invoice Vision AI)</h4>
             <p class="project-card-brief">مدل بینایی ماشین برای اسکن خودکار فاکتورهای مخدوش و دست‌نویس و تبدیل آن به رکوردهای ساختاریافته در دیتابیس.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Vision LLM</span><span class="project-tech-pill">Tesseract</span><span class="project-tech-pill">DRF</span></div>
         </div>
-
-        <!-- پروژه ۸ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#AI-08</span>
             <h4 class="project-card-name">پرو مجازی پوشاک و تعویض پس‌زمینه محصولات (Virtual Fitting Room)</h4>
             <p class="project-card-brief">پایپ‌لاین تولید تصویر لباس بر تن مانکن‌های مجازی با شبیه‌سازی بافت پارچه و زوایای مختلف عکاسی استودیویی.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">ControlNet</span><span class="project-tech-pill">Inpainting</span><span class="project-tech-pill">PyTorch</span></div>
         </div>
-
-        <!-- پروژه ۹ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#AI-09</span>
             <h4 class="project-card-name">چت‌بات هوشمند پشتیبانی ۲۴/۷ مشتریان (SmartDesk Copilot)</h4>
             <p class="project-card-brief">پاسخ‌گویی آنی به سوالات متداول مشتریان بر اساس تاریخچه تیکت‌ها با قابلیت تشخیص لحن و هدایت به اپراتور در موارد بحرانی.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">SSE Stream</span><span class="project-tech-pill">ChromaDB</span><span class="project-tech-pill">Python</span></div>
         </div>
-
-        <!-- پروژه ۱۰ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#AI-10</span>
             <h4 class="project-card-name">موتور ترجمه و تلخیص تخصصی مقالات پزشکی (BioMed Summarizer)</h4>
             <p class="project-card-brief">مدل بهینه‌سازی‌شده برای مطالعه مقالات PubMed و تلخیص متون انگلیسی به زبان فارسی بدون تحریف اصطلاحات بالینی.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Mistral 7B</span><span class="project-tech-pill">LoRA</span><span class="project-tech-pill">HuggingFace</span></div>
         </div>
-
-        <!-- پروژه ۱۱ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#AI-11</span>
             <h4 class="project-card-name">سامانه طبقه‌بندی و پالایش محتوای نامناسب (SafeGuard Moderation)</h4>
             <p class="project-card-brief">مدل بینایی و متن چندوجهی برای اسکن آنی تصاویر و کامنت‌های کاربران در کمتر از ۱۰۰ میلی‌ثانیه قبل از انتشار عمومی.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">CLIP</span><span class="project-tech-pill">Transformers</span><span class="project-tech-pill">FastAPI</span></div>
         </div>
-
-        <!-- پروژه ۱۲ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#AI-12</span>
             <h4 class="project-card-name">موتور جستجوی شباهت محصولات با تصویر (Visual Reverse Search)</h4>
@@ -181,7 +399,7 @@
     </div>
 
     <!-- ========================================================
-         دسته ۲: توسعه اپلیکیشن‌های موبایل فلاتر و دارت (پروژه‌های ۱۳ تا ۲۵)
+         دسته ۲: توسعه اپلیکیشن‌های موبایل فلاتر و دارت
          ======================================================== -->
     <div class="projects-category-header">
         <span class="projects-cat-badge">بخش ۲</span>
@@ -189,103 +407,78 @@
     </div>
 
     <div class="projects-showcase-grid">
-        <!-- پروژه ۱۳ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#FL-01</span>
             <h4 class="project-card-name">اپلیکیشن دستیار هوش مصنوعی و چت زنده (Atra AI Mobile Client)</h4>
             <p class="project-card-brief">کلاینت فلاتر با قابلیت استریم کلمه به کلمه پاسخ‌ها با SSE، رندر کدهای برنامه‌نویسی و فرمول‌های ریاضی و کش آفلاین.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Flutter</span><span class="project-tech-pill">Dart</span><span class="project-tech-pill">BLoC</span></div>
         </div>
-
-        <!-- پروژه ۱۴ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#FL-02</span>
             <h4 class="project-card-name">نرم‌افزار انبارداری و ثبت سفارش ویزیتورها (Offline-First POS)</h4>
             <p class="project-card-brief">اپلیکیشن فروشگاهی با دیتابیس محلی Isar برای ثبت فاکتور در مناطق بدون آنتن و همگام‌سازی دوطرفه بدون تعارض با سرور مرکزی.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Isar DB</span><span class="project-tech-pill">Offline-1st</span><span class="project-tech-pill">Flutter</span></div>
         </div>
-
-        <!-- پروژه ۱۵ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#FL-03</span>
-            <h4 class="project-card-name">پلتفرم مدیریت سلامت و نوبت‌دهی آنلاین (HealthConnect Mobile)</h4>
-            <p class="project-card-brief">اپلیکیشن پزشک و بیمار با احراز هویت پیامکی، پرونده سلامت رمزنگاری‌شده با SQLCipher و نوتیفیکیشن‌های یادآوری دارو.</p>
+            <h4 class="project-card-name">پلتفرم مدیریت سلامت و نوبت‌دهی آنلاین (HealthLand Mobile)</h4>
+            <p class="project-card-brief">اپلیکیشن پزشک و بیمار با احراز هویت پیامکی، پرونده سلامت رمزنگاری‌شده و نوتیفیکیشن‌های یادآوری دارو.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Clean Arch</span><span class="project-tech-pill">Firebase</span><span class="project-tech-pill">Flutter</span></div>
         </div>
-
-        <!-- پروژه ۱۶ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#FL-04</span>
             <h4 class="project-card-name">سوپراپلیکیشن ردیابی ناوگان و پیک لجستیک (Delivery Track Pro)</h4>
             <p class="project-card-brief">رندرینگ نقشه آفلاین برداری، محاسبه بهینه مسیر توزیع بسته‌ها و استریم مختصات GPS در پس‌زمینه با حداقل مصرف باتری.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Mapbox</span><span class="project-tech-pill">Background GPS</span><span class="project-tech-pill">Dart</span></div>
         </div>
-
-        <!-- پروژه ۱۷ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#FL-05</span>
             <h4 class="project-card-name">اپلیکیشن ادیتور اسناد و یادداشت‌های رمزگذاری‌شده (Vault Notes)</h4>
             <p class="project-card-brief">ویرایشگر یادداشت Markdown با همگام‌سازی ابری و بیومتریک فینگرپرینت برای محافظت از اسناد حساس کاربر.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Biometrics</span><span class="project-tech-pill">AES-256</span><span class="project-tech-pill">Flutter</span></div>
         </div>
-
-        <!-- پروژه ۱۸ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#FL-06</span>
             <h4 class="project-card-name">پلتفرم آموزش تعاملی زبان با صوت و هوش مصنوعی (LinguaFlow)</h4>
             <p class="project-card-brief">نرم‌افزار مکالمه زبان با ارزیابی لهجه، پخش استریم فایل‌های صوتی و سیستم آزمون‌ساز آفلاین درون اپلیکیشن.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Audio Streaming</span><span class="project-tech-pill">Flutter</span><span class="project-tech-pill">SQLite</span></div>
         </div>
-
-        <!-- پروژه ۱۹ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#FL-07</span>
             <h4 class="project-card-name">اپلیکیشن صرافی و مدیریت سبد رمزارز (CryptoPulse Portfolio)</h4>
             <p class="project-card-brief">رندرینگ چارت‌های قیمتی تکنیکال با رفرش‌ریت ۱۲۰ هرتز، اتصال به وب‌سوکت قیمت‌ها و محاسبه سود و زیان لحظه‌ای.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">WebSockets</span><span class="project-tech-pill">Custom Painter</span><span class="project-tech-pill">Dart</span></div>
         </div>
-
-        <!-- پروژه ۲۰ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#FL-08</span>
             <h4 class="project-card-name">نرم‌افزار مدیریت ساختمان و شارژ مجتمع‌ها (HomeDesk App)</h4>
             <p class="project-card-brief">سامانه ساکنین با درگاه پرداخت مستقیم، محاسبه سرانه قبوض، تابلو اعلانات و ثبت تیکت تعمیرات برای مدیر ساختمان.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Flutter</span><span class="project-tech-pill">Dio</span><span class="project-tech-pill">Zarinpal</span></div>
         </div>
-
-        <!-- پروژه ۲۱ -->
         <div class="project-display-card">
-            <span class="card-num-watermark">#AI-21</span>
+            <span class="card-num-watermark">#FL-09</span>
             <h4 class="project-card-name">اپلیکیشن اختصاصی استودیو عکاسی شیمکس (Shimax Mobile)</h4>
             <p class="project-card-brief">کلاینت نیتیو فلاتر با بهینه‌سازی دقیق رم برای آپلود و دانلود تصاویر 4K و رندر بدون لگ هزاران استایل چهره.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Memory Guard</span><span class="project-tech-pill">Flutter</span><span class="project-tech-pill">REST</span></div>
         </div>
-
-        <!-- پروژه ۲۲ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#FL-10</span>
             <h4 class="project-card-name">سامانه نظرسنجی و ارزیابی کیفیت در شعب (Field Survey Pad)</h4>
             <p class="project-card-brief">اپلیکیشن تبلت با حالت کیوسک (Kiosk Mode) جهت جمع‌آوری نظرات مشتریان در شرایط قطعی شبکه و ثبت داده‌های آفلاین.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Kiosk Lock</span><span class="project-tech-pill">Hive DB</span><span class="project-tech-pill">Flutter</span></div>
         </div>
-
-        <!-- پروژه ۲۳ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#FL-11</span>
             <h4 class="project-card-name">پلتفرم رزرو خدمات زیبایی و نوبت‌دهی آنلاین (SalonBooker)</h4>
             <p class="project-card-brief">تقویم شمسی سفارشی، انتخاب صندلی و متخصص، یادآوری پیامکی خودکار و فیلترینگ لوکیشن سالن‌های نزدیک کاربر.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Shamsi Date</span><span class="project-tech-pill">Flutter</span><span class="project-tech-pill">GeoLocation</span></div>
         </div>
-
-        <!-- پروژه ۲۴ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#FL-12</span>
             <h4 class="project-card-name">اپلیکیشن آزمون آنلاین و فلش‌کارت لایتنر (FlashMaster Pro)</h4>
             <p class="project-card-brief">سیستم تکرار با فواصل زمانی هوشمند (Spaced Repetition) با کش کامل بانک سوالات و کارایی کامل بدون اتصال اینترنت.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Offline Cache</span><span class="project-tech-pill">State Mgmt</span><span class="project-tech-pill">Dart</span></div>
         </div>
-
-        <!-- پروژه ۲۵ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#FL-13</span>
             <h4 class="project-card-name">نرم‌افزار کنترل تردد و ثبت تایم‌شیت سازمانی (TimeTrack Mobile)</h4>
@@ -295,7 +488,7 @@
     </div>
 
     <!-- ========================================================
-         دسته ۳: توسعه بک‌اند مقیاس‌پذیر Django & DRF (پروژه‌های ۲۶ تا ۳۸)
+         دسته ۳: توسعه بک‌اند مقیاس‌پذیر Django & DRF
          ======================================================== -->
     <div class="projects-category-header">
         <span class="projects-cat-badge">بخش ۳</span>
@@ -303,103 +496,78 @@
     </div>
 
     <div class="projects-showcase-grid">
-        <!-- پروژه ۲۶ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#DJ-01</span>
             <h4 class="project-card-name">موتور مرکزی احراز هویت پیامکی و مدیریت سشن‌ها (AuthEngine Core)</h4>
             <p class="project-card-brief">میکروسرویس ورود بدون رمز با اعتبارسنجی OTP در رم Redis، محدودکننده نرخ حمله (Throttling) و مدیریت چرخش توکن JWT.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Django</span><span class="project-tech-pill">Redis</span><span class="project-tech-pill">JWT</span></div>
         </div>
-
-        <!-- پروژه ۲۷ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#DJ-02</span>
             <h4 class="project-card-name">سامانه صدور فاکتور و تراز مالی خودکار (Atra Invoice Engine)</h4>
             <p class="project-card-brief">هسته حسابداری دوطرفه با تراکنش‌های اتمیک ACID برای جلوگیری از اختلال ثبتی و گزارش‌گیری تجمعی سریع در PostgreSQL.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">PostgreSQL</span><span class="project-tech-pill">Transactions</span><span class="project-tech-pill">DRF</span></div>
         </div>
-
-        <!-- پروژه ۲۸ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#DJ-03</span>
             <h4 class="project-card-name">زیرساخت صف‌های پردازش موازی تصاویر (Celery Image Cluster)</h4>
             <p class="project-card-brief">مدیریت هزاران تسک تبدیل فرمت و فشرده‌سازی عکس با ورکر‌های Celery و داشبورد مانیتورینگ Flower در محیط ابری.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Celery</span><span class="project-tech-pill">Redis</span><span class="project-tech-pill">Flower</span></div>
         </div>
-
-        <!-- پروژه ۲۹ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#DJ-04</span>
             <h4 class="project-card-name">پلتفرم مدیریت اشتراک و پلن‌های دوره‌ای (SaaS Billing Engine)</h4>
             <p class="project-card-brief">سامانه هوشمند تمدید خودکار اشتراک، اعمال کدهای تخفیف چندلایه، و کنترل سهمیه مصرف توکن هوش مصنوعی بر اساس رول کاربر.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Django Beat</span><span class="project-tech-pill">SaaS</span><span class="project-tech-pill">Payment</span></div>
         </div>
-
-        <!-- پروژه ۳۰ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#DJ-05</span>
             <h4 class="project-card-name">وب‌سرویس جامع مارکت‌پلیس B2B با تایید چندمرحله‌ای (Vendor Hub)</h4>
             <p class="project-card-brief">معماری ماژولار فروشندگان با سیستم تایید مدارک، تسویه حساب دسته‌ای و وب‌هوک‌های لحظه‌ای برای استعلام وضعیت بارنامه.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Webhooks</span><span class="project-tech-pill">DDD</span><span class="project-tech-pill">PostgreSQL</span></div>
         </div>
-
-        <!-- پروژه ۳۱ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#DJ-06</span>
             <h4 class="project-card-name">سیستم ثبت و پایش لاگ‌های دسترسی سازمانی (Audit Trail Service)</h4>
             <p class="project-card-brief">میدل‌ور اختصاصی جنگو برای ذخیره تمام تغییرات داده‌ها با شناسنامه کاربر و IP بدون ایجاد تأخیر در رندر ریکوئست‌ها.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Middleware</span><span class="project-tech-pill">PostgreSQL</span><span class="project-tech-pill">Python</span></div>
         </div>
-
-        <!-- پروژه ۳۲ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#DJ-07</span>
             <h4 class="project-card-name">موتور نوتیفیکیشن و ارسال اعلان‌های گروهی (Push Hub Engine)</h4>
             <p class="project-card-brief">سیستم یکپارچه ارسال پیامک، ایمیل و پوش نوتیفیکیشن با صف‌بندی هوشمند بر اساس اپراتورهای پیامکی خدماتی.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Celery Queue</span><span class="project-tech-pill">SMS Gate</span><span class="project-tech-pill">FCM</span></div>
         </div>
-
-        <!-- پروژه ۳۳ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#DJ-08</span>
             <h4 class="project-card-name">پلتفرم مدیریت دارایی‌های دیجیتال و فایل‌های حجیم (Media Vault)</h4>
             <p class="project-card-brief">آپلود مستقیم با لینک‌های موقت امضاشده (Presigned URLs) به آبجکت‌استوریج ابری جهت کاهش بار ترافیکی سرور اصلی.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">S3 Compatible</span><span class="project-tech-pill">Django</span><span class="project-tech-pill">MinIO</span></div>
         </div>
-
-        <!-- پروژه ۳۴ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#DJ-09</span>
             <h4 class="project-card-name">سامانه برگزاری نظرسنجی و قرعه‌کشی بلادرنگ (Live Lottery Service)</h4>
             <p class="project-card-brief">مدیریت هجوم ترافیک همزمان با قفل‌های اتمیک در ردیس (Redis Locks) برای انتخاب تصادفی برندگان بدون شانس تکراری.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Redis Distributed</span><span class="project-tech-pill">High Concurrency</span></div>
         </div>
-
-        <!-- پروژه ۳۵ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#DJ-10</span>
             <h4 class="project-card-name">هسته وب‌سرویس پلتفرم شیمکس (Shimax Backend Gateway)</h4>
             <p class="project-card-brief">هدایت پایپ‌لاین‌های هوش مصنوعی، کنترل کوتای کاربران و تخصیص منابع محاسباتی GPU روی سرور لینوکس ابری.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">DRF</span><span class="project-tech-pill">GPU Routing</span><span class="project-tech-pill">Docker</span></div>
         </div>
-
-        <!-- پروژه ۳۶ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#DJ-11</span>
             <h4 class="project-card-name">سامانه تیکتینگ و ارجاع خودکار وظایف (Smart Support Dispatcher)</h4>
             <p class="project-card-brief">پلتفرم پشتیبانی با تخصیص اتوماتیک تیکت به کارشناس مربوطه بر اساس تخصص، سنجش SLA و هشدارهای تاخیر پاسخ.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">SLA Engine</span><span class="project-tech-pill">Django</span><span class="project-tech-pill">PostgreSQL</span></div>
         </div>
-
-        <!-- پروژه ۳۷ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#DJ-12</span>
             <h4 class="project-card-name">موتور تطبیق و پالایش اسناد اکسل و CSV (Data Sanitizer API)</h4>
             <p class="project-card-brief">ورود دسته‌ای صدها هزار ردیف داده، اعتبارسنجی فرمت کد ملی و شماره موبایل و ذخیره بدون قطعی در دیتابیس پستگرس.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Bulk Create</span><span class="project-tech-pill">Pandas</span><span class="project-tech-pill">DRF</span></div>
         </div>
-
-        <!-- پروژه ۳۸ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#DJ-13</span>
             <h4 class="project-card-name">درگاه وب‌سرویس استعلام امتیاز اعتباری (Credit Scoring Gateway)</h4>
@@ -409,7 +577,7 @@
     </div>
 
     <!-- ========================================================
-         دسته ۴: دوآپس، سرور لینوکس، کانتینرسازی و استورها (پروژه‌های ۳۹ تا ۵۰)
+         دسته ۴: دوآپس، سرور لینوکس، کانتینرسازی و استورها
          ======================================================== -->
     <div class="projects-category-header">
         <span class="projects-cat-badge">بخش ۴</span>
@@ -417,110 +585,42 @@
     </div>
 
     <div class="projects-showcase-grid">
-        <!-- پروژه ۳۹ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#OPS-01</span>
             <h4 class="project-card-name">کلاستر داکرایز شده پروژه شیمکس (Shimax Production Cluster)</h4>
             <p class="project-card-brief">کانتینرسازی چندمرحله‌ای برای سرویس وب، پایگاه داده، صف‌های ورکر، مدل‌های ComfyUI و پروکسی Nginx با یک فرمان داکر کامپوز.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Docker Compose</span><span class="project-tech-pill">Ubuntu</span><span class="project-tech-pill">Nginx</span></div>
         </div>
-
-        <!-- پروژه ۴۰ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#OPS-02</span>
             <h4 class="project-card-name">استقرار سرور اختصاصی لینوکس روی پارس‌پک (ParsPack Cloud Node)</h4>
             <p class="project-card-brief">پیکربندی کرنل، فایروال UFW سخت‌گیرانه، تنظیم خودکار Swap برای پایداری حافظه و نصب محیط پروداکشن پایتون.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Ubuntu Server</span><span class="project-tech-pill">Hardening</span><span class="project-tech-pill">UFW</span></div>
         </div>
-
-        <!-- پروژه ۴۱ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#OPS-03</span>
             <h4 class="project-card-name">کانفیگ وب‌سرور Nginx با نمره امنیت A+ و فعال‌سازی HTTP/2</h4>
             <p class="project-card-brief">پیکربندی گواهی‌های معتبر SSL با قابلیت تمدید خودکار، کش هدرهای استاتیک و باز نگه داشتن بافر استریم برای کلاینت‌ها.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Nginx</span><span class="project-tech-pill">Let's Encrypt</span><span class="project-tech-pill">TLS 1.3</span></div>
         </div>
-
-        <!-- پروژه ۴۲ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#OPS-04</span>
             <h4 class="project-card-name">انتشار و پاس کردن قوانین اپلیکیشن در کافه‌بازار (Cafe Bazaar Deploy)</h4>
             <p class="project-card-brief">ساخت بیلد ریلیز با ساین اختصاصی Keystore، تدوین سند حریم خصوصی و دریافت تاییدیه رسمی بدون خطای نقض قوانین مارکت.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">App Bundle</span><span class="project-tech-pill">Release Sign</span><span class="project-tech-pill">Bazaar</span></div>
         </div>
-
-        <!-- پروژه ۴۳ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#OPS-05</span>
             <h4 class="project-card-name">سامانه پشتیبان‌گیری خودکار دیتابیس به آبجکت‌استوریج ابری</h4>
             <p class="project-card-brief">اسکریپت شبانه دامپ فشرده PostgreSQL، رمزنگاری با GPG و آپلود به استوریج مجزا با گزارش‌دهی پیامکی در صورت بروز خطا.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Bash Script</span><span class="project-tech-pill">S3 Cloud</span><span class="project-tech-pill">Cron</span></div>
         </div>
-
-        <!-- پروژه ۴۴ -->
         <div class="project-display-card">
             <span class="card-num-watermark">#OPS-06</span>
             <h4 class="project-card-name">انتشار اپلیکیشن در گوگل‌پلی و تطبیق الزامات جدید ۲۰۲۶</h4>
             <p class="project-card-brief">رفع الزامات جدید اکانت‌های توسعه‌دهنده گوگل، تست ۲۰ کاربره، امضای کلید گوگل‌پلی و انتشار رسمی پکیج اندروید.</p>
             <div class="project-tech-pills"><span class="project-tech-pill">Google Play</span><span class="project-tech-pill">AAB Pro</span><span class="project-tech-pill">Privacy Spec</span></div>
         </div>
-
-        <!-- پروژه ۴۵ -->
-        <div class="project-display-card">
-            <span class="card-num-watermark">#OPS-07</span>
-            <h4 class="project-card-name">خط لوله مانیتورینگ سلامت سرور با Prometheus و Grafana</h4>
-            <p class="project-card-brief">داشبورد زنده برای رصد لود پردازنده، میزان پر بودن دیسک، تعداد درخواست‌های Nginx و ارسال آلرت به تلگرام در شرایط بحرانی.</p>
-            <div class="project-tech-pills"><span class="project-tech-pill">Grafana</span><span class="project-tech-pill">Prometheus</span><span class="project-tech-pill">Alerting</span></div>
-        </div>
-
-        <!-- پروژه ۴۶ -->
-        <div class="project-display-card">
-            <span class="card-num-watermark">#OPS-08</span>
-            <h4 class="project-card-name">سامانه ایزولاسیون پردازش‌های GPU در سرورهای هوش مصنوعی</h4>
-            <p class="project-card-brief">نصب درایورهای انویدیا و پیکربندی NVIDIA Container Toolkit جهت اتصال امن و اختصاصی سخت‌افزار گرافیک به کانتینرهای داکر.</p>
-            <div class="project-tech-pills"><span class="project-tech-pill">NVIDIA Docker</span><span class="project-tech-pill">CUDA</span><span class="project-tech-pill">GPU Cloud</span></div>
-        </div>
-
-        <!-- پروژه ۴۷ -->
-        <div class="project-display-card">
-            <span class="card-num-watermark">#OPS-09</span>
-            <h4 class="project-card-name">انتشار و ثبت اپلیکیشن در مایکت و استورهای موازی</h4>
-            <p class="project-card-brief">بهینه‌سازی تصاویر اسکرین‌شات و تایتل‌های ASO برای کسب رتبه در جستجوی مارکت و فعال‌سازی درگاه پرداخت درون‌برنامه‌ای.</p>
-            <div class="project-tech-pills"><span class="project-tech-pill">Myket API</span><span class="project-tech-pill">ASO Optimize</span><span class="project-tech-pill">IAP</span></div>
-        </div>
-
-        <!-- پروژه ۴۸ -->
-        <div class="project-display-card">
-            <span class="card-num-watermark">#OPS-10</span>
-            <h4 class="project-card-name">راه‌اندازی سرور گیت داخلی و خط پایپ‌لاین CI/CD با GitLab</h4>
-            <p class="project-card-brief">اجرای تست‌های خودکار کدها، اعتبارسنجی سینتکس و دیپلوی خودکار بر روی سرور استیج پس از هر کامیت روی شاخه main.</p>
-            <div class="project-tech-pills"><span class="project-tech-pill">GitLab CI</span><span class="project-tech-pill">Deploy Runner</span><span class="project-tech-pill">DevOps</span></div>
-        </div>
-
-        <!-- پروژه ۴۹ -->
-        <div class="project-display-card">
-            <span class="card-num-watermark">#OPS-11</span>
-            <h4 class="project-card-name">سامانه دفاع در برابر حملات لایه کاربرد (WAF & DDoS Mitigation)</h4>
-            <p class="project-card-brief">قوانین سفارشی Nginx برای قطع اتوماتیک آی‌پی‌های مشکوک به اسکن مسیرهای ادمین و محافظت از پورت‌های دیتابیس.</p>
-            <div class="project-tech-pills"><span class="project-tech-pill">WAF</span><span class="project-tech-pill">Fail2ban</span><span class="project-tech-pill">IP Geoblock</span></div>
-        </div>
-
-        <!-- پروژه ۵۰ -->
-        <div class="project-display-card">
-            <span class="card-num-watermark">#OPS-12</span>
-            <h4 class="project-card-name">توزیع بسته‌های تستی اپلیکیشن با Firebase App Distribution</h4>
-            <p class="project-card-brief">ارسال خودکار نسخه‌های آزمایشی به تسترها و تیم فنی قبل از انتشار در استورها، همراه با رهگیری کرش‌ها در Crashlytics.</p>
-            <div class="project-tech-pills"><span class="project-tech-pill">Firebase</span><span class="project-tech-pill">Crashlytics</span><span class="project-tech-pill">Fastlane</span></div>
-        </div>
-    </div>
-
-    <!-- بنر کال تو اکشن ثبت پروژه -->
-    <div class="custom-plan-card" style="max-width: 1240px; margin: 40px auto 0;">
-        <div class="custom-plan-info">
-            <h3 class="custom-plan-title">پروژه یا ایده نرم‌افزاری شما، افتخار بعدی این کارنامه خواهد بود</h3>
-            <p class="custom-plan-desc">مشخصات اولیه نیازمندی‌های خود را ارسال کنید تا استراتژی معماری و برآورد زمان‌بندی توسط مهندسین آترا آماده شود.</p>
-        </div>
-        <a href="{% url 'core:submit_ticket' %}" class="btn-custom">ثبت مشخصات و شروع همکاری</a>
     </div>
 
 </div>
