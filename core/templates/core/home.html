@@ -14,35 +14,49 @@
     .atra-hero-root {
         position: relative !important;
         overflow: hidden !important;
-        min-height: 82vh;
+        width: 100%;
+        min-height: 78vh;
+        min-height: 78svh;
         display: flex;
         align-items: center;
+        justify-content: center;
+        padding: clamp(72px, 10vw, 110px) 20px;
     }
+
     .hero-bg-video {
         position: absolute;
-        inset: 0;
+        top: 50%;
+        left: 50%;
         width: 100%;
         height: 100%;
+        min-width: 100%;
+        min-height: 100%;
+        transform: translate(-50%, -50%);
         object-fit: cover;
+        object-position: center center;
         z-index: 0;
         pointer-events: none;
     }
+
     .hero-video-overlay {
         position: absolute;
         inset: 0;
         background: linear-gradient(
-            90deg,
-            rgba(3, 7, 18, 0.72) 0%,
-            rgba(3, 7, 18, 0.80) 55%,
+            180deg,
+            rgba(3, 7, 18, 0.78) 0%,
+            rgba(3, 7, 18, 0.72) 50%,
             rgba(3, 7, 18, 0.88) 100%
         );
         z-index: 1;
         pointer-events: none;
     }
+
     .atra-hero-container {
         position: relative;
         z-index: 2;
+        width: 100%;
     }
+
     .atra-hero-container.hero-no-visual {
         display: grid;
         grid-template-columns: 1fr !important;
@@ -50,44 +64,78 @@
         margin: 0 auto;
         text-align: center;
     }
+
     .atra-hero-container.hero-no-visual .hero-content-col {
         align-items: center;
         display: flex;
         flex-direction: column;
     }
+
     .atra-hero-container.hero-no-visual .hero-lead-text {
         max-width: 740px;
         margin-inline: auto;
     }
+
     .atra-hero-container.hero-no-visual .hero-cta-actions,
     .atra-hero-container.hero-no-visual .hero-stats-band {
         justify-content: center;
     }
+
+    /* تنظیمات ریسپانسیو موبایل */
+    @media (max-width: 768px) {
+        .atra-hero-root {
+            min-height: 68svh;
+            padding: 84px 16px 52px;
+        }
+        .hero-cta-actions {
+            flex-direction: column;
+            width: 100%;
+            gap: 12px;
+        }
+        .hero-cta-actions a {
+            width: 100%;
+            justify-content: center;
+        }
+        .hero-stats-band {
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+    }
 </style>
 
 <section class="atra-hero-root" aria-label="{{ hero.title_p1 }} {{ hero.highlight_text }}">
-    <!-- ویدیوی پس‌زمینه بی‌صدا و خودکار -->
+    <!-- ویدیوی پس‌زمینه بی‌صدا، ریسپانسیو و محافظت‌شده (تزئینی برای سئو) -->
     {% if hero.background_video %}
-        <video class="hero-bg-video" autoplay muted loop playsinline preload="auto">
+        <video class="hero-bg-video"
+               autoplay muted loop playsinline preload="metadata"
+               aria-hidden="true"
+               controlsList="nodownload noplaybackrate"
+               disablePictureInPicture
+               oncontextmenu="return false;">
             <source src="{{ hero.background_video.url }}" type="video/mp4">
         </video>
     {% elif hero.use_default_static_video|default:True %}
-        <video class="hero-bg-video" autoplay muted loop playsinline preload="auto">
+        <video class="hero-bg-video"
+               autoplay muted loop playsinline preload="metadata"
+               aria-hidden="true"
+               controlsList="nodownload noplaybackrate"
+               disablePictureInPicture
+               oncontextmenu="return false;">
             <source src="{% static 'video/atra_hero.mp4' %}" type="video/mp4">
         </video>
     {% endif %}
 
     <!-- لایه تیره برای خوانایی کامل نوشته‌ها روی ویدیو -->
-    <div class="hero-video-overlay"></div>
-    <div class="hero-cyber-grid" style="z-index: 1; opacity: 0.25;"></div>
-    <div class="hero-glow-emerald" style="z-index: 1;"></div>
-    <div class="hero-glow-azure" style="z-index: 1;"></div>
+    <div class="hero-video-overlay" aria-hidden="true"></div>
+    <div class="hero-cyber-grid" aria-hidden="true" style="z-index: 1; opacity: 0.25;"></div>
+    <div class="hero-glow-emerald" aria-hidden="true" style="z-index: 1;"></div>
+    <div class="hero-glow-azure" aria-hidden="true" style="z-index: 1;"></div>
 
     <div class="atra-hero-container {% if not hero.show_console_window %}hero-no-visual{% endif %}">
         <!-- ستون محتوا و دکمه‌ها -->
         <div class="hero-content-col">
             <div class="hero-live-chip">
-                <span class="live-chip-dot"></span>
+                <span class="live-chip-dot" aria-hidden="true"></span>
                 <span class="live-chip-text">{{ hero.badge_text }}</span>
             </div>
 
@@ -191,7 +239,6 @@
         {% endif %}
     </div>
 </section>
-
 
 
 
