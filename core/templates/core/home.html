@@ -81,27 +81,65 @@
         justify-content: center;
     }
 
-    /* تنظیمات ریسپانسیو موبایل */
+    /* تنظیمات ریسپانسیو و تمیزسازی موبایل */
     @media (max-width: 768px) {
         .atra-hero-root {
-            min-height: 68svh;
-            padding: 84px 16px 52px;
+            min-height: auto;
+            padding: 72px 16px 40px;
+        }
+        /* محو و تیره‌تر کردن ویدیو در موبایل تا نوشته‌های ویدیو با متن سایت قاطی نشوند */
+        .hero-video-overlay {
+            background: rgba(3, 7, 18, 0.80);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+        .hero-lead-text {
+            border-right: none !important;
+            border-left: none !important;
+            padding-inline: 0 !important;
+            font-size: 0.92rem;
+            line-height: 1.85;
+            margin-bottom: 22px;
         }
         .hero-cta-actions {
             flex-direction: column;
             width: 100%;
-            gap: 12px;
+            gap: 10px;
+            margin-bottom: 26px;
         }
         .hero-cta-actions a {
             width: 100%;
             justify-content: center;
         }
+        /* چیدمان تمیز و کنار همِ آمارها در موبایل */
         .hero-stats-band {
-            flex-wrap: wrap;
-            gap: 18px;
+            display: grid !important;
+            grid-template-columns: repeat(3, 1fr) !important;
+            gap: 8px !important;
+            width: 100%;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .stat-metric-block {
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(52, 211, 153, 0.22);
+            border-radius: 12px;
+            padding: 10px 6px;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 1rem !important;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .stat-label {
+            font-size: 0.68rem !important;
+            line-height: 1.35;
+            display: block;
         }
     }
 </style>
+
 
 <section class="atra-hero-root" aria-label="{{ hero.title_p1 }} {{ hero.highlight_text }}">
     <!-- ویدیوی پس‌زمینه بی‌صدا، ریسپانسیو و محافظت‌شده (تزئینی برای سئو) -->
