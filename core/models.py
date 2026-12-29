@@ -73,24 +73,6 @@ class HeroSection(models.Model):
     floating_card_title = models.CharField(max_length=100, default="", verbose_name="عنوان کارت شناور")
     floating_card_subtitle = models.CharField(max_length=100, default="", verbose_name="زیرعنوان کارت شناور")
 
-    # --- تنظیمات ویدیوی پس‌زمینه هیرو ---
-    background_video = models.FileField(
-        upload_to='hero/videos/',
-        blank=True,
-        null=True,
-        verbose_name="ویدیوی پس‌زمینه (MP4)",
-        help_text="اگر خالی باشد، به‌صورت پیش‌فرض از static/video/atra_hero.mp4 استفاده می‌شود."
-    )
-    use_default_static_video = models.BooleanField(
-        default=True,
-        verbose_name="استفاده از ویدیوی پیش‌فرض (atra_hero.mp4)"
-    )
-    show_console_window = models.BooleanField(
-        default=False,
-        verbose_name="نمایش پنجره شبیه‌ساز (سمت چپ)",
-        help_text="برای نمایش تمیز نوشته‌ها روی ویدیو، این تیک را بردارید."
-    )
-
     is_active = models.BooleanField(default=True, verbose_name="فعال باشد؟")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="تاریخ بروزرسانی")
 
@@ -100,7 +82,6 @@ class HeroSection(models.Model):
 
     def __str__(self):
         return f"هیرو صفحه اصلی (آخرین ویرایش: {self.updated_at.strftime('%Y-%m-%d %H:%M')})"
-
 
 
 class PillarCard(models.Model):

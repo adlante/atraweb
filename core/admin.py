@@ -20,7 +20,7 @@ from .models import (
 
 @admin.register(HeroSection)
 class HeroSectionAdmin(admin.ModelAdmin):
-    list_display = ('title_p1', 'highlight_text', 'use_default_static_video', 'show_console_window', 'is_active', 'updated_at')
+    list_display = ('title_p1', 'highlight_text', 'is_active', 'updated_at')
     fieldsets = (
         ('تنظیمات سئو و متاتگ‌های صفحه اصلی (SEO)', {
             'fields': ('meta_title', 'meta_description', 'meta_keywords')
@@ -32,13 +32,6 @@ class HeroSectionAdmin(admin.ModelAdmin):
                 'highlight_text',
                 'description',
                 ('primary_btn_text', 'secondary_btn_text'),
-            )
-        }),
-        ('ویدیوی پس‌زمینه هیرو', {
-            'fields': (
-                'use_default_static_video',
-                'background_video',
-                'show_console_window',
             )
         }),
         ('آمارهای سه‌گانه', {
