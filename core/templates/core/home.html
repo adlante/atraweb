@@ -10,12 +10,80 @@
 <!-- ========================================== -->
 <!-- بخش ۱: هیرو سکشن استودیو (Hero Section)  -->
 <!-- ========================================== -->
-<section class="atra-hero-root" aria-label="{{ hero.title_p1 }} {{ hero.highlight_text }}">
-    <div class="hero-cyber-grid"></div>
-    <div class="hero-glow-emerald"></div>
-    <div class="hero-glow-azure"></div>
+<style>
+    .atra-hero-root {
+        position: relative !important;
+        overflow: hidden !important;
+        min-height: 82vh;
+        display: flex;
+        align-items: center;
+    }
+    .hero-bg-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+        pointer-events: none;
+    }
+    .hero-video-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            90deg,
+            rgba(3, 7, 18, 0.72) 0%,
+            rgba(3, 7, 18, 0.80) 55%,
+            rgba(3, 7, 18, 0.88) 100%
+        );
+        z-index: 1;
+        pointer-events: none;
+    }
+    .atra-hero-container {
+        position: relative;
+        z-index: 2;
+    }
+    .atra-hero-container.hero-no-visual {
+        display: grid;
+        grid-template-columns: 1fr !important;
+        max-width: 960px !important;
+        margin: 0 auto;
+        text-align: center;
+    }
+    .atra-hero-container.hero-no-visual .hero-content-col {
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+    }
+    .atra-hero-container.hero-no-visual .hero-lead-text {
+        max-width: 740px;
+        margin-inline: auto;
+    }
+    .atra-hero-container.hero-no-visual .hero-cta-actions,
+    .atra-hero-container.hero-no-visual .hero-stats-band {
+        justify-content: center;
+    }
+</style>
 
-    <div class="atra-hero-container">
+<section class="atra-hero-root" aria-label="{{ hero.title_p1 }} {{ hero.highlight_text }}">
+    <!-- ویدیوی پس‌زمینه بی‌صدا و خودکار -->
+    {% if hero.background_video %}
+        <video class="hero-bg-video" autoplay muted loop playsinline preload="auto">
+            <source src="{{ hero.background_video.url }}" type="video/mp4">
+        </video>
+    {% elif hero.use_default_static_video|default:True %}
+        <video class="hero-bg-video" autoplay muted loop playsinline preload="auto">
+            <source src="{% static 'video/atra_hero.mp4' %}" type="video/mp4">
+        </video>
+    {% endif %}
+
+    <!-- لایه تیره برای خوانایی کامل نوشته‌ها روی ویدیو -->
+    <div class="hero-video-overlay"></div>
+    <div class="hero-cyber-grid" style="z-index: 1; opacity: 0.25;"></div>
+    <div class="hero-glow-emerald" style="z-index: 1;"></div>
+    <div class="hero-glow-azure" style="z-index: 1;"></div>
+
+    <div class="atra-hero-container {% if not hero.show_console_window %}hero-no-visual{% endif %}">
         <!-- ستون محتوا و دکمه‌ها -->
         <div class="hero-content-col">
             <div class="hero-live-chip">
@@ -64,6 +132,7 @@
             </div>
         </div>
 
+        {% if hero.show_console_window %}
         <!-- ستون کنسول شبیه‌ساز مهندسی هوش مصنوعی -->
         <div class="hero-visual-col">
             <div class="ai-studio-window" role="region" aria-label="شبیه‌ساز پایپ‌لاین هوش مصنوعی و بک‌اند جنگو">
@@ -119,8 +188,10 @@
                 </div>
             </div>
         </div>
+        {% endif %}
     </div>
 </section>
+
 
 
 
